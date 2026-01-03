@@ -65,7 +65,7 @@ class CareerMapIndiaAPITester:
         return success
 
     def test_career_submission(self):
-        """Test career form submission"""
+        """Test career form submission with new college fields"""
         test_data = {
             "name": "Test Student",
             "email": "test@example.com",
@@ -73,7 +73,10 @@ class CareerMapIndiaAPITester:
             "age": 22,
             "highest_education": "BTech / BE",
             "stream_branch": "Computer Science (CSE)",
+            "college_name": "IIT Delhi",
+            "college_location": "New Delhi",
             "current_year": "Final Year",
+            "passing_year": "2025",
             "subjects_studied": ["Data Structures", "Algorithms", "Database"],
             "skills": ["Python", "Java", "SQL"],
             "interests": ["Technology", "Business"],
