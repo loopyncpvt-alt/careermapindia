@@ -394,6 +394,42 @@ export default function CareerFormPage() {
                     </div>
 
                     <div>
+                      <Label htmlFor="college_name">College / Institution Name *</Label>
+                      <Input
+                        id="college_name"
+                        data-testid="input-college-name"
+                        placeholder="e.g., IIT Delhi, Delhi University, Anna University"
+                        value={formData.college_name}
+                        onChange={(e) => updateFormData("college_name", e.target.value)}
+                        className="mt-1.5"
+                      />
+                    </div>
+
+                    <div>
+                      <Label htmlFor="college_location">College Location</Label>
+                      <Input
+                        id="college_location"
+                        data-testid="input-college-location"
+                        placeholder="e.g., New Delhi, Mumbai, Chennai"
+                        value={formData.college_location}
+                        onChange={(e) => updateFormData("college_location", e.target.value)}
+                        className="mt-1.5"
+                      />
+                    </div>
+
+                    <div>
+                      <Label htmlFor="passing_year">Year of Passing / Expected</Label>
+                      <Input
+                        id="passing_year"
+                        data-testid="input-passing-year"
+                        placeholder="e.g., 2024, 2025"
+                        value={formData.passing_year}
+                        onChange={(e) => updateFormData("passing_year", e.target.value)}
+                        className="mt-1.5"
+                      />
+                    </div>
+
+                    <div>
                       <Label>Key Subjects Studied (Optional)</Label>
                       <Input
                         data-testid="input-subjects"
