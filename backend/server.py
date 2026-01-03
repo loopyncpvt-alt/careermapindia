@@ -528,10 +528,31 @@ EDUCATION_CAREER_MAP = {
     "btech_cse": ["Software Developer", "Data Analyst", "ML Engineer", "Full Stack Developer", "Backend Developer", "DevOps Engineer", "QA Engineer", "Product Manager", "Cybersecurity Analyst"],
     "btech_ece": ["Embedded Systems Engineer", "Software Developer", "DevOps Engineer", "QA Engineer", "Sales Executive"],
     "btech_mechanical": ["Design Engineer", "Production Engineer", "QA Engineer", "Sales Executive", "Business Analyst"],
-    "medical": ["General Physician", "Staff Nurse", "Clinical Pharmacist", "Medical Representative"],
+    "btech_civil": ["Design Engineer", "Production Engineer", "QA Engineer"],
+    "btech_electrical": ["Embedded Systems Engineer", "Design Engineer", "Production Engineer"],
+    # Medical Education
+    "mbbs": ["General Physician", "Healthcare Consultant", "Hospital Administrator", "Clinical Research Associate"],
+    "bds": ["Dental Surgeon", "Healthcare Consultant", "Hospital Administrator"],
+    "nursing": ["Staff Nurse", "Hospital Administrator", "Healthcare Consultant"],
+    "pharmacy": ["Clinical Pharmacist", "Medical Representative", "Clinical Research Associate", "Healthcare Consultant"],
+    "physiotherapy": ["Physiotherapist", "Healthcare Consultant", "Hospital Administrator"],
+    "lab_tech": ["Lab Technician", "Clinical Research Associate", "Medical Coder"],
+    "radiology": ["Radiographer", "Lab Technician", "Hospital Administrator"],
+    "ayurveda": ["Ayurveda Practitioner", "Healthcare Consultant"],
+    "homeopathy": ["Homeopathy Doctor", "Healthcare Consultant"],
+    "optometry": ["Optometrist", "Sales Executive"],
+    "nutrition": ["Dietitian/Nutritionist", "Healthcare Consultant", "Content Writer"],
+    "medical": ["General Physician", "Staff Nurse", "Clinical Pharmacist", "Medical Representative", "Lab Technician", "Hospital Administrator", "Clinical Research Associate", "Medical Coder"],
+    # Commerce & Business
     "commerce": ["Accountant", "Financial Analyst", "Bank PO", "Business Analyst", "Investment Banker", "HR Executive"],
+    "bba": ["Business Analyst", "HR Executive", "Sales Executive", "Product Manager"],
+    "mba": ["Product Manager", "Business Analyst", "HR Executive", "Investment Banker"],
+    # Arts & Humanities
     "arts": ["Content Writer", "Teacher", "HR Executive", "Social Media Manager", "Freelance Content Creator"],
-    "diploma_iti": ["Design Engineer", "Production Engineer", "Data Entry Operator", "Customer Support Executive"],
+    "law": ["Corporate Trainer", "Business Analyst", "HR Executive"],
+    # Technical
+    "bca_mca": ["Software Developer", "Full Stack Developer", "Data Analyst"],
+    "diploma_iti": ["Design Engineer", "Production Engineer", "Data Entry Operator", "Customer Support Executive", "Lab Technician"],
     "12th_pass": ["Data Entry Operator", "Customer Support Executive", "Sales Executive", "Content Writer"]
 }
 
