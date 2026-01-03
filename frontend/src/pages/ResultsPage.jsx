@@ -589,10 +589,10 @@ export default function ResultsPage() {
       });
 
       // If no categorization worked, show all skills
-      if (Object.values(skillCategories).every(arr => arr.length === 0)) {
+      if (Object.values(skillCategories).every(arr => !arr || arr.length === 0)) {
         pdf.setTextColor(60, 60, 60);
         pdf.setFont('helvetica', 'normal');
-        const skillsText = pdf.splitTextToSize(skills.join(' • '), contentWidth - 10);
+        const skillsText = pdf.splitTextToSize(allSkills.join(' • '), contentWidth - 10);
         pdf.text(skillsText, margin + 5, yPos);
         yPos += skillsText.length * 5;
       }
