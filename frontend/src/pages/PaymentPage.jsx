@@ -28,32 +28,32 @@ export default function PaymentPage() {
   const [razorpayLoaded, setRazorpayLoaded] = useState(false);
 
   useEffect(() => {
+    const loadRazorpayScript = () => {
+      const script = document.createElement('script');
+      script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+      script.async = true;
+      script.onload = () => setRazorpayLoaded(true);
+      document.body.appendChild(script);
+    };
+
+    const fetchSubmission = async () => {
+      try {
+        const response = await axios.get(`${API}/career/submission/${submissionId}`);
+        setSubmission(response.data);
+        
+        if (response.data.payment_status === "completed") {
+          navigate(`/results/${submissionId}`);
+        }
+      } catch (error) {
+        console.error("Failed to fetch submission:", error);
+        toast.error("Session expired. Please start again.");
+        navigate("/career-form");
+      }
+    };
+
     fetchSubmission();
     loadRazorpayScript();
-  }, [submissionId]);
-
-  const loadRazorpayScript = () => {
-    const script = document.createElement('script');
-    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-    script.async = true;
-    script.onload = () => setRazorpayLoaded(true);
-    document.body.appendChild(script);
-  };
-
-  const fetchSubmission = async () => {
-    try {
-      const response = await axios.get(`${API}/career/submission/${submissionId}`);
-      setSubmission(response.data);
-      
-      if (response.data.payment_status === "completed") {
-        navigate(`/results/${submissionId}`);
-      }
-    } catch (error) {
-      console.error("Failed to fetch submission:", error);
-      toast.error("Session expired. Please start again.");
-      navigate("/career-form");
-    }
-  };
+  }, [submissionId, navigate]);
 
   const handlePayment = async () => {
     if (!razorpayLoaded) {
