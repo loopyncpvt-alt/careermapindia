@@ -72,68 +72,311 @@ class PaymentVerifyRequest(BaseModel):
     razorpay_signature: str
     submission_id: str
 
-# Career mapping rules
-CAREER_RULES = {
-    "btech_cse": {
-        "python": ["Software Developer", "Data Analyst", "Automation Engineer", "ML Engineer"],
-        "java": ["Backend Developer", "Android Developer", "Enterprise Software Engineer"],
-        "web": ["Full Stack Developer", "Frontend Developer", "UI/UX Developer"],
-        "default": ["Technical Support Engineer", "QA Engineer", "IT Consultant"]
+# Comprehensive Career Database
+CAREER_DATABASE = {
+    # Technology Careers
+    "Software Developer": {
+        "entry_income": "4-8 LPA", "growth_potential": "12-20 LPA in 3 years",
+        "time_to_earning": "3-6 months", "category": "technology",
+        "required_skills": ["Programming", "Problem Solving", "Communication"],
+        "growth_path": "Junior Developer → Senior Developer (2 yrs) → Tech Lead (4 yrs) → Engineering Manager",
+        "description": "Build and maintain software applications for various platforms"
     },
-    "btech_ece": {
-        "embedded": ["Embedded Systems Engineer", "IoT Developer", "Hardware Engineer"],
-        "vlsi": ["VLSI Design Engineer", "Chip Design Engineer", "Verification Engineer"],
-        "default": ["Electronics Engineer", "Technical Sales", "Network Engineer"]
+    "Data Analyst": {
+        "entry_income": "4-7 LPA", "growth_potential": "10-18 LPA in 3 years",
+        "time_to_earning": "2-4 months", "category": "technology",
+        "required_skills": ["SQL", "Excel", "Data Visualization", "Statistics"],
+        "growth_path": "Junior Analyst → Senior Analyst (2 yrs) → Lead Analyst (4 yrs) → Analytics Manager",
+        "description": "Analyze data to help businesses make informed decisions"
     },
-    "btech_mechanical": {
-        "cad": ["Design Engineer", "CAD/CAM Specialist", "Product Designer"],
-        "manufacturing": ["Production Engineer", "Quality Engineer", "Operations Manager"],
-        "default": ["Mechanical Engineer", "Technical Sales", "Project Coordinator"]
+    "ML Engineer": {
+        "entry_income": "6-12 LPA", "growth_potential": "15-30 LPA in 3 years",
+        "time_to_earning": "4-8 months", "category": "technology",
+        "required_skills": ["Python", "Machine Learning", "Mathematics", "Deep Learning"],
+        "growth_path": "ML Engineer → Senior ML Engineer (2 yrs) → ML Lead (4 yrs) → AI Director",
+        "description": "Design and implement machine learning models and systems"
     },
-    "medical": {
-        "mbbs": ["General Physician", "Resident Doctor", "Medical Officer"],
-        "nursing": ["Staff Nurse", "ICU Nurse", "Community Health Nurse"],
-        "pharmacy": ["Clinical Pharmacist", "Medical Representative", "Quality Analyst"],
-        "default": ["Healthcare Administrator", "Medical Coder", "Lab Technician"]
+    "Full Stack Developer": {
+        "entry_income": "5-10 LPA", "growth_potential": "15-25 LPA in 3 years",
+        "time_to_earning": "3-6 months", "category": "technology",
+        "required_skills": ["JavaScript", "React/Angular", "Node.js", "Databases"],
+        "growth_path": "Junior Developer → Full Stack Developer (1.5 yrs) → Senior Developer (3 yrs) → Tech Architect",
+        "description": "Develop both frontend and backend of web applications"
     },
-    "commerce": {
-        "accounting": ["Accountant", "Tax Consultant", "Auditor", "Financial Analyst"],
-        "banking": ["Bank PO", "Relationship Manager", "Credit Analyst"],
-        "default": ["Executive Assistant", "Sales Executive", "Customer Service"]
+    "Backend Developer": {
+        "entry_income": "5-10 LPA", "growth_potential": "12-25 LPA in 3 years",
+        "time_to_earning": "3-6 months", "category": "technology",
+        "required_skills": ["Java/Python", "APIs", "Databases", "System Design"],
+        "growth_path": "Junior Backend Dev → Senior Backend Dev (2 yrs) → Tech Lead (4 yrs) → Principal Engineer",
+        "description": "Build server-side logic and APIs for applications"
     },
-    "arts": {
-        "content": ["Content Writer", "Copywriter", "Social Media Manager"],
-        "teaching": ["Teacher", "Tutor", "Education Counselor"],
-        "default": ["HR Executive", "Administrative Officer", "Public Relations"]
+    "DevOps Engineer": {
+        "entry_income": "5-9 LPA", "growth_potential": "12-22 LPA in 3 years",
+        "time_to_earning": "4-8 months", "category": "technology",
+        "required_skills": ["Linux", "AWS/Azure", "Docker", "CI/CD"],
+        "growth_path": "DevOps Engineer → Senior DevOps (2 yrs) → DevOps Lead (4 yrs) → Platform Engineer",
+        "description": "Manage infrastructure and deployment pipelines"
     },
-    "diploma_iti": {
-        "electrical": ["Electrician", "Maintenance Technician", "Supervisor"],
-        "mechanical": ["Technician", "Machine Operator", "Supervisor"],
-        "default": ["Technical Assistant", "Field Engineer", "Operator"]
+    "QA Engineer": {
+        "entry_income": "3-6 LPA", "growth_potential": "8-15 LPA in 3 years",
+        "time_to_earning": "2-4 months", "category": "technology",
+        "required_skills": ["Testing", "Automation", "Bug Tracking", "Communication"],
+        "growth_path": "QA Engineer → Senior QA (2 yrs) → QA Lead (4 yrs) → QA Manager",
+        "description": "Ensure software quality through testing and automation"
     },
-    "12th_pass": {
-        "default": ["Data Entry Operator", "Sales Executive", "Customer Support", "Retail Associate"]
+    "UI/UX Designer": {
+        "entry_income": "4-8 LPA", "growth_potential": "10-20 LPA in 3 years",
+        "time_to_earning": "2-5 months", "category": "design",
+        "required_skills": ["Figma", "User Research", "Prototyping", "Design Thinking"],
+        "growth_path": "Junior Designer → Senior Designer (2 yrs) → Lead Designer (4 yrs) → Design Director",
+        "description": "Create intuitive and beautiful user interfaces"
+    },
+    "Product Manager": {
+        "entry_income": "8-15 LPA", "growth_potential": "20-40 LPA in 3 years",
+        "time_to_earning": "6-12 months", "category": "management",
+        "required_skills": ["Product Strategy", "Analytics", "Communication", "Leadership"],
+        "growth_path": "Associate PM → Product Manager (2 yrs) → Senior PM (4 yrs) → Director of Product",
+        "description": "Define product vision and roadmap"
+    },
+    "Cybersecurity Analyst": {
+        "entry_income": "5-9 LPA", "growth_potential": "12-25 LPA in 3 years",
+        "time_to_earning": "4-8 months", "category": "technology",
+        "required_skills": ["Network Security", "Ethical Hacking", "SIEM Tools", "Risk Assessment"],
+        "growth_path": "Security Analyst → Senior Analyst (2 yrs) → Security Lead (4 yrs) → CISO",
+        "description": "Protect organizations from cyber threats"
+    },
+    # Business & Finance Careers
+    "Business Analyst": {
+        "entry_income": "5-9 LPA", "growth_potential": "12-22 LPA in 3 years",
+        "time_to_earning": "3-6 months", "category": "business",
+        "required_skills": ["Requirements Analysis", "SQL", "Communication", "Documentation"],
+        "growth_path": "Junior BA → Business Analyst (2 yrs) → Senior BA (4 yrs) → Program Manager",
+        "description": "Bridge gap between business needs and technical solutions"
+    },
+    "Financial Analyst": {
+        "entry_income": "4-8 LPA", "growth_potential": "10-20 LPA in 3 years",
+        "time_to_earning": "3-6 months", "category": "finance",
+        "required_skills": ["Financial Modeling", "Excel", "Valuation", "Research"],
+        "growth_path": "Analyst → Senior Analyst (2 yrs) → Associate (4 yrs) → VP Finance",
+        "description": "Analyze financial data and provide investment recommendations"
+    },
+    "Accountant": {
+        "entry_income": "3-5 LPA", "growth_potential": "6-12 LPA in 3 years",
+        "time_to_earning": "2-4 months", "category": "finance",
+        "required_skills": ["Tally", "Accounting", "Taxation", "GST"],
+        "growth_path": "Junior Accountant → Accountant (2 yrs) → Senior Accountant (4 yrs) → Finance Manager",
+        "description": "Manage financial records and tax compliance"
+    },
+    "Bank PO": {
+        "entry_income": "5-8 LPA", "growth_potential": "10-15 LPA in 5 years",
+        "time_to_earning": "6-12 months (after clearing exam)", "category": "banking",
+        "required_skills": ["Banking Knowledge", "Customer Service", "Reasoning", "Quantitative Aptitude"],
+        "growth_path": "PO → Assistant Manager (3 yrs) → Branch Manager (7 yrs) → Regional Manager",
+        "description": "Manage banking operations and customer relationships"
+    },
+    "Investment Banker": {
+        "entry_income": "8-15 LPA", "growth_potential": "25-50 LPA in 3 years",
+        "time_to_earning": "6-12 months", "category": "finance",
+        "required_skills": ["Financial Modeling", "Valuation", "M&A", "Communication"],
+        "growth_path": "Analyst → Associate (3 yrs) → VP (6 yrs) → Director/MD",
+        "description": "Advise companies on mergers, acquisitions, and capital raising"
+    },
+    # Marketing & Sales Careers
+    "Digital Marketing Manager": {
+        "entry_income": "4-8 LPA", "growth_potential": "12-22 LPA in 3 years",
+        "time_to_earning": "2-4 months", "category": "marketing",
+        "required_skills": ["SEO", "Social Media", "Google Ads", "Analytics"],
+        "growth_path": "Executive → Manager (2 yrs) → Senior Manager (4 yrs) → Marketing Head",
+        "description": "Plan and execute digital marketing campaigns"
+    },
+    "Content Writer": {
+        "entry_income": "2.5-5 LPA", "growth_potential": "6-12 LPA in 3 years",
+        "time_to_earning": "1-2 months", "category": "marketing",
+        "required_skills": ["Writing", "SEO", "Research", "Creativity"],
+        "growth_path": "Content Writer → Senior Writer (2 yrs) → Content Lead (4 yrs) → Content Strategist",
+        "description": "Create engaging content for various platforms"
+    },
+    "Sales Executive": {
+        "entry_income": "2.5-5 LPA + incentives", "growth_potential": "8-15 LPA in 3 years",
+        "time_to_earning": "1-2 months", "category": "sales",
+        "required_skills": ["Communication", "Negotiation", "CRM", "Presentation"],
+        "growth_path": "Sales Exec → Senior Sales (2 yrs) → Team Lead (3 yrs) → Sales Manager",
+        "description": "Drive revenue through customer acquisition"
+    },
+    "Social Media Manager": {
+        "entry_income": "3-6 LPA", "growth_potential": "8-15 LPA in 3 years",
+        "time_to_earning": "1-3 months", "category": "marketing",
+        "required_skills": ["Social Media", "Content Creation", "Analytics", "Community Management"],
+        "growth_path": "Executive → Manager (2 yrs) → Senior Manager (4 yrs) → Head of Social",
+        "description": "Manage brand presence across social media platforms"
+    },
+    # Healthcare Careers
+    "General Physician": {
+        "entry_income": "6-12 LPA", "growth_potential": "15-30 LPA in 5 years",
+        "time_to_earning": "After internship", "category": "healthcare",
+        "required_skills": ["Clinical Skills", "Diagnosis", "Patient Care", "Communication"],
+        "growth_path": "Junior Doctor → Senior Resident → Consultant → Department Head",
+        "description": "Diagnose and treat patients in primary care settings"
+    },
+    "Staff Nurse": {
+        "entry_income": "2.5-5 LPA", "growth_potential": "5-10 LPA in 3 years",
+        "time_to_earning": "1-2 months", "category": "healthcare",
+        "required_skills": ["Patient Care", "Medical Knowledge", "Emergency Response", "Empathy"],
+        "growth_path": "Staff Nurse → Senior Nurse (3 yrs) → Head Nurse (6 yrs) → Nursing Supervisor",
+        "description": "Provide direct patient care in healthcare facilities"
+    },
+    "Clinical Pharmacist": {
+        "entry_income": "3-6 LPA", "growth_potential": "8-15 LPA in 3 years",
+        "time_to_earning": "2-4 months", "category": "healthcare",
+        "required_skills": ["Pharmacology", "Drug Interactions", "Patient Counseling", "Clinical Knowledge"],
+        "growth_path": "Pharmacist → Clinical Pharmacist (2 yrs) → Senior Pharmacist (5 yrs) → Pharmacy Manager",
+        "description": "Ensure safe and effective medication use"
+    },
+    "Medical Representative": {
+        "entry_income": "3-5 LPA + incentives", "growth_potential": "8-15 LPA in 3 years",
+        "time_to_earning": "1-2 months", "category": "healthcare",
+        "required_skills": ["Medical Knowledge", "Sales", "Communication", "Relationship Building"],
+        "growth_path": "MR → Senior MR (2 yrs) → Area Manager (4 yrs) → Regional Manager",
+        "description": "Promote pharmaceutical products to healthcare professionals"
+    },
+    # Engineering Careers
+    "Design Engineer": {
+        "entry_income": "3-6 LPA", "growth_potential": "8-15 LPA in 3 years",
+        "time_to_earning": "2-4 months", "category": "engineering",
+        "required_skills": ["CAD", "Product Design", "Engineering Drawing", "Problem Solving"],
+        "growth_path": "Junior Engineer → Design Engineer (2 yrs) → Senior Engineer (4 yrs) → Design Lead",
+        "description": "Design mechanical components and systems"
+    },
+    "Embedded Systems Engineer": {
+        "entry_income": "4-7 LPA", "growth_potential": "10-18 LPA in 3 years",
+        "time_to_earning": "3-6 months", "category": "technology",
+        "required_skills": ["C/C++", "Microcontrollers", "RTOS", "Hardware Interfacing"],
+        "growth_path": "Junior Engineer → Embedded Engineer (2 yrs) → Senior Engineer (4 yrs) → Tech Lead",
+        "description": "Develop software for embedded systems and IoT devices"
+    },
+    "Production Engineer": {
+        "entry_income": "3-5 LPA", "growth_potential": "7-12 LPA in 3 years",
+        "time_to_earning": "2-4 months", "category": "engineering",
+        "required_skills": ["Manufacturing", "Quality Control", "Process Optimization", "Leadership"],
+        "growth_path": "GET → Production Engineer (2 yrs) → Senior Engineer (4 yrs) → Production Manager",
+        "description": "Oversee manufacturing processes and optimize efficiency"
+    },
+    # Education & Training Careers
+    "Teacher": {
+        "entry_income": "3-6 LPA", "growth_potential": "6-12 LPA in 5 years",
+        "time_to_earning": "1-3 months", "category": "education",
+        "required_skills": ["Subject Knowledge", "Communication", "Patience", "Classroom Management"],
+        "growth_path": "Teacher → Senior Teacher (3 yrs) → Coordinator (6 yrs) → Principal",
+        "description": "Educate and mentor students in academic subjects"
+    },
+    "Corporate Trainer": {
+        "entry_income": "4-8 LPA", "growth_potential": "10-18 LPA in 3 years",
+        "time_to_earning": "2-4 months", "category": "education",
+        "required_skills": ["Training", "Communication", "Presentation", "Domain Knowledge"],
+        "growth_path": "Trainer → Senior Trainer (2 yrs) → Training Manager (4 yrs) → L&D Head",
+        "description": "Train employees on skills and processes"
+    },
+    # Government & PSU Careers
+    "Government Officer (UPSC)": {
+        "entry_income": "7-12 LPA", "growth_potential": "15-25 LPA in 5 years",
+        "time_to_earning": "1-3 years (preparation + selection)", "category": "government",
+        "required_skills": ["General Knowledge", "Analytical Skills", "Communication", "Leadership"],
+        "growth_path": "IAS/IPS Officer → Assistant Secretary → Joint Secretary → Secretary",
+        "description": "Serve in administrative roles in government"
+    },
+    # Freelancing & Entrepreneurship
+    "Freelance Developer": {
+        "entry_income": "5-15 LPA (variable)", "growth_potential": "20-50 LPA in 3 years",
+        "time_to_earning": "1-3 months", "category": "freelancing",
+        "required_skills": ["Programming", "Client Communication", "Project Management", "Marketing"],
+        "growth_path": "Freelancer → Agency Owner → Tech Consultant",
+        "description": "Build software products for clients independently"
+    },
+    "Freelance Content Creator": {
+        "entry_income": "2-8 LPA (variable)", "growth_potential": "10-30 LPA in 3 years",
+        "time_to_earning": "1-2 months", "category": "freelancing",
+        "required_skills": ["Content Creation", "Video Editing", "Social Media", "Branding"],
+        "growth_path": "Content Creator → Influencer → Brand Owner",
+        "description": "Create and monetize digital content"
+    },
+    # Entry-level & Support Roles
+    "Data Entry Operator": {
+        "entry_income": "1.8-3 LPA", "growth_potential": "3-5 LPA in 2 years",
+        "time_to_earning": "1-2 weeks", "category": "support",
+        "required_skills": ["Typing", "MS Office", "Attention to Detail", "Data Management"],
+        "growth_path": "Data Entry → Senior Operator (1 yr) → Team Lead (3 yrs) → Operations Executive",
+        "description": "Enter and manage data in computer systems"
+    },
+    "Customer Support Executive": {
+        "entry_income": "2-4 LPA", "growth_potential": "4-8 LPA in 2 years",
+        "time_to_earning": "1-2 weeks", "category": "support",
+        "required_skills": ["Communication", "Problem Solving", "Patience", "Product Knowledge"],
+        "growth_path": "Support Exec → Senior Exec (1 yr) → Team Lead (2 yrs) → Support Manager",
+        "description": "Assist customers with queries and issues"
+    },
+    "HR Executive": {
+        "entry_income": "3-5 LPA", "growth_potential": "6-12 LPA in 3 years",
+        "time_to_earning": "2-4 months", "category": "hr",
+        "required_skills": ["Recruitment", "Communication", "HR Policies", "Employee Relations"],
+        "growth_path": "HR Exec → HR Manager (3 yrs) → Senior HR Manager (5 yrs) → HR Director",
+        "description": "Manage recruitment and employee relations"
     }
 }
 
-INCOME_DATA = {
-    "Software Developer": {"entry": "4-8 LPA", "growth": "12-20 LPA in 3 years"},
-    "Data Analyst": {"entry": "4-7 LPA", "growth": "10-18 LPA in 3 years"},
-    "ML Engineer": {"entry": "6-12 LPA", "growth": "15-30 LPA in 3 years"},
-    "Backend Developer": {"entry": "5-10 LPA", "growth": "12-25 LPA in 3 years"},
-    "Full Stack Developer": {"entry": "5-10 LPA", "growth": "15-25 LPA in 3 years"},
-    "Automation Engineer": {"entry": "4-8 LPA", "growth": "10-18 LPA in 3 years"},
-    "Design Engineer": {"entry": "3-6 LPA", "growth": "8-15 LPA in 3 years"},
-    "General Physician": {"entry": "6-12 LPA", "growth": "15-30 LPA in 5 years"},
-    "Staff Nurse": {"entry": "2.5-5 LPA", "growth": "5-10 LPA in 3 years"},
-    "Accountant": {"entry": "3-5 LPA", "growth": "6-12 LPA in 3 years"},
-    "Bank PO": {"entry": "5-8 LPA", "growth": "10-15 LPA in 5 years"},
-    "Content Writer": {"entry": "2.5-5 LPA", "growth": "6-12 LPA in 3 years"},
-    "Teacher": {"entry": "3-6 LPA", "growth": "6-12 LPA in 5 years"},
-    "Electrician": {"entry": "2-4 LPA", "growth": "4-8 LPA in 3 years"},
-    "Data Entry Operator": {"entry": "1.8-3 LPA", "growth": "3-5 LPA in 2 years"},
-    "Sales Executive": {"entry": "2.5-5 LPA", "growth": "5-10 LPA in 3 years"},
-    "default": {"entry": "2.5-5 LPA", "growth": "5-10 LPA in 3 years"}
+# Interest to Career Mapping
+INTEREST_CAREER_MAP = {
+    "Technology": ["Software Developer", "Data Analyst", "ML Engineer", "Full Stack Developer", "DevOps Engineer", "Cybersecurity Analyst"],
+    "Business": ["Business Analyst", "Product Manager", "Sales Executive", "HR Executive"],
+    "Healthcare": ["General Physician", "Staff Nurse", "Clinical Pharmacist", "Medical Representative"],
+    "Education": ["Teacher", "Corporate Trainer"],
+    "Finance": ["Financial Analyst", "Accountant", "Bank PO", "Investment Banker"],
+    "Marketing": ["Digital Marketing Manager", "Content Writer", "Social Media Manager"],
+    "Design": ["UI/UX Designer", "Design Engineer"],
+    "Writing": ["Content Writer", "Social Media Manager"],
+    "Research": ["Data Analyst", "Business Analyst", "Financial Analyst"],
+    "Management": ["Product Manager", "HR Executive", "Production Engineer"],
+    "Entrepreneurship": ["Freelance Developer", "Freelance Content Creator"],
+    "Social Work": ["Teacher", "Staff Nurse", "HR Executive"],
+    "Government Jobs": ["Government Officer (UPSC)", "Bank PO"],
+    "Freelancing": ["Freelance Developer", "Freelance Content Creator", "Content Writer"]
+}
+
+# Skill to Career Mapping
+SKILL_CAREER_MAP = {
+    "Python": ["Software Developer", "Data Analyst", "ML Engineer", "DevOps Engineer", "Freelance Developer"],
+    "Java": ["Software Developer", "Backend Developer", "Full Stack Developer"],
+    "JavaScript": ["Full Stack Developer", "Backend Developer", "UI/UX Designer"],
+    "HTML/CSS": ["Full Stack Developer", "UI/UX Designer", "Freelance Developer"],
+    "React": ["Full Stack Developer", "UI/UX Designer"],
+    "SQL": ["Data Analyst", "Business Analyst", "Backend Developer"],
+    "Excel": ["Data Analyst", "Financial Analyst", "Accountant", "Business Analyst"],
+    "Tally": ["Accountant"],
+    "Data Analysis": ["Data Analyst", "Business Analyst", "Financial Analyst"],
+    "Machine Learning": ["ML Engineer", "Data Analyst"],
+    "Communication": ["Sales Executive", "HR Executive", "Teacher", "Customer Support Executive"],
+    "Leadership": ["Product Manager", "HR Executive", "Teacher"],
+    "Problem Solving": ["Software Developer", "Business Analyst", "QA Engineer"],
+    "AutoCAD": ["Design Engineer", "Production Engineer"],
+    "Photoshop": ["UI/UX Designer", "Social Media Manager"],
+    "Video Editing": ["Freelance Content Creator", "Social Media Manager"],
+    "Digital Marketing": ["Digital Marketing Manager", "Social Media Manager"],
+    "Content Writing": ["Content Writer", "Social Media Manager", "Freelance Content Creator"],
+    "Sales": ["Sales Executive", "Medical Representative"],
+    "Accounting": ["Accountant", "Financial Analyst"],
+    "Finance": ["Financial Analyst", "Investment Banker", "Bank PO"],
+    "Banking Operations": ["Bank PO", "Financial Analyst"]
+}
+
+# Education to Career Mapping
+EDUCATION_CAREER_MAP = {
+    "btech_cse": ["Software Developer", "Data Analyst", "ML Engineer", "Full Stack Developer", "Backend Developer", "DevOps Engineer", "QA Engineer", "Product Manager", "Cybersecurity Analyst"],
+    "btech_ece": ["Embedded Systems Engineer", "Software Developer", "DevOps Engineer", "QA Engineer", "Sales Executive"],
+    "btech_mechanical": ["Design Engineer", "Production Engineer", "QA Engineer", "Sales Executive", "Business Analyst"],
+    "medical": ["General Physician", "Staff Nurse", "Clinical Pharmacist", "Medical Representative"],
+    "commerce": ["Accountant", "Financial Analyst", "Bank PO", "Business Analyst", "Investment Banker", "HR Executive"],
+    "arts": ["Content Writer", "Teacher", "HR Executive", "Social Media Manager", "Freelance Content Creator"],
+    "diploma_iti": ["Design Engineer", "Production Engineer", "Data Entry Operator", "Customer Support Executive"],
+    "12th_pass": ["Data Entry Operator", "Customer Support Executive", "Sales Executive", "Content Writer"]
 }
 
 def get_education_category(education: str, stream: str) -> str:
