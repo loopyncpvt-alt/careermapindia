@@ -191,6 +191,217 @@ class CareerMapIndiaAPITester:
             return True
         return False
 
+    def test_medical_nursing_career_mapping(self):
+        """Test nursing student gets nursing-specific careers"""
+        nursing_data = {
+            "name": "Nursing Student",
+            "email": "nursing@example.com",
+            "phone": "9876543210",
+            "age": 21,
+            "highest_education": "Bachelor's Degree",
+            "stream_branch": "Nursing (BSc/GNM)",
+            "college_name": "Medical College",
+            "college_location": "Mumbai",
+            "current_year": "Final Year",
+            "passing_year": "2025",
+            "subjects_studied": ["Anatomy", "Physiology", "Nursing Care"],
+            "skills": ["Patient Care", "Clinical Assessment", "First Aid & BLS"],
+            "interests": ["Healthcare", "Patient Care"],
+            "location_tier": "Tier-1",
+            "time_available": "2-3 hrs",
+            "financial_pressure": "Medium",
+            "career_goal": "job"
+        }
+        
+        success, response = self.run_test("Nursing Career Mapping", "POST", "career/submit", 200, nursing_data)
+        if success and 'career_results' in response:
+            careers = response['career_results']['careers']
+            career_titles = [c['title'] for c in careers]
+            
+            expected_nursing_careers = ["Staff Nurse", "Hospital Administrator"]
+            found_careers = [c for c in expected_nursing_careers if c in career_titles]
+            
+            if len(found_careers) >= 1:
+                print(f"✅ Nursing careers found: {found_careers}")
+                return True
+            else:
+                print(f"❌ Expected nursing careers not found. Got: {career_titles[:3]}")
+                return False
+        return False
+
+    def test_pharmacy_career_mapping(self):
+        """Test pharmacy student gets pharmacy-specific careers"""
+        pharmacy_data = {
+            "name": "Pharmacy Student",
+            "email": "pharmacy@example.com",
+            "phone": "9876543210",
+            "age": 22,
+            "highest_education": "Bachelor's Degree",
+            "stream_branch": "Pharmacy (BPharm/DPharm)",
+            "college_name": "Pharmacy College",
+            "college_location": "Delhi",
+            "current_year": "Final Year",
+            "passing_year": "2025",
+            "subjects_studied": ["Pharmacology", "Drug Chemistry"],
+            "skills": ["Pharmacology", "Patient Counseling", "Medical Knowledge"],
+            "interests": ["Healthcare", "Medicine"],
+            "location_tier": "Tier-1",
+            "time_available": "2-3 hrs",
+            "financial_pressure": "Medium",
+            "career_goal": "job"
+        }
+        
+        success, response = self.run_test("Pharmacy Career Mapping", "POST", "career/submit", 200, pharmacy_data)
+        if success and 'career_results' in response:
+            careers = response['career_results']['careers']
+            career_titles = [c['title'] for c in careers]
+            
+            expected_pharmacy_careers = ["Clinical Pharmacist", "Medical Representative"]
+            found_careers = [c for c in expected_pharmacy_careers if c in career_titles]
+            
+            if len(found_careers) >= 1:
+                print(f"✅ Pharmacy careers found: {found_careers}")
+                return True
+            else:
+                print(f"❌ Expected pharmacy careers not found. Got: {career_titles[:3]}")
+                return False
+        return False
+
+    def test_medical_30day_plan(self):
+        """Test medical student gets medical-specific 30-day plan"""
+        medical_data = {
+            "name": "Medical Student",
+            "email": "medical@example.com",
+            "phone": "9876543210",
+            "age": 23,
+            "highest_education": "MBBS / Medical",
+            "stream_branch": "MBBS",
+            "college_name": "Medical College",
+            "college_location": "Chennai",
+            "current_year": "Final Year",
+            "passing_year": "2025",
+            "subjects_studied": ["Medicine", "Surgery", "Pathology"],
+            "skills": ["Clinical Assessment", "Patient Care", "Medical Documentation"],
+            "interests": ["Healthcare", "Medicine"],
+            "location_tier": "Tier-1",
+            "time_available": "2-3 hrs",
+            "financial_pressure": "Medium",
+            "career_goal": "job"
+        }
+        
+        success, response = self.run_test("Medical 30-day Plan", "POST", "career/submit", 200, medical_data)
+        if success and 'career_results' in response:
+            checklist = response['career_results'].get('checklist', [])
+            
+            # Check for medical-specific steps
+            medical_keywords = ["licensing", "medical CV", "clinical", "hospital", "Medical Council"]
+            found_medical_steps = 0
+            
+            for item in checklist:
+                action = item.get('action', '').lower()
+                for keyword in medical_keywords:
+                    if keyword.lower() in action:
+                        found_medical_steps += 1
+                        break
+            
+            if found_medical_steps >= 3:
+                print(f"✅ Medical-specific 30-day plan validated - found {found_medical_steps} medical steps")
+                return True
+            else:
+                print(f"❌ Medical 30-day plan not specific enough - found only {found_medical_steps} medical steps")
+                return False
+        return False
+
+    def test_commerce_30day_plan(self):
+        """Test commerce student gets commerce-specific 30-day plan"""
+        commerce_data = {
+            "name": "Commerce Student",
+            "email": "commerce@example.com",
+            "phone": "9876543210",
+            "age": 21,
+            "highest_education": "BBA / BCom",
+            "stream_branch": "Finance",
+            "college_name": "Commerce College",
+            "college_location": "Pune",
+            "current_year": "Final Year",
+            "passing_year": "2025",
+            "subjects_studied": ["Accounting", "Finance", "Taxation"],
+            "skills": ["Accounting", "Tally", "Excel"],
+            "interests": ["Finance", "Business"],
+            "location_tier": "Tier-2",
+            "time_available": "2-3 hrs",
+            "financial_pressure": "Medium",
+            "career_goal": "job"
+        }
+        
+        success, response = self.run_test("Commerce 30-day Plan", "POST", "career/submit", 200, commerce_data)
+        if success and 'career_results' in response:
+            checklist = response['career_results'].get('checklist', [])
+            
+            # Check for commerce-specific steps
+            commerce_keywords = ["CA", "Tally", "banking", "accounting", "GST", "finance"]
+            found_commerce_steps = 0
+            
+            for item in checklist:
+                action = item.get('action', '').lower()
+                for keyword in commerce_keywords:
+                    if keyword.lower() in action:
+                        found_commerce_steps += 1
+                        break
+            
+            if found_commerce_steps >= 3:
+                print(f"✅ Commerce-specific 30-day plan validated - found {found_commerce_steps} commerce steps")
+                return True
+            else:
+                print(f"❌ Commerce 30-day plan not specific enough - found only {found_commerce_steps} commerce steps")
+                return False
+        return False
+
+    def test_engineering_30day_plan(self):
+        """Test engineering student gets tech-specific 30-day plan"""
+        engineering_data = {
+            "name": "Engineering Student",
+            "email": "engineering@example.com",
+            "phone": "9876543210",
+            "age": 22,
+            "highest_education": "BTech / BE",
+            "stream_branch": "Computer Science (CSE)",
+            "college_name": "Engineering College",
+            "college_location": "Bangalore",
+            "current_year": "Final Year",
+            "passing_year": "2025",
+            "subjects_studied": ["Data Structures", "Algorithms", "Database"],
+            "skills": ["Python", "Java", "SQL"],
+            "interests": ["Technology", "Software"],
+            "location_tier": "Tier-1",
+            "time_available": "2-3 hrs",
+            "financial_pressure": "Medium",
+            "career_goal": "job"
+        }
+        
+        success, response = self.run_test("Engineering 30-day Plan", "POST", "career/submit", 200, engineering_data)
+        if success and 'career_results' in response:
+            checklist = response['career_results'].get('checklist', [])
+            
+            # Check for tech-specific steps
+            tech_keywords = ["DSA", "LeetCode", "GitHub", "portfolio", "technical", "programming"]
+            found_tech_steps = 0
+            
+            for item in checklist:
+                action = item.get('action', '').lower()
+                for keyword in tech_keywords:
+                    if keyword.lower() in action:
+                        found_tech_steps += 1
+                        break
+            
+            if found_tech_steps >= 3:
+                print(f"✅ Engineering-specific 30-day plan validated - found {found_tech_steps} tech steps")
+                return True
+            else:
+                print(f"❌ Engineering 30-day plan not specific enough - found only {found_tech_steps} tech steps")
+                return False
+        return False
+
     def test_invalid_endpoints(self):
         """Test invalid endpoints return proper errors"""
         # Test non-existent submission
