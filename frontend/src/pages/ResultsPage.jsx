@@ -1040,7 +1040,7 @@ export default function ResultsPage() {
                       Technical Skills
                     </h3>
                     <div className="flex flex-wrap gap-2 mt-2">
-                      {resume_data.skills.map((skill) => (
+                      {(Array.isArray(resume_data.skills) ? resume_data.skills : (resume_data.skills?.all || [])).map((skill) => (
                         <Badge key={skill} variant="secondary" className="text-xs">
                           {skill}
                         </Badge>
