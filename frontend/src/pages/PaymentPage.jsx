@@ -143,7 +143,6 @@ export default function PaymentPage() {
           enabled: true,
           max_count: 3
         }
-        }
       };
 
       const razorpay = new window.Razorpay(options);
