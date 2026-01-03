@@ -556,18 +556,28 @@ export default function ResultsPage() {
       pdf.text('TECHNICAL SKILLS', margin + 10, yPos + 5.5);
       yPos += 12;
 
-      // Skills in grid format
-      const skills = resume_data.skills;
+      // Handle both old format (array) and new format (object)
+      const skillsData = resume_data.skills;
+      const allSkills = Array.isArray(skillsData) ? skillsData : (skillsData?.all || []);
+      
       const skillCategories = {
-        'Technical': skills.filter(s => ['Python', 'Java', 'JavaScript', 'HTML/CSS', 'React', 'SQL', 'Machine Learning', 'Data Analysis', 'AutoCAD'].includes(s)),
-        'Tools & Software': skills.filter(s => ['Excel', 'Tally', 'Photoshop', 'Video Editing'].includes(s)),
-        'Soft Skills': skills.filter(s => ['Communication', 'Leadership', 'Problem Solving', 'Sales'].includes(s)),
-        'Domain Knowledge': skills.filter(s => ['Digital Marketing', 'Content Writing', 'Accounting', 'Finance', 'Banking Operations'].includes(s))
+        'Technical': Array.isArray(skillsData) 
+          ? allSkills.filter(s => ['Python', 'Java', 'JavaScript', 'HTML/CSS', 'React', 'SQL', 'Machine Learning', 'Data Analysis', 'AutoCAD'].includes(s))
+          : (skillsData?.technical || []),
+        'Tools & Software': Array.isArray(skillsData)
+          ? allSkills.filter(s => ['Excel', 'Tally', 'Photoshop', 'Video Editing'].includes(s))
+          : (skillsData?.tools || []),
+        'Soft Skills': Array.isArray(skillsData)
+          ? allSkills.filter(s => ['Communication', 'Leadership', 'Problem Solving', 'Sales'].includes(s))
+          : (skillsData?.soft || []),
+        'Domain Knowledge': Array.isArray(skillsData)
+          ? allSkills.filter(s => ['Digital Marketing', 'Content Writing', 'Accounting', 'Finance', 'Banking Operations'].includes(s))
+          : (skillsData?.domain || [])
       };
 
       pdf.setFontSize(10);
       Object.entries(skillCategories).forEach(([category, categorySkills]) => {
-        if (categorySkills.length > 0) {
+        if (categorySkills && categorySkills.length > 0) {
           pdf.setFont('helvetica', 'bold');
           pdf.setTextColor(15, 23, 42);
           pdf.text(category + ':', margin + 5, yPos);
