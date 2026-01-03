@@ -101,13 +101,48 @@ export default function PaymentPage() {
           submission_id: submissionId
         },
         theme: {
-          color: "#0f172a"
+          color: "#0f172a",
+          backdrop_color: "rgba(0,0,0,0.7)"
+        },
+        config: {
+          display: {
+            blocks: {
+              utib: {
+                name: "Pay using UPI",
+                instruments: [
+                  {
+                    method: "upi",
+                    flows: ["qr", "collect", "intent"]
+                  }
+                ]
+              },
+              other: {
+                name: "Other Payment Methods",
+                instruments: [
+                  { method: "card" },
+                  { method: "netbanking" },
+                  { method: "wallet" }
+                ]
+              }
+            },
+            sequence: ["block.utib", "block.other"],
+            preferences: {
+              show_default_blocks: true
+            }
+          }
         },
         modal: {
           ondismiss: function() {
             setIsLoading(false);
             toast.info("Payment cancelled");
-          }
+          },
+          confirm_close: true,
+          escape: false
+        },
+        retry: {
+          enabled: true,
+          max_count: 3
+        }
         }
       };
 
