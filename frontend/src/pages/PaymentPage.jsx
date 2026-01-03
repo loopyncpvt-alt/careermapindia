@@ -297,14 +297,54 @@ export default function PaymentPage() {
           </Card>
 
           {/* Payment Methods */}
-          <div className="mt-6 text-center">
-            <p className="text-sm text-muted-foreground mb-3">Secure payment powered by</p>
-            <div className="flex items-center justify-center gap-4">
-              <img src="https://razorpay.com/assets/razorpay-logo.svg" alt="Razorpay" className="h-6 opacity-60" />
+          <div className="mt-6">
+            <p className="text-sm text-muted-foreground mb-4 text-center">Pay easily with</p>
+            
+            {/* UPI Apps */}
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <div className="flex items-center gap-2 px-4 py-2 bg-white rounded-lg border shadow-sm">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg" alt="UPI" className="h-6" />
+                <span className="text-sm font-medium">UPI</span>
+              </div>
+              <div className="flex items-center gap-2 px-4 py-2 bg-white rounded-lg border shadow-sm">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Google_Pay_Logo.svg/512px-Google_Pay_Logo.svg.png" alt="Google Pay" className="h-6" />
+                <span className="text-sm font-medium">GPay</span>
+              </div>
+              <div className="flex items-center gap-2 px-4 py-2 bg-white rounded-lg border shadow-sm">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Paytm_Logo_%28standalone%29.svg/512px-Paytm_Logo_%28standalone%29.svg.png" alt="Paytm" className="h-5" />
+              </div>
+              <div className="flex items-center gap-2 px-4 py-2 bg-white rounded-lg border shadow-sm">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/PhonePe_Logo.svg/512px-PhonePe_Logo.svg.png" alt="PhonePe" className="h-6" />
+              </div>
             </div>
-            <p className="text-xs text-muted-foreground mt-4">
-              UPI • Cards • Net Banking • Wallets
-            </p>
+
+            {/* QR Code Info */}
+            <div className="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-xl p-4 mb-4 border border-purple-100">
+              <div className="flex items-center justify-center gap-3">
+                <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                  <svg className="w-6 h-6 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+                  </svg>
+                </div>
+                <div className="text-center">
+                  <p className="text-sm font-semibold text-purple-800">Scan & Pay with QR Code</p>
+                  <p className="text-xs text-purple-600">Use any UPI app to scan and pay instantly</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Other Methods */}
+            <div className="flex items-center justify-center gap-2 flex-wrap">
+              <span className="px-3 py-1 bg-muted rounded-full text-xs text-muted-foreground">Credit/Debit Cards</span>
+              <span className="px-3 py-1 bg-muted rounded-full text-xs text-muted-foreground">Net Banking</span>
+              <span className="px-3 py-1 bg-muted rounded-full text-xs text-muted-foreground">Wallets</span>
+            </div>
+
+            {/* Powered by */}
+            <div className="flex items-center justify-center gap-2 mt-4">
+              <span className="text-xs text-muted-foreground">Secured by</span>
+              <img src="https://razorpay.com/assets/razorpay-logo.svg" alt="Razorpay" className="h-4 opacity-70" />
+            </div>
           </div>
 
           {/* Note */}
