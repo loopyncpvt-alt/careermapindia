@@ -546,11 +546,7 @@ def generate_resume_data(form_data: CareerFormData, career_results: dict) -> dic
     primary_role = career_results['careers'][0]['title'] if career_results['careers'] else 'relevant field'
     
     # Generate professional summary based on profile
-    summary_templates = [
-        f"Results-driven {form_data.highest_education} graduate with a strong foundation in {form_data.stream_branch or 'relevant domain'}. Demonstrated proficiency in {', '.join(form_data.skills[:3]) if form_data.skills else 'core competencies'}. Seeking to leverage academic knowledge and practical skills to contribute effectively as a {primary_role}.",
-        f"Motivated and detail-oriented professional with {form_data.highest_education} background. Skilled in {', '.join(form_data.skills[:3]) if form_data.skills else 'multiple areas'} with a passion for {', '.join(form_data.interests[:2]) if form_data.interests else 'continuous learning'}. Looking to apply analytical abilities and technical skills in a challenging {primary_role} position.",
-        f"Ambitious {form_data.highest_education} graduate eager to launch career in {primary_role}. Strong academic foundation in {form_data.stream_branch or 'core subjects'} combined with practical skills in {', '.join(form_data.skills[:2]) if form_data.skills else 'relevant technologies'}. Committed to delivering value and growing professionally."
-    ]
+    professional_summary = f"Results-driven {form_data.highest_education} graduate from {form_data.college_name or 'a reputed institution'} with a strong foundation in {form_data.stream_branch or 'relevant domain'}. Demonstrated proficiency in {', '.join(form_data.skills[:3]) if form_data.skills else 'core competencies'}. Seeking to leverage academic knowledge and practical skills to contribute effectively as a {primary_role}. Committed to continuous learning and professional development with strong analytical and problem-solving abilities."
     
     # Categorize skills
     technical_skills = [s for s in form_data.skills if s in ["Python", "Java", "JavaScript", "HTML/CSS", "React", "SQL", "Machine Learning", "Data Analysis", "AutoCAD", "Excel"]]
@@ -558,38 +554,77 @@ def generate_resume_data(form_data: CareerFormData, career_results: dict) -> dic
     tools_skills = [s for s in form_data.skills if s in ["Tally", "Photoshop", "Video Editing"]]
     domain_skills = [s for s in form_data.skills if s in ["Digital Marketing", "Content Writing", "Accounting", "Finance", "Banking Operations"]]
     
+    # Generate projects based on skills
+    projects = []
+    if any(s in form_data.skills for s in ["Python", "Java", "JavaScript"]):
+        projects.append({
+            "title": "Software Development Project",
+            "description": f"Developed application using {form_data.skills[0] if form_data.skills else 'programming languages'} demonstrating practical implementation of software engineering concepts.",
+            "technologies": form_data.skills[:3] if form_data.skills else ["Programming"]
+        })
+    if any(s in form_data.skills for s in ["Data Analysis", "Excel", "SQL"]):
+        projects.append({
+            "title": "Data Analysis Project",
+            "description": "Performed comprehensive data analysis to derive insights and support decision-making processes using statistical methods and visualization tools.",
+            "technologies": ["Excel", "Data Visualization", "Statistical Analysis"]
+        })
+    if any(s in form_data.skills for s in ["Machine Learning"]):
+        projects.append({
+            "title": "Machine Learning Project",
+            "description": "Built and trained ML models for prediction and classification tasks, achieving significant accuracy improvements through feature engineering.",
+            "technologies": ["Python", "Scikit-learn", "Pandas", "NumPy"]
+        })
+    if not projects:
+        projects.append({
+            "title": "Academic Capstone Project",
+            "description": f"Completed comprehensive project in {form_data.stream_branch or form_data.highest_education} demonstrating practical application of theoretical concepts learned during coursework.",
+            "technologies": form_data.subjects_studied[:3] if form_data.subjects_studied else ["Domain Knowledge"]
+        })
+    
+    # Achievements
+    achievements = [
+        f"Successfully completed {form_data.highest_education} from {form_data.college_name or 'reputed institution'}",
+        f"Developed proficiency in {len(form_data.skills)} technical and soft skills",
+        f"Strong academic foundation with focus on {form_data.stream_branch or 'core subjects'}"
+    ]
+    if form_data.interests:
+        achievements.append(f"Active interest in {', '.join(form_data.interests[:2])} with continuous self-learning")
+    
     return {
         "personal": {
             "name": form_data.name,
             "email": form_data.email,
             "phone": form_data.phone or "Not provided",
-            "location": f"{form_data.location_tier} City, India"
+            "location": f"{form_data.college_location or form_data.location_tier + ' City'}, India",
+            "linkedin": "",
+            "portfolio": ""
         },
-        "professional_summary": summary_templates[0],
-        "objective": f"To secure a challenging position as {primary_role} where I can utilize my skills in {', '.join(form_data.skills[:2]) if form_data.skills else 'relevant areas'} to contribute to organizational success while continuously developing my expertise.",
+        "professional_summary": professional_summary,
+        "objective": f"To secure a challenging position as {primary_role} where I can utilize my skills in {', '.join(form_data.skills[:2]) if form_data.skills else 'relevant areas'} to contribute to organizational success while continuously developing my expertise. Eager to work in a dynamic environment that fosters growth and innovation.",
         "education": {
             "degree": form_data.highest_education,
             "stream": form_data.stream_branch or "General",
+            "college": form_data.college_name or "Institution Name",
+            "college_location": form_data.college_location or "",
             "year": form_data.current_year,
-            "subjects": form_data.subjects_studied if form_data.subjects_studied else []
+            "passing_year": form_data.passing_year or "",
+            "subjects": form_data.subjects_studied if form_data.subjects_studied else [],
+            "cgpa": ""
         },
         "skills": {
             "all": form_data.skills,
             "technical": technical_skills if technical_skills else form_data.skills[:4],
-            "soft": soft_skills if soft_skills else ["Communication", "Problem Solving"],
-            "tools": tools_skills,
+            "soft": soft_skills if soft_skills else ["Communication", "Problem Solving", "Team Collaboration", "Time Management"],
+            "tools": tools_skills if tools_skills else ["MS Office", "Google Workspace"],
             "domain": domain_skills
         },
+        "projects": projects,
+        "achievements": achievements,
         "interests": form_data.interests,
         "target_roles": [c["title"] for c in career_results["careers"][:5]],
-        "career_highlights": [
-            f"Strong foundation in {form_data.stream_branch or form_data.highest_education}",
-            f"Proficient in {form_data.skills[0] if form_data.skills else 'core competencies'}",
-            f"Passionate about {form_data.interests[0] if form_data.interests else 'professional growth'}",
-            f"Available for {form_data.time_available} dedicated learning/work daily"
-        ],
-        "languages": ["English", "Hindi"],
-        "strengths": ["Quick Learner", "Team Player", "Adaptable", "Detail-oriented"]
+        "certifications": [],
+        "languages": ["English (Professional)", "Hindi (Native)"],
+        "strengths": ["Quick Learner", "Team Player", "Adaptable", "Detail-oriented", "Self-motivated", "Analytical Thinking"]
     }
 
 # AI-enhanced career suggestions
