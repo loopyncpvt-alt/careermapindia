@@ -558,30 +558,76 @@ EDUCATION_CAREER_MAP = {
 
 def get_education_category(education: str, stream: str) -> str:
     education_lower = education.lower()
-    stream_lower = stream.lower()
+    stream_lower = stream.lower() if stream else ""
     
-    if "btech" in education_lower or "be" in education_lower:
-        if "cse" in stream_lower or "computer" in stream_lower or "it" in stream_lower:
+    # BTech/Engineering
+    if "btech" in education_lower or "be " in education_lower or "b.e" in education_lower:
+        if "cse" in stream_lower or "computer" in stream_lower or "it" in stream_lower or "software" in stream_lower:
             return "btech_cse"
-        elif "ece" in stream_lower or "electronics" in stream_lower:
+        elif "ece" in stream_lower or "electronics" in stream_lower or "communication" in stream_lower:
             return "btech_ece"
         elif "mechanical" in stream_lower:
             return "btech_mechanical"
+        elif "civil" in stream_lower:
+            return "btech_civil"
+        elif "electrical" in stream_lower:
+            return "btech_electrical"
         return "btech_cse"
-    elif "mbbs" in education_lower or "medical" in education_lower:
+    
+    # Medical/Healthcare
+    elif "mbbs" in education_lower or "mbbs" in stream_lower:
+        return "mbbs"
+    elif "bds" in stream_lower or "dental" in stream_lower:
+        return "bds"
+    elif "nursing" in stream_lower or "gnm" in stream_lower or "bsc nursing" in stream_lower:
+        return "nursing"
+    elif "pharmacy" in stream_lower or "bpharm" in stream_lower or "dpharm" in stream_lower:
+        return "pharmacy"
+    elif "physiotherapy" in stream_lower or "bpt" in stream_lower:
+        return "physiotherapy"
+    elif "radiology" in stream_lower:
+        return "radiology"
+    elif "lab" in stream_lower or "mlt" in stream_lower:
+        return "lab_tech"
+    elif "ayurveda" in stream_lower or "bams" in stream_lower:
+        return "ayurveda"
+    elif "homeopathy" in stream_lower or "bhms" in stream_lower:
+        return "homeopathy"
+    elif "unani" in stream_lower or "bums" in stream_lower:
+        return "ayurveda"
+    elif "optometry" in stream_lower:
+        return "optometry"
+    elif "nutrition" in stream_lower or "dietitian" in stream_lower:
+        return "nutrition"
+    elif "medical" in education_lower:
         return "medical"
-    elif "nursing" in stream_lower:
-        return "medical"
-    elif "pharmacy" in stream_lower:
-        return "medical"
+    
+    # Commerce & Business
+    elif "bba" in education_lower or "mba" in education_lower:
+        return "bba"
     elif "commerce" in stream_lower or "bcom" in education_lower:
         return "commerce"
-    elif "arts" in stream_lower or "ba" in education_lower:
+    
+    # BCA/MCA
+    elif "bca" in education_lower or "mca" in education_lower:
+        return "bca_mca"
+    
+    # Law
+    elif "law" in education_lower or "llb" in education_lower:
+        return "law"
+    
+    # Arts
+    elif "arts" in stream_lower or "ba " in education_lower or "b.a" in education_lower:
         return "arts"
+    
+    # Diploma/ITI
     elif "diploma" in education_lower or "iti" in education_lower:
         return "diploma_iti"
+    
+    # 12th Pass
     elif "12th" in education_lower or "hsc" in education_lower:
         return "12th_pass"
+    
     return "12th_pass"
 
 def get_careers_by_skills(skills: List[str]) -> List[str]:
