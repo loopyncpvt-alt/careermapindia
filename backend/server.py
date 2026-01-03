@@ -800,30 +800,84 @@ async def get_education_options():
             "MBBS / Medical",
             "BBA / BCom",
             "BA / BSc",
+            "BCA / MCA",
+            "LLB / Law",
             "Master's Degree",
+            "PhD",
             "Other"
         ],
         "streams": {
-            "BTech / BE": ["Computer Science (CSE)", "Electronics (ECE)", "Mechanical", "Civil", "Electrical", "IT", "Other"],
-            "MBBS / Medical": ["MBBS", "BDS", "BAMS", "BHMS", "Nursing", "Pharmacy", "Physiotherapy", "Other"],
-            "Bachelor's Degree": ["Science", "Commerce", "Arts", "Other"],
-            "BBA / BCom": ["Finance", "Marketing", "HR", "Accounting", "General"],
-            "Diploma": ["Mechanical", "Electrical", "Civil", "Computer", "Electronics", "Other"],
-            "ITI": ["Electrician", "Fitter", "Welder", "Mechanic", "Computer Operator", "Other"]
+            "BTech / BE": ["Computer Science (CSE)", "Electronics (ECE)", "Mechanical", "Civil", "Electrical", "IT", "Chemical", "Biotechnology", "Aerospace", "Other"],
+            "MBBS / Medical": ["MBBS", "BDS (Dental)", "BAMS (Ayurveda)", "BHMS (Homeopathy)", "BUMS (Unani)", "Nursing (BSc/GNM)", "Pharmacy (BPharm/DPharm)", "Physiotherapy (BPT)", "Radiology", "Medical Lab Technology", "Optometry", "Other"],
+            "Bachelor's Degree": ["BSc Physics", "BSc Chemistry", "BSc Biology", "BSc Mathematics", "BSc Computer Science", "BSc Agriculture", "BSc Biotechnology", "BCom", "BA Economics", "BA Psychology", "BA Sociology", "Other"],
+            "BBA / BCom": ["Finance", "Marketing", "HR Management", "Accounting", "International Business", "Operations", "General"],
+            "BA / BSc": ["Arts", "Science", "Humanities", "Social Sciences", "Other"],
+            "BCA / MCA": ["Computer Applications", "Software Development", "Data Science", "Other"],
+            "LLB / Law": ["Corporate Law", "Criminal Law", "Civil Law", "Intellectual Property", "Other"],
+            "Diploma": ["Mechanical", "Electrical", "Civil", "Computer", "Electronics", "Automobile", "Other"],
+            "ITI": ["Electrician", "Fitter", "Welder", "Mechanic", "Plumber", "Carpenter", "Computer Operator", "Other"]
+        },
+        "skills_by_domain": {
+            "technology": [
+                "Python", "Java", "JavaScript", "C/C++", "HTML/CSS", "React", "Node.js", "SQL", 
+                "MongoDB", "AWS/Cloud", "Git/GitHub", "Machine Learning", "Data Science", 
+                "Cybersecurity", "DevOps", "Mobile Development", "API Development"
+            ],
+            "medical": [
+                "Patient Care", "Clinical Assessment", "Medical Diagnosis", "First Aid & BLS",
+                "Anatomy & Physiology", "Pharmacology", "Medical Documentation", "ECG Reading",
+                "Blood Sample Collection", "Injection Administration", "Wound Dressing",
+                "Patient Counseling", "Medical Imaging", "Lab Testing", "Infection Control",
+                "Emergency Care", "Health Education", "Medical Ethics"
+            ],
+            "commerce": [
+                "Accounting", "Tally/ERP", "GST Filing", "Financial Analysis", "Taxation",
+                "Auditing", "Cost Accounting", "Banking Operations", "Investment Analysis",
+                "Stock Market", "Mutual Funds", "Insurance", "Excel Advanced", "SAP",
+                "Financial Modeling", "Risk Management", "Budgeting"
+            ],
+            "management": [
+                "Project Management", "Team Leadership", "Strategic Planning", "Operations Management",
+                "HR Management", "Marketing Management", "Supply Chain", "Business Development",
+                "Client Relations", "Negotiation", "Presentation Skills", "MS Office Suite",
+                "CRM Tools", "Data Analysis", "Report Writing"
+            ],
+            "design_creative": [
+                "Photoshop", "Illustrator", "Figma", "UI/UX Design", "Video Editing",
+                "Motion Graphics", "3D Modeling", "Photography", "Graphic Design",
+                "Content Creation", "Social Media", "Canva", "After Effects", "Premiere Pro"
+            ],
+            "general": [
+                "Communication", "Problem Solving", "Critical Thinking", "Time Management",
+                "Team Collaboration", "Adaptability", "Leadership", "Public Speaking",
+                "Research", "Writing", "Analytical Skills", "Decision Making"
+            ]
         },
         "skills": [
-            "Python", "Java", "JavaScript", "HTML/CSS", "React", "SQL",
-            "Excel", "Tally", "Data Analysis", "Machine Learning",
-            "Communication", "Leadership", "Problem Solving",
-            "AutoCAD", "Photoshop", "Video Editing",
-            "Digital Marketing", "Content Writing", "Sales",
-            "Accounting", "Finance", "Banking Operations"
+            # Technology
+            "Python", "Java", "JavaScript", "C/C++", "HTML/CSS", "React", "SQL", "Machine Learning",
+            "Data Analysis", "Cloud Computing", "Cybersecurity", "Mobile Development",
+            # Medical/Healthcare
+            "Patient Care", "Clinical Assessment", "Medical Documentation", "First Aid & BLS",
+            "Pharmacology", "Lab Testing", "Medical Imaging", "Health Education",
+            # Commerce/Finance
+            "Accounting", "Tally/ERP", "GST & Taxation", "Financial Analysis", "Banking Operations",
+            "Stock Market", "Auditing", "Excel Advanced",
+            # Management
+            "Project Management", "Team Leadership", "HR Management", "Marketing",
+            "Operations Management", "Business Development",
+            # Design/Creative
+            "Photoshop", "Video Editing", "UI/UX Design", "Content Creation", "Graphic Design",
+            # General
+            "Communication", "Problem Solving", "Leadership", "Public Speaking",
+            "Research", "Writing", "Analytical Skills"
         ],
         "interests": [
-            "Technology", "Business", "Healthcare", "Education",
-            "Finance", "Marketing", "Design", "Writing",
-            "Research", "Management", "Entrepreneurship",
-            "Social Work", "Government Jobs", "Freelancing"
+            "Technology & Software", "Healthcare & Medicine", "Business & Entrepreneurship",
+            "Finance & Banking", "Marketing & Sales", "Education & Teaching",
+            "Design & Creativity", "Research & Development", "Government & Public Service",
+            "Law & Legal", "Media & Entertainment", "Social Work & NGO",
+            "Sports & Fitness", "Agriculture & Environment", "Freelancing & Remote Work"
         ]
     }
 
