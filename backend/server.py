@@ -540,6 +540,21 @@ def map_careers(form_data: CareerFormData) -> dict:
     }
 
 def generate_resume_data(form_data: CareerFormData, career_results: dict) -> dict:
+    primary_role = career_results['careers'][0]['title'] if career_results['careers'] else 'relevant field'
+    
+    # Generate professional summary based on profile
+    summary_templates = [
+        f"Results-driven {form_data.highest_education} graduate with a strong foundation in {form_data.stream_branch or 'relevant domain'}. Demonstrated proficiency in {', '.join(form_data.skills[:3]) if form_data.skills else 'core competencies'}. Seeking to leverage academic knowledge and practical skills to contribute effectively as a {primary_role}.",
+        f"Motivated and detail-oriented professional with {form_data.highest_education} background. Skilled in {', '.join(form_data.skills[:3]) if form_data.skills else 'multiple areas'} with a passion for {', '.join(form_data.interests[:2]) if form_data.interests else 'continuous learning'}. Looking to apply analytical abilities and technical skills in a challenging {primary_role} position.",
+        f"Ambitious {form_data.highest_education} graduate eager to launch career in {primary_role}. Strong academic foundation in {form_data.stream_branch or 'core subjects'} combined with practical skills in {', '.join(form_data.skills[:2]) if form_data.skills else 'relevant technologies'}. Committed to delivering value and growing professionally."
+    ]
+    
+    # Categorize skills
+    technical_skills = [s for s in form_data.skills if s in ["Python", "Java", "JavaScript", "HTML/CSS", "React", "SQL", "Machine Learning", "Data Analysis", "AutoCAD", "Excel"]]
+    soft_skills = [s for s in form_data.skills if s in ["Communication", "Leadership", "Problem Solving", "Sales"]]
+    tools_skills = [s for s in form_data.skills if s in ["Tally", "Photoshop", "Video Editing"]]
+    domain_skills = [s for s in form_data.skills if s in ["Digital Marketing", "Content Writing", "Accounting", "Finance", "Banking Operations"]]
+    
     return {
         "personal": {
             "name": form_data.name,
@@ -547,16 +562,31 @@ def generate_resume_data(form_data: CareerFormData, career_results: dict) -> dic
             "phone": form_data.phone or "Not provided",
             "location": f"{form_data.location_tier} City, India"
         },
-        "objective": f"Motivated {form_data.highest_education} graduate seeking opportunities in {career_results['careers'][0]['title'] if career_results['careers'] else 'relevant field'}. Passionate about {', '.join(form_data.interests[:2]) if form_data.interests else 'growth and learning'}.",
+        "professional_summary": summary_templates[0],
+        "objective": f"To secure a challenging position as {primary_role} where I can utilize my skills in {', '.join(form_data.skills[:2]) if form_data.skills else 'relevant areas'} to contribute to organizational success while continuously developing my expertise.",
         "education": {
             "degree": form_data.highest_education,
-            "stream": form_data.stream_branch,
+            "stream": form_data.stream_branch or "General",
             "year": form_data.current_year,
-            "subjects": form_data.subjects_studied
+            "subjects": form_data.subjects_studied if form_data.subjects_studied else []
         },
-        "skills": form_data.skills,
+        "skills": {
+            "all": form_data.skills,
+            "technical": technical_skills if technical_skills else form_data.skills[:4],
+            "soft": soft_skills if soft_skills else ["Communication", "Problem Solving"],
+            "tools": tools_skills,
+            "domain": domain_skills
+        },
         "interests": form_data.interests,
-        "target_roles": [c["title"] for c in career_results["careers"][:3]]
+        "target_roles": [c["title"] for c in career_results["careers"][:5]],
+        "career_highlights": [
+            f"Strong foundation in {form_data.stream_branch or form_data.highest_education}",
+            f"Proficient in {form_data.skills[0] if form_data.skills else 'core competencies'}",
+            f"Passionate about {form_data.interests[0] if form_data.interests else 'professional growth'}",
+            f"Available for {form_data.time_available} dedicated learning/work daily"
+        ],
+        "languages": ["English", "Hindi"],
+        "strengths": ["Quick Learner", "Team Player", "Adaptable", "Detail-oriented"]
     }
 
 # AI-enhanced career suggestions
