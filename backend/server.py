@@ -407,68 +407,136 @@ def get_education_category(education: str, stream: str) -> str:
         return "12th_pass"
     return "12th_pass"
 
-def get_skill_category(skills: List[str]) -> str:
-    skills_lower = [s.lower() for s in skills]
-    
-    if any(s in skills_lower for s in ["python", "machine learning", "data science"]):
-        return "python"
-    elif any(s in skills_lower for s in ["java", "spring", "android"]):
-        return "java"
-    elif any(s in skills_lower for s in ["html", "css", "javascript", "react", "web"]):
-        return "web"
-    elif any(s in skills_lower for s in ["embedded", "arduino", "microcontroller"]):
-        return "embedded"
-    elif any(s in skills_lower for s in ["vlsi", "verilog", "chip"]):
-        return "vlsi"
-    elif any(s in skills_lower for s in ["cad", "autocad", "solidworks"]):
-        return "cad"
-    elif any(s in skills_lower for s in ["accounting", "tally", "taxation"]):
-        return "accounting"
-    elif any(s in skills_lower for s in ["banking", "finance"]):
-        return "banking"
-    elif any(s in skills_lower for s in ["writing", "content", "blogging"]):
-        return "content"
-    elif any(s in skills_lower for s in ["teaching", "tutoring"]):
-        return "teaching"
-    return "default"
+def get_careers_by_skills(skills: List[str]) -> List[str]:
+    """Get careers that match the given skills"""
+    career_scores = {}
+    for skill in skills:
+        if skill in SKILL_CAREER_MAP:
+            for career in SKILL_CAREER_MAP[skill]:
+                career_scores[career] = career_scores.get(career, 0) + 2
+    return sorted(career_scores.keys(), key=lambda x: career_scores[x], reverse=True)
+
+def get_careers_by_interests(interests: List[str]) -> List[str]:
+    """Get careers that match the given interests"""
+    career_scores = {}
+    for interest in interests:
+        if interest in INTEREST_CAREER_MAP:
+            for career in INTEREST_CAREER_MAP[interest]:
+                career_scores[career] = career_scores.get(career, 0) + 1
+    return sorted(career_scores.keys(), key=lambda x: career_scores[x], reverse=True)
 
 def map_careers(form_data: CareerFormData) -> dict:
     edu_category = get_education_category(form_data.highest_education, form_data.stream_branch)
-    skill_category = get_skill_category(form_data.skills)
     
-    career_options = CAREER_RULES.get(edu_category, CAREER_RULES["12th_pass"])
-    careers = career_options.get(skill_category, career_options.get("default", []))
+    # Get careers from multiple sources
+    edu_careers = set(EDUCATION_CAREER_MAP.get(edu_category, []))
+    skill_careers = set(get_careers_by_skills(form_data.skills))
+    interest_careers = set(get_careers_by_interests(form_data.interests))
     
-    # Build career results
+    # Score careers based on multiple factors
+    career_scores = {}
+    
+    # Education match (weight: 3)
+    for career in edu_careers:
+        career_scores[career] = career_scores.get(career, 0) + 3
+    
+    # Skill match (weight: 2)
+    for career in skill_careers:
+        career_scores[career] = career_scores.get(career, 0) + 2
+    
+    # Interest match (weight: 1)
+    for career in interest_careers:
+        career_scores[career] = career_scores.get(career, 0) + 1
+    
+    # Career goal boost
+    goal_career_map = {
+        "job": ["Software Developer", "Data Analyst", "Accountant", "HR Executive"],
+        "freelancing": ["Freelance Developer", "Freelance Content Creator", "Content Writer"],
+        "business": ["Product Manager", "Sales Executive", "Digital Marketing Manager"],
+        "higher_studies": ["Teacher", "Data Analyst", "ML Engineer"],
+        "career_switch": ["Digital Marketing Manager", "Content Writer", "HR Executive"]
+    }
+    
+    for career in goal_career_map.get(form_data.career_goal, []):
+        if career in career_scores:
+            career_scores[career] += 1
+    
+    # Sort by score and get top careers
+    sorted_careers = sorted(career_scores.items(), key=lambda x: x[1], reverse=True)
+    top_career_names = [c[0] for c in sorted_careers[:8]]  # Get top 8 careers
+    
+    # Build detailed career results
     career_results = []
-    for career in careers[:5]:
-        income = INCOME_DATA.get(career, INCOME_DATA["default"])
-        career_results.append({
-            "title": career,
-            "entry_income": income["entry"],
-            "growth_potential": income["growth"],
-            "time_to_earning": "1-3 months" if "Freelance" in career else "3-6 months",
-            "required_skills": form_data.skills[:3] if form_data.skills else ["Communication", "Computer Basics"],
-            "growth_path": f"Start as Junior → Senior in 2-3 years → Lead/Manager in 5 years"
-        })
+    for career_name in top_career_names:
+        if career_name in CAREER_DATABASE:
+            career_data = CAREER_DATABASE[career_name]
+            
+            # Determine which skills the user has that match this career
+            matching_skills = []
+            for skill in form_data.skills:
+                if skill in SKILL_CAREER_MAP and career_name in SKILL_CAREER_MAP[skill]:
+                    matching_skills.append(skill)
+            
+            # If no matching skills, use career's required skills
+            if not matching_skills:
+                matching_skills = career_data.get("required_skills", ["Communication", "Problem Solving"])[:3]
+            
+            career_results.append({
+                "title": career_name,
+                "entry_income": career_data["entry_income"],
+                "growth_potential": career_data["growth_potential"],
+                "time_to_earning": career_data["time_to_earning"],
+                "required_skills": matching_skills[:4],
+                "growth_path": career_data["growth_path"],
+                "description": career_data.get("description", ""),
+                "category": career_data.get("category", "general"),
+                "match_score": career_scores.get(career_name, 0)
+            })
     
-    # 30-day action checklist
+    # Ensure we have at least 5 careers
+    if len(career_results) < 5:
+        # Add default careers based on education
+        default_careers = ["Customer Support Executive", "Data Entry Operator", "Sales Executive"]
+        for dc in default_careers:
+            if dc in CAREER_DATABASE and dc not in [c["title"] for c in career_results]:
+                career_data = CAREER_DATABASE[dc]
+                career_results.append({
+                    "title": dc,
+                    "entry_income": career_data["entry_income"],
+                    "growth_potential": career_data["growth_potential"],
+                    "time_to_earning": career_data["time_to_earning"],
+                    "required_skills": career_data.get("required_skills", [])[:3],
+                    "growth_path": career_data["growth_path"],
+                    "description": career_data.get("description", ""),
+                    "category": career_data.get("category", "general"),
+                    "match_score": 1
+                })
+                if len(career_results) >= 5:
+                    break
+    
+    # Detailed 30-day action checklist
+    primary_career = career_results[0]["title"] if career_results else "your chosen field"
     checklist = [
-        {"day": "1-3", "action": "Update LinkedIn profile and resume"},
-        {"day": "4-7", "action": f"Learn basics of {careers[0] if careers else 'your chosen field'}"},
-        {"day": "8-14", "action": "Apply to 10 relevant job openings daily"},
-        {"day": "15-21", "action": "Practice mock interviews and aptitude tests"},
-        {"day": "22-28", "action": "Network with professionals on LinkedIn"},
-        {"day": "29-30", "action": "Follow up on applications and prepare for interviews"}
+        {"day": "1-3", "action": f"Research {primary_career} role requirements and top companies hiring"},
+        {"day": "4-7", "action": f"Update LinkedIn profile with keywords: {', '.join(form_data.skills[:3]) if form_data.skills else 'relevant skills'}"},
+        {"day": "8-10", "action": "Optimize resume with action verbs and quantified achievements"},
+        {"day": "11-14", "action": f"Start learning/practicing skills for {primary_career} (use free resources)"},
+        {"day": "15-18", "action": "Apply to 10+ relevant job openings on Naukri, LinkedIn, Indeed"},
+        {"day": "19-21", "action": "Practice common interview questions and STAR method responses"},
+        {"day": "22-25", "action": "Connect with 20+ professionals in your target industry on LinkedIn"},
+        {"day": "26-28", "action": "Follow up on applications and schedule informational interviews"},
+        {"day": "29-30", "action": "Review progress, refine strategy, and set goals for next month"}
     ]
     
     return {
-        "careers": career_results,
+        "careers": career_results[:8],  # Return up to 8 careers
         "checklist": checklist,
         "education_category": edu_category,
-        "skill_match": skill_category,
+        "matched_skills": list(skill_careers)[:5],
+        "matched_interests": list(interest_careers)[:5],
         "location_factor": form_data.location_tier,
-        "time_commitment": form_data.time_available
+        "time_commitment": form_data.time_available,
+        "career_goal": form_data.career_goal
     }
 
 def generate_resume_data(form_data: CareerFormData, career_results: dict) -> dict:
