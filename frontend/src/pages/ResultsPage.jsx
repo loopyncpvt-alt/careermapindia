@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,11 @@ import {
   FileText,
   Sparkles,
   Share2,
-  Home
+  Home,
+  GraduationCap,
+  MapPin,
+  Mail,
+  Phone
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -28,7 +32,6 @@ export default function ResultsPage() {
   const navigate = useNavigate();
   const [submission, setSubmission] = useState(null);
   const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
-  const careerPlanRef = useRef(null);
 
   useEffect(() => {
     fetchSubmission();
@@ -52,42 +55,6 @@ export default function ResultsPage() {
     }
   };
 
-  // Helper function to add page header
-  const addPageHeader = (pdf, pageNum, totalPages, title) => {
-    const pageWidth = pdf.internal.pageSize.getWidth();
-    pdf.setFillColor(15, 23, 42);
-    pdf.rect(0, 0, pageWidth, 25, 'F');
-    pdf.setTextColor(255, 255, 255);
-    pdf.setFontSize(12);
-    pdf.setFont('helvetica', 'bold');
-    pdf.text('CAREERMAPINDIA', 15, 16);
-    pdf.setFontSize(10);
-    pdf.setFont('helvetica', 'normal');
-    pdf.text(title, pageWidth / 2, 16, { align: 'center' });
-    pdf.text(`Page ${pageNum}/${totalPages}`, pageWidth - 15, 16, { align: 'right' });
-  };
-
-  // Helper function to add page footer
-  const addPageFooter = (pdf) => {
-    const pageWidth = pdf.internal.pageSize.getWidth();
-    const pageHeight = pdf.internal.pageSize.getHeight();
-    pdf.setFontSize(8);
-    pdf.setTextColor(120, 120, 120);
-    pdf.text('© 2025 CAREERMAPINDIA | www.careermapindia.com | From Education to Earning', pageWidth / 2, pageHeight - 10, { align: 'center' });
-  };
-
-  // Helper to draw section title
-  const drawSectionTitle = (pdf, title, yPos, margin) => {
-    pdf.setFontSize(14);
-    pdf.setFont('helvetica', 'bold');
-    pdf.setTextColor(15, 23, 42);
-    pdf.text(title, margin, yPos);
-    pdf.setLineWidth(0.5);
-    pdf.setDrawColor(245, 158, 11);
-    pdf.line(margin, yPos + 2, margin + 50, yPos + 2);
-    return yPos + 10;
-  };
-
   const generateCareerPDF = async () => {
     if (!submission) return;
     setIsGeneratingPDF(true);
@@ -96,363 +63,435 @@ export default function ResultsPage() {
       const pdf = new jsPDF('p', 'mm', 'a4');
       const pageWidth = pdf.internal.pageSize.getWidth();
       const pageHeight = pdf.internal.pageSize.getHeight();
-      const margin = 15;
+      const margin = 18;
       const contentWidth = pageWidth - 2 * margin;
-      let yPos = 35;
+      let yPos = 0;
 
       const { form_data, career_results, resume_data } = submission;
 
-      // ==================== PAGE 1: Cover & Executive Summary ====================
-      // Cover Header
+      // Helper functions
+      const addPageFooter = (pageNum, totalPages) => {
+        pdf.setFontSize(9);
+        pdf.setTextColor(130, 130, 130);
+        pdf.text(`Page ${pageNum} of ${totalPages}`, pageWidth / 2, pageHeight - 10, { align: 'center' });
+        pdf.text('CAREERMAPINDIA | From Education to Earning', pageWidth / 2, pageHeight - 5, { align: 'center' });
+      };
+
+      const drawSectionHeader = (title, y) => {
+        pdf.setFillColor(15, 23, 42);
+        pdf.rect(margin, y, contentWidth, 10, 'F');
+        pdf.setTextColor(255, 255, 255);
+        pdf.setFontSize(13);
+        pdf.setFont('helvetica', 'bold');
+        pdf.text(title, margin + 5, y + 7);
+        return y + 15;
+      };
+
+      // ========== PAGE 1: COVER & SUMMARY ==========
+      // Header Banner
       pdf.setFillColor(15, 23, 42);
-      pdf.rect(0, 0, pageWidth, 80, 'F');
+      pdf.rect(0, 0, pageWidth, 70, 'F');
       
+      // Logo/Title
       pdf.setTextColor(245, 158, 11);
-      pdf.setFontSize(28);
+      pdf.setFontSize(32);
       pdf.setFont('helvetica', 'bold');
-      pdf.text('CAREERMAPINDIA', margin, 35);
+      pdf.text('CAREERMAPINDIA', margin, 30);
       
       pdf.setTextColor(255, 255, 255);
-      pdf.setFontSize(12);
+      pdf.setFontSize(14);
       pdf.setFont('helvetica', 'normal');
-      pdf.text('Personalized Career Roadmap & Strategy Report', margin, 48);
+      pdf.text('Your Personalized Career Roadmap', margin, 42);
       
       pdf.setFontSize(18);
       pdf.setFont('helvetica', 'bold');
-      pdf.text(`Prepared for: ${form_data.name}`, margin, 68);
-      
-      yPos = 95;
-      pdf.setTextColor(15, 23, 42);
+      pdf.text(`Prepared for: ${form_data.name}`, margin, 60);
+
+      yPos = 85;
 
       // Executive Summary Box
-      pdf.setFillColor(250, 250, 249);
-      pdf.roundedRect(margin, yPos - 5, contentWidth, 50, 3, 3, 'F');
+      pdf.setFillColor(250, 250, 248);
+      pdf.roundedRect(margin, yPos, contentWidth, 45, 3, 3, 'F');
+      pdf.setDrawColor(245, 158, 11);
+      pdf.setLineWidth(0.8);
+      pdf.line(margin, yPos, margin, yPos + 45);
       
-      pdf.setFontSize(14);
+      pdf.setTextColor(15, 23, 42);
+      pdf.setFontSize(16);
       pdf.setFont('helvetica', 'bold');
-      pdf.text('EXECUTIVE SUMMARY', margin + 5, yPos + 5);
+      pdf.text('EXECUTIVE SUMMARY', margin + 8, yPos + 12);
       
-      pdf.setFontSize(10);
+      pdf.setFontSize(11);
       pdf.setFont('helvetica', 'normal');
       pdf.setTextColor(60, 60, 60);
-      const summaryText = `Based on your educational background in ${form_data.highest_education} (${form_data.stream_branch || 'General'}), your skill set, and career aspirations towards ${form_data.career_goal}, we have identified ${career_results.careers.length} high-potential career paths tailored specifically for you. This comprehensive report provides detailed insights into each career option, including salary expectations, growth trajectories, required skills, and a personalized 30-day action plan.`;
-      const summaryLines = pdf.splitTextToSize(summaryText, contentWidth - 10);
-      pdf.text(summaryLines, margin + 5, yPos + 15);
-      
-      yPos += 60;
+      const summaryText = `Based on your ${form_data.highest_education} background from ${form_data.college_name || 'your institution'}, your skills in ${form_data.skills.slice(0, 3).join(', ')}, and career goal of ${form_data.career_goal}, we have identified ${career_results.careers.length} high-potential career paths. This report includes detailed salary information, growth trajectories, and a 30-day action plan.`;
+      const summaryLines = pdf.splitTextToSize(summaryText, contentWidth - 16);
+      pdf.text(summaryLines, margin + 8, yPos + 22);
 
-      // Profile Summary
-      yPos = drawSectionTitle(pdf, 'YOUR PROFILE SNAPSHOT', yPos, margin);
+      yPos += 55;
+
+      // Profile Information
+      yPos = drawSectionHeader('YOUR PROFILE', yPos);
       
-      const profileData = [
-        ['Full Name', form_data.name],
-        ['Education', `${form_data.highest_education} - ${form_data.stream_branch || 'General'}`],
-        ['Current Status', form_data.current_year],
-        ['Location', `${form_data.location_tier} City, India`],
-        ['Career Goal', form_data.career_goal.charAt(0).toUpperCase() + form_data.career_goal.slice(1).replace('_', ' ')],
-        ['Time Availability', form_data.time_available],
-        ['Financial Priority', form_data.financial_pressure || 'Medium']
+      pdf.setFontSize(12);
+      pdf.setTextColor(15, 23, 42);
+      
+      const profileItems = [
+        ['Full Name:', form_data.name],
+        ['Email:', form_data.email],
+        ['Education:', `${form_data.highest_education} - ${form_data.stream_branch || 'General'}`],
+        ['College:', form_data.college_name || 'Not specified'],
+        ['Location:', form_data.college_location || `${form_data.location_tier} City`],
+        ['Status:', form_data.current_year],
+        ['Career Goal:', form_data.career_goal.charAt(0).toUpperCase() + form_data.career_goal.slice(1).replace('_', ' ')],
+        ['Available Time:', form_data.time_available]
       ];
 
-      pdf.setFontSize(10);
-      profileData.forEach((row, i) => {
+      profileItems.forEach(([label, value]) => {
         pdf.setFont('helvetica', 'bold');
         pdf.setTextColor(100, 100, 100);
-        pdf.text(row[0] + ':', margin, yPos);
+        pdf.text(label, margin + 5, yPos);
         pdf.setFont('helvetica', 'normal');
         pdf.setTextColor(15, 23, 42);
-        pdf.text(row[1], margin + 45, yPos);
-        yPos += 7;
+        pdf.text(value, margin + 50, yPos);
+        yPos += 8;
       });
 
-      yPos += 10;
+      yPos += 8;
 
-      // Skills & Interests
-      yPos = drawSectionTitle(pdf, 'SKILLS & INTERESTS ANALYSIS', yPos, margin);
+      // Skills Section
+      yPos = drawSectionHeader('YOUR SKILLS & INTERESTS', yPos);
       
-      pdf.setFontSize(10);
+      pdf.setFontSize(12);
       pdf.setFont('helvetica', 'bold');
-      pdf.text('Technical & Soft Skills:', margin, yPos);
-      yPos += 6;
+      pdf.setTextColor(15, 23, 42);
+      pdf.text('Skills:', margin + 5, yPos);
       pdf.setFont('helvetica', 'normal');
-      const skillsText = form_data.skills.length > 0 ? form_data.skills.join(' • ') : 'Communication • Computer Basics';
-      const skillsLines = pdf.splitTextToSize(skillsText, contentWidth);
-      pdf.text(skillsLines, margin, yPos);
-      yPos += skillsLines.length * 5 + 5;
+      const skillsText = form_data.skills.join('  •  ');
+      const skillsLines = pdf.splitTextToSize(skillsText, contentWidth - 10);
+      pdf.text(skillsLines, margin + 5, yPos + 8);
+      yPos += 8 + skillsLines.length * 6;
 
       pdf.setFont('helvetica', 'bold');
-      pdf.text('Areas of Interest:', margin, yPos);
-      yPos += 6;
+      pdf.text('Interests:', margin + 5, yPos);
       pdf.setFont('helvetica', 'normal');
-      const interestsText = form_data.interests.length > 0 ? form_data.interests.join(' • ') : 'Technology • Growth';
-      const interestLines = pdf.splitTextToSize(interestsText, contentWidth);
-      pdf.text(interestLines, margin, yPos);
+      const interestsText = form_data.interests.join('  •  ');
+      pdf.text(interestsText, margin + 5, yPos + 8);
 
-      addPageFooter(pdf);
+      addPageFooter(1, 5);
 
-      // ==================== PAGE 2-3: Detailed Career Paths ====================
+      // ========== PAGE 2-3: CAREER PATHS ==========
       pdf.addPage();
-      addPageHeader(pdf, 2, 5, 'Career Paths Analysis');
+      yPos = 20;
+
+      pdf.setFillColor(15, 23, 42);
+      pdf.rect(0, 0, pageWidth, 25, 'F');
+      pdf.setTextColor(255, 255, 255);
+      pdf.setFontSize(16);
+      pdf.setFont('helvetica', 'bold');
+      pdf.text('RECOMMENDED CAREER PATHS', margin, 16);
+
       yPos = 35;
 
-      yPos = drawSectionTitle(pdf, 'RECOMMENDED CAREER PATHS', yPos, margin);
-      
-      pdf.setFontSize(10);
-      pdf.setTextColor(60, 60, 60);
-      pdf.text('Based on your profile, here are your top career matches ranked by compatibility:', margin, yPos);
-      yPos += 12;
-
       career_results.careers.forEach((career, index) => {
-        if (yPos > pageHeight - 80) {
-          addPageFooter(pdf);
+        if (yPos > pageHeight - 70) {
+          addPageFooter(2, 5);
           pdf.addPage();
-          addPageHeader(pdf, 3, 5, 'Career Paths Analysis (Continued)');
+          pdf.setFillColor(15, 23, 42);
+          pdf.rect(0, 0, pageWidth, 25, 'F');
+          pdf.setTextColor(255, 255, 255);
+          pdf.setFontSize(16);
+          pdf.setFont('helvetica', 'bold');
+          pdf.text('RECOMMENDED CAREER PATHS (Continued)', margin, 16);
           yPos = 35;
         }
 
         // Career Card
-        pdf.setFillColor(index === 0 ? 245 : 250, index === 0 ? 248 : 250, index === 0 ? 255 : 249);
-        pdf.roundedRect(margin, yPos - 3, contentWidth, 55, 2, 2, 'F');
+        pdf.setFillColor(index === 0 ? 255 : 252, index === 0 ? 251 : 252, index === 0 ? 235 : 252);
+        pdf.roundedRect(margin, yPos, contentWidth, 50, 3, 3, 'F');
         
+        // Rank badge
+        pdf.setFillColor(15, 23, 42);
+        pdf.circle(margin + 12, yPos + 12, 8, 'F');
+        pdf.setTextColor(255, 255, 255);
+        pdf.setFontSize(12);
+        pdf.setFont('helvetica', 'bold');
+        pdf.text(String(index + 1), margin + 9.5, yPos + 15);
+
+        // Top Match badge
         if (index === 0) {
           pdf.setFillColor(245, 158, 11);
-          pdf.roundedRect(pageWidth - margin - 30, yPos, 25, 8, 2, 2, 'F');
-          pdf.setFontSize(7);
+          pdf.roundedRect(pageWidth - margin - 30, yPos + 5, 28, 8, 2, 2, 'F');
+          pdf.setFontSize(8);
           pdf.setTextColor(15, 23, 42);
-          pdf.text('TOP MATCH', pageWidth - margin - 28, yPos + 5.5);
+          pdf.text('TOP MATCH', pageWidth - margin - 28, yPos + 10.5);
         }
-
-        // Career number badge
-        pdf.setFillColor(15, 23, 42);
-        pdf.circle(margin + 8, yPos + 8, 6, 'F');
-        pdf.setTextColor(255, 255, 255);
-        pdf.setFontSize(10);
-        pdf.setFont('helvetica', 'bold');
-        pdf.text(String(index + 1), margin + 6, yPos + 10);
 
         // Career title
         pdf.setTextColor(15, 23, 42);
-        pdf.setFontSize(13);
+        pdf.setFontSize(16);
         pdf.setFont('helvetica', 'bold');
-        pdf.text(career.title, margin + 20, yPos + 10);
+        pdf.text(career.title, margin + 25, yPos + 14);
 
-        // Career details grid
-        pdf.setFontSize(9);
-        const col1 = margin + 5;
-        const col2 = margin + 95;
-        let detailY = yPos + 20;
+        // Description
+        if (career.description) {
+          pdf.setFontSize(10);
+          pdf.setFont('helvetica', 'normal');
+          pdf.setTextColor(80, 80, 80);
+          pdf.text(career.description, margin + 25, yPos + 22);
+        }
 
+        // Details grid
+        const col1 = margin + 8;
+        const col2 = margin + contentWidth / 2;
+        let detailY = yPos + 32;
+
+        pdf.setFontSize(11);
         pdf.setFont('helvetica', 'bold');
         pdf.setTextColor(34, 139, 34);
         pdf.text('Entry Salary:', col1, detailY);
         pdf.setFont('helvetica', 'normal');
-        pdf.text(career.entry_income, col1 + 28, detailY);
+        pdf.text(career.entry_income, col1 + 35, detailY);
 
         pdf.setFont('helvetica', 'bold');
-        pdf.setTextColor(65, 105, 225);
+        pdf.setTextColor(30, 64, 175);
         pdf.text('Growth (3 yrs):', col2, detailY);
         pdf.setFont('helvetica', 'normal');
         pdf.setTextColor(15, 23, 42);
-        pdf.text(career.growth_potential, col2 + 30, detailY);
+        pdf.text(career.growth_potential, col2 + 38, detailY);
 
         detailY += 8;
         pdf.setFont('helvetica', 'bold');
-        pdf.setTextColor(255, 140, 0);
-        pdf.text('Time to Earning:', col1, detailY);
+        pdf.setTextColor(180, 83, 9);
+        pdf.text('Time to Earn:', col1, detailY);
         pdf.setFont('helvetica', 'normal');
         pdf.setTextColor(15, 23, 42);
         pdf.text(career.time_to_earning, col1 + 35, detailY);
 
         pdf.setFont('helvetica', 'bold');
         pdf.setTextColor(100, 100, 100);
-        pdf.text('Growth Path:', col2, detailY);
+        pdf.text('Skills:', col2, detailY);
         pdf.setFont('helvetica', 'normal');
-        const pathLines = pdf.splitTextToSize(career.growth_path, 70);
-        pdf.text(pathLines[0], col2 + 28, detailY);
+        const skillsStr = career.required_skills.slice(0, 3).join(', ');
+        pdf.text(skillsStr, col2 + 18, detailY);
 
-        detailY += 8;
-        pdf.setFont('helvetica', 'bold');
-        pdf.setTextColor(100, 100, 100);
-        pdf.text('Key Skills Required:', col1, detailY);
-        pdf.setFont('helvetica', 'normal');
-        pdf.text(career.required_skills.join(', '), col1 + 40, detailY);
-
-        yPos += 62;
+        yPos += 58;
       });
 
-      addPageFooter(pdf);
+      addPageFooter(2, 5);
 
-      // ==================== PAGE 4: 30-Day Action Plan & Industry Insights ====================
+      // ========== PAGE 4: 30-DAY ACTION PLAN ==========
       pdf.addPage();
-      addPageHeader(pdf, 4, 5, '30-Day Action Plan');
+      
+      pdf.setFillColor(15, 23, 42);
+      pdf.rect(0, 0, pageWidth, 25, 'F');
+      pdf.setTextColor(255, 255, 255);
+      pdf.setFontSize(16);
+      pdf.setFont('helvetica', 'bold');
+      pdf.text('YOUR 30-DAY ACTION PLAN', margin, 16);
+
       yPos = 35;
 
-      yPos = drawSectionTitle(pdf, 'YOUR 30-DAY ACTION PLAN', yPos, margin);
-      
-      pdf.setFontSize(10);
-      pdf.setTextColor(60, 60, 60);
-      pdf.text('Follow this structured plan to kickstart your career journey:', margin, yPos);
-      yPos += 10;
-
-      const detailedChecklist = [
-        { day: '1-3', title: 'Profile Setup', actions: ['Update LinkedIn profile with keywords from target roles', 'Create/update professional email signature', 'Prepare a 30-second elevator pitch about yourself', 'Research top 10 companies in your target industry'] },
-        { day: '4-7', title: 'Skill Assessment', actions: ['Take online skill assessments in your domain', 'Identify 2-3 key skills gaps', 'Enroll in free courses (Coursera, YouTube, NPTEL)', 'Practice one technical skill daily for 1 hour'] },
-        { day: '8-14', title: 'Resume & Applications', actions: ['Customize resume for each job type', 'Apply to 5-10 relevant positions daily', 'Register on Naukri, LinkedIn Jobs, Indeed', 'Follow target companies on social media'] },
-        { day: '15-21', title: 'Interview Prep', actions: ['Practice common interview questions', 'Prepare STAR method answers for behavioral questions', 'Research salary ranges for negotiations', 'Mock interview with friend or mentor'] },
-        { day: '22-28', title: 'Networking', actions: ['Connect with 10 professionals on LinkedIn daily', 'Join relevant WhatsApp/Telegram groups', 'Attend virtual meetups or webinars', 'Reach out to alumni from your college'] },
-        { day: '29-30', title: 'Review & Optimize', actions: ['Follow up on all applications', 'Update resume based on interview feedback', 'Set goals for next 30 days', 'Celebrate small wins and stay motivated'] }
+      const actionPlan = [
+        { days: '1-3', title: 'PROFILE SETUP', tasks: [
+          'Update LinkedIn profile with target keywords',
+          'Create professional email signature',
+          'Prepare 30-second elevator pitch',
+          'Research top 10 companies in target industry'
+        ]},
+        { days: '4-7', title: 'SKILL ASSESSMENT', tasks: [
+          'Take online skill assessments',
+          'Identify 2-3 key skill gaps',
+          'Enroll in relevant free courses (Coursera, NPTEL)',
+          'Practice one technical skill daily'
+        ]},
+        { days: '8-14', title: 'RESUME & APPLICATIONS', tasks: [
+          'Customize resume for target roles',
+          'Apply to 5-10 relevant positions daily',
+          'Register on Naukri, LinkedIn Jobs, Indeed',
+          'Set up job alerts for target roles'
+        ]},
+        { days: '15-21', title: 'INTERVIEW PREPARATION', tasks: [
+          'Practice common interview questions',
+          'Prepare STAR method responses',
+          'Research salary ranges for negotiation',
+          'Conduct mock interviews'
+        ]},
+        { days: '22-28', title: 'NETWORKING', tasks: [
+          'Connect with 10 professionals daily on LinkedIn',
+          'Join relevant WhatsApp/Telegram groups',
+          'Attend virtual meetups or webinars',
+          'Reach out to college alumni'
+        ]},
+        { days: '29-30', title: 'REVIEW & OPTIMIZE', tasks: [
+          'Follow up on all applications',
+          'Update resume based on feedback',
+          'Set goals for next 30 days',
+          'Celebrate progress and stay motivated'
+        ]}
       ];
 
-      detailedChecklist.forEach((week) => {
+      actionPlan.forEach((week) => {
         if (yPos > pageHeight - 50) {
-          addPageFooter(pdf);
+          addPageFooter(4, 5);
           pdf.addPage();
-          addPageHeader(pdf, 4, 5, '30-Day Action Plan (Continued)');
-          yPos = 35;
+          yPos = 25;
         }
 
+        // Day badge
         pdf.setFillColor(15, 23, 42);
-        pdf.roundedRect(margin, yPos - 2, 25, 10, 2, 2, 'F');
+        pdf.roundedRect(margin, yPos, 30, 10, 2, 2, 'F');
         pdf.setTextColor(255, 255, 255);
-        pdf.setFontSize(8);
+        pdf.setFontSize(10);
         pdf.setFont('helvetica', 'bold');
-        pdf.text(`Day ${week.day}`, margin + 3, yPos + 4.5);
+        pdf.text(`Day ${week.days}`, margin + 4, yPos + 7);
 
+        // Week title
         pdf.setTextColor(15, 23, 42);
-        pdf.setFontSize(11);
-        pdf.text(week.title, margin + 30, yPos + 4);
+        pdf.setFontSize(14);
+        pdf.text(week.title, margin + 35, yPos + 7);
 
-        yPos += 12;
-        pdf.setFontSize(9);
+        yPos += 15;
+
+        // Tasks
+        pdf.setFontSize(11);
         pdf.setFont('helvetica', 'normal');
         pdf.setTextColor(60, 60, 60);
-
-        week.actions.forEach((action) => {
-          pdf.text('○ ' + action, margin + 5, yPos);
-          yPos += 5;
+        week.tasks.forEach((task) => {
+          pdf.text(`○  ${task}`, margin + 8, yPos);
+          yPos += 7;
         });
-        yPos += 5;
+
+        yPos += 8;
       });
 
-      addPageFooter(pdf);
+      addPageFooter(4, 5);
 
-      // ==================== PAGE 5: Industry Insights & Resources ====================
+      // ========== PAGE 5: INDUSTRY INSIGHTS ==========
       pdf.addPage();
-      addPageHeader(pdf, 5, 5, 'Industry Insights & Resources');
+      
+      pdf.setFillColor(15, 23, 42);
+      pdf.rect(0, 0, pageWidth, 25, 'F');
+      pdf.setTextColor(255, 255, 255);
+      pdf.setFontSize(16);
+      pdf.setFont('helvetica', 'bold');
+      pdf.text('INDUSTRY INSIGHTS & RESOURCES', margin, 16);
+
       yPos = 35;
 
-      yPos = drawSectionTitle(pdf, 'INDUSTRY SALARY BENCHMARKS (INDIA 2025)', yPos, margin);
+      // Salary Benchmarks
+      yPos = drawSectionHeader('SALARY BENCHMARKS - INDIA 2025', yPos);
 
       const salaryData = [
         ['Role', 'Entry (0-2 yrs)', 'Mid (3-5 yrs)', 'Senior (6+ yrs)'],
         ['Software Developer', '4-8 LPA', '10-18 LPA', '20-40 LPA'],
         ['Data Analyst', '4-7 LPA', '8-15 LPA', '15-30 LPA'],
-        ['Product Manager', '8-15 LPA', '15-25 LPA', '30-50 LPA'],
-        ['Digital Marketer', '3-6 LPA', '6-12 LPA', '12-25 LPA'],
+        ['Product Manager', '8-15 LPA', '18-30 LPA', '35-60 LPA'],
         ['Business Analyst', '5-9 LPA', '10-18 LPA', '18-35 LPA'],
-        ['UI/UX Designer', '4-8 LPA', '8-15 LPA', '15-30 LPA']
+        ['UI/UX Designer', '4-8 LPA', '10-18 LPA', '18-35 LPA'],
+        ['Digital Marketing', '3-6 LPA', '8-15 LPA', '15-30 LPA']
       ];
 
-      pdf.setFontSize(9);
-      const colWidths = [45, 35, 35, 35];
-      const startX = margin;
-
-      salaryData.forEach((row, rowIndex) => {
-        let x = startX;
-        row.forEach((cell, colIndex) => {
-          if (rowIndex === 0) {
+      const colWidths = [50, 35, 35, 35];
+      
+      salaryData.forEach((row, rowIdx) => {
+        let x = margin;
+        row.forEach((cell, colIdx) => {
+          if (rowIdx === 0) {
             pdf.setFillColor(15, 23, 42);
-            pdf.rect(x, yPos - 4, colWidths[colIndex], 8, 'F');
+            pdf.rect(x, yPos, colWidths[colIdx], 9, 'F');
             pdf.setTextColor(255, 255, 255);
             pdf.setFont('helvetica', 'bold');
+            pdf.setFontSize(10);
           } else {
-            pdf.setFillColor(rowIndex % 2 === 0 ? 250 : 255, rowIndex % 2 === 0 ? 250 : 255, rowIndex % 2 === 0 ? 249 : 255);
-            pdf.rect(x, yPos - 4, colWidths[colIndex], 8, 'F');
+            pdf.setFillColor(rowIdx % 2 === 0 ? 248 : 255, rowIdx % 2 === 0 ? 248 : 255, rowIdx % 2 === 0 ? 248 : 255);
+            pdf.rect(x, yPos, colWidths[colIdx], 9, 'F');
             pdf.setTextColor(15, 23, 42);
             pdf.setFont('helvetica', 'normal');
+            pdf.setFontSize(10);
           }
-          pdf.text(cell, x + 2, yPos + 1);
-          x += colWidths[colIndex];
+          pdf.text(cell, x + 3, yPos + 6.5);
+          x += colWidths[colIdx];
         });
-        yPos += 8;
+        yPos += 9;
       });
 
       yPos += 15;
-      yPos = drawSectionTitle(pdf, 'TOP HIRING COMPANIES IN YOUR DOMAIN', yPos, margin);
+
+      // Top Companies
+      yPos = drawSectionHeader('TOP HIRING COMPANIES', yPos);
 
       const companies = {
-        'Technology': ['TCS', 'Infosys', 'Wipro', 'HCL', 'Tech Mahindra', 'Cognizant', 'Accenture', 'IBM', 'Google', 'Microsoft', 'Amazon', 'Flipkart'],
-        'Finance': ['HDFC Bank', 'ICICI Bank', 'SBI', 'Kotak', 'Axis Bank', 'Bajaj Finance', 'Paytm', 'PhonePe', 'Razorpay', 'Zerodha'],
-        'Healthcare': ['Apollo', 'Fortis', 'Max Healthcare', 'Manipal', 'AIIMS', 'Practo', 'PharmEasy', '1mg', 'Cipla', 'Sun Pharma']
+        'Technology': 'TCS, Infosys, Wipro, HCL, Cognizant, Google, Microsoft, Amazon, Flipkart',
+        'Finance': 'HDFC Bank, ICICI Bank, SBI, Kotak, Axis Bank, Paytm, Razorpay, Zerodha',
+        'Consulting': 'Deloitte, PwC, EY, KPMG, McKinsey, BCG, Accenture'
       };
 
-      pdf.setFontSize(10);
-      pdf.setFont('helvetica', 'normal');
-      pdf.setTextColor(60, 60, 60);
-
-      Object.entries(companies).forEach(([sector, companyList]) => {
+      pdf.setFontSize(11);
+      Object.entries(companies).forEach(([sector, list]) => {
         pdf.setFont('helvetica', 'bold');
         pdf.setTextColor(15, 23, 42);
-        pdf.text(sector + ':', margin, yPos);
-        yPos += 5;
+        pdf.text(`${sector}:`, margin + 5, yPos);
         pdf.setFont('helvetica', 'normal');
-        pdf.setTextColor(60, 60, 60);
-        const companyText = pdf.splitTextToSize(companyList.join(', '), contentWidth);
-        pdf.text(companyText, margin, yPos);
-        yPos += companyText.length * 5 + 5;
+        pdf.setTextColor(80, 80, 80);
+        const compLines = pdf.splitTextToSize(list, contentWidth - 10);
+        pdf.text(compLines, margin + 5, yPos + 7);
+        yPos += 7 + compLines.length * 5 + 5;
       });
 
       yPos += 10;
-      yPos = drawSectionTitle(pdf, 'RECOMMENDED LEARNING RESOURCES', yPos, margin);
+
+      // Learning Resources
+      yPos = drawSectionHeader('RECOMMENDED LEARNING RESOURCES', yPos);
 
       const resources = [
-        { category: 'Free Courses', items: 'Coursera, edX, Khan Academy, NPTEL, YouTube tutorials' },
-        { category: 'Certifications', items: 'Google Certificates, AWS, Azure, HubSpot, Meta Blueprint' },
-        { category: 'Practice Platforms', items: 'LeetCode, HackerRank, GeeksforGeeks, Kaggle' },
-        { category: 'Job Portals', items: 'LinkedIn Jobs, Naukri, Indeed, AngelList, Instahyre' },
-        { category: 'Networking', items: 'LinkedIn, Twitter/X, Discord communities, Reddit' }
+        ['Free Courses:', 'Coursera, edX, Khan Academy, NPTEL, freeCodeCamp'],
+        ['Certifications:', 'Google Certificates, AWS, Azure, HubSpot'],
+        ['Practice:', 'LeetCode, HackerRank, Kaggle, GeeksforGeeks'],
+        ['Job Portals:', 'LinkedIn Jobs, Naukri, Indeed, AngelList, Instahyre']
       ];
 
-      resources.forEach((res) => {
+      pdf.setFontSize(11);
+      resources.forEach(([label, value]) => {
         pdf.setFont('helvetica', 'bold');
         pdf.setTextColor(15, 23, 42);
-        pdf.text(res.category + ':', margin, yPos);
+        pdf.text(label, margin + 5, yPos);
         pdf.setFont('helvetica', 'normal');
-        pdf.setTextColor(60, 60, 60);
-        pdf.text(res.items, margin + 35, yPos);
-        yPos += 7;
+        pdf.setTextColor(80, 80, 80);
+        pdf.text(value, margin + 40, yPos);
+        yPos += 8;
       });
 
-      // AI Suggestions if available
+      // AI Suggestions
       if (career_results.ai_suggestions) {
         yPos += 10;
-        yPos = drawSectionTitle(pdf, 'AI-POWERED PERSONALIZED INSIGHTS', yPos, margin);
-        pdf.setFontSize(9);
+        yPos = drawSectionHeader('AI-POWERED PERSONALIZED INSIGHTS', yPos);
+        pdf.setFontSize(11);
         pdf.setFont('helvetica', 'normal');
         pdf.setTextColor(60, 60, 60);
-        const aiLines = pdf.splitTextToSize(career_results.ai_suggestions, contentWidth);
-        pdf.text(aiLines, margin, yPos);
+        const aiLines = pdf.splitTextToSize(career_results.ai_suggestions, contentWidth - 10);
+        pdf.text(aiLines, margin + 5, yPos);
       }
 
-      // Final message
-      yPos = pageHeight - 40;
+      // Final Message
+      yPos = pageHeight - 35;
       pdf.setFillColor(245, 158, 11);
-      pdf.roundedRect(margin, yPos, contentWidth, 20, 3, 3, 'F');
+      pdf.roundedRect(margin, yPos, contentWidth, 22, 3, 3, 'F');
       pdf.setTextColor(15, 23, 42);
-      pdf.setFontSize(11);
+      pdf.setFontSize(14);
       pdf.setFont('helvetica', 'bold');
-      pdf.text('Best of luck on your career journey!', pageWidth / 2, yPos + 8, { align: 'center' });
-      pdf.setFontSize(9);
+      pdf.text('Best of luck on your career journey!', pageWidth / 2, yPos + 9, { align: 'center' });
+      pdf.setFontSize(11);
       pdf.setFont('helvetica', 'normal');
-      pdf.text('Remember: Every expert was once a beginner. Stay consistent and keep learning.', pageWidth / 2, yPos + 15, { align: 'center' });
+      pdf.text('Remember: Every expert was once a beginner. Stay consistent and keep learning.', pageWidth / 2, yPos + 17, { align: 'center' });
 
-      addPageFooter(pdf);
+      addPageFooter(5, 5);
 
       pdf.save(`CareerPlan_${form_data.name.replace(/\s+/g, '_')}.pdf`);
-      toast.success("5-Page Career Plan PDF downloaded!");
+      toast.success("5-Page Career Plan downloaded successfully!");
     } catch (error) {
-      console.error("PDF generation error:", error);
-      toast.error("Failed to generate PDF");
+      console.error("PDF error:", error);
+      toast.error("Failed to generate PDF. Please try again.");
     } finally {
       setIsGeneratingPDF(false);
     }
@@ -470,280 +509,255 @@ export default function ResultsPage() {
       const contentWidth = pageWidth - 2 * margin;
       let yPos = 15;
 
-      const { form_data, career_results, resume_data } = submission;
+      const { form_data, resume_data } = submission;
+      const allSkills = Array.isArray(resume_data.skills) ? resume_data.skills : (resume_data.skills?.all || form_data.skills || []);
 
-      // ==================== HEADER SECTION ====================
-      // Name with accent bar
+      // Left accent bar
       pdf.setFillColor(15, 23, 42);
-      pdf.rect(0, 0, 8, pageHeight, 'F'); // Left accent bar
+      pdf.rect(0, 0, 6, pageHeight, 'F');
 
+      // Name Header
       pdf.setFontSize(28);
       pdf.setFont('helvetica', 'bold');
       pdf.setTextColor(15, 23, 42);
-      pdf.text(resume_data.personal.name.toUpperCase(), margin + 5, yPos + 10);
-      
+      pdf.text(form_data.name.toUpperCase(), margin + 5, yPos + 8);
+
       // Target Role
       pdf.setFontSize(14);
       pdf.setFont('helvetica', 'normal');
       pdf.setTextColor(100, 100, 100);
-      pdf.text(resume_data.target_roles[0] || 'Professional', margin + 5, yPos + 20);
-      
-      yPos += 30;
-      
-      // Contact Info Bar
-      pdf.setFillColor(250, 250, 249);
+      pdf.text(resume_data.target_roles?.[0] || 'Professional', margin + 5, yPos + 18);
+
+      yPos += 28;
+
+      // Contact Bar
+      pdf.setFillColor(248, 248, 248);
       pdf.rect(margin + 5, yPos, contentWidth - 5, 12, 'F');
       
-      pdf.setFontSize(9);
+      pdf.setFontSize(10);
       pdf.setTextColor(60, 60, 60);
-      const contactInfo = `📧 ${resume_data.personal.email}    📱 ${resume_data.personal.phone}    📍 ${resume_data.personal.location}`;
+      const contactInfo = `${form_data.email}   |   ${form_data.phone || 'Phone'}   |   ${form_data.college_location || form_data.location_tier + ' City'}, India`;
       pdf.text(contactInfo, margin + 10, yPos + 8);
-      
+
       yPos += 20;
 
-      // ==================== PROFESSIONAL SUMMARY ====================
-      pdf.setFillColor(15, 23, 42);
-      pdf.rect(margin + 5, yPos, contentWidth - 5, 8, 'F');
-      pdf.setTextColor(255, 255, 255);
-      pdf.setFontSize(11);
-      pdf.setFont('helvetica', 'bold');
-      pdf.text('PROFESSIONAL SUMMARY', margin + 10, yPos + 5.5);
-      yPos += 12;
-
-      pdf.setTextColor(40, 40, 40);
-      pdf.setFontSize(10);
-      pdf.setFont('helvetica', 'normal');
-      
-      const summaryText = `Results-driven ${form_data.highest_education} graduate with a strong foundation in ${form_data.stream_branch || 'relevant domain'}. Demonstrated proficiency in ${form_data.skills.slice(0, 3).join(', ')}. Seeking to leverage academic knowledge and practical skills to contribute effectively as a ${resume_data.target_roles[0] || 'professional'}. Committed to continuous learning and professional growth with a focus on ${form_data.interests.slice(0, 2).join(' and ')}.`;
-      
-      const summaryLines = pdf.splitTextToSize(summaryText, contentWidth - 10);
-      pdf.text(summaryLines, margin + 5, yPos);
-      yPos += summaryLines.length * 5 + 10;
-
-      // ==================== EDUCATION ====================
-      pdf.setFillColor(15, 23, 42);
-      pdf.rect(margin + 5, yPos, contentWidth - 5, 8, 'F');
-      pdf.setTextColor(255, 255, 255);
-      pdf.setFontSize(11);
-      pdf.setFont('helvetica', 'bold');
-      pdf.text('EDUCATION', margin + 10, yPos + 5.5);
-      yPos += 12;
-
-      pdf.setTextColor(15, 23, 42);
-      pdf.setFontSize(12);
-      pdf.setFont('helvetica', 'bold');
-      pdf.text(resume_data.education.degree, margin + 5, yPos);
-      
-      pdf.setFontSize(10);
-      pdf.setFont('helvetica', 'normal');
-      pdf.setTextColor(100, 100, 100);
-      pdf.text(`Specialization: ${resume_data.education.stream}`, margin + 5, yPos + 6);
-      pdf.text(`Status: ${resume_data.education.year}`, margin + 5, yPos + 12);
-      
-      if (resume_data.education.subjects && resume_data.education.subjects.length > 0) {
-        pdf.text(`Key Subjects: ${resume_data.education.subjects.join(', ')}`, margin + 5, yPos + 18);
-        yPos += 28;
-      } else {
-        yPos += 22;
-      }
-
-      // ==================== TECHNICAL SKILLS ====================
-      pdf.setFillColor(15, 23, 42);
-      pdf.rect(margin + 5, yPos, contentWidth - 5, 8, 'F');
-      pdf.setTextColor(255, 255, 255);
-      pdf.setFontSize(11);
-      pdf.setFont('helvetica', 'bold');
-      pdf.text('TECHNICAL SKILLS', margin + 10, yPos + 5.5);
-      yPos += 12;
-
-      // Handle both old format (array) and new format (object)
-      const skillsData = resume_data.skills;
-      const allSkills = Array.isArray(skillsData) ? skillsData : (skillsData?.all || []);
-      
-      const skillCategories = {
-        'Technical': Array.isArray(skillsData) 
-          ? allSkills.filter(s => ['Python', 'Java', 'JavaScript', 'HTML/CSS', 'React', 'SQL', 'Machine Learning', 'Data Analysis', 'AutoCAD'].includes(s))
-          : (skillsData?.technical || []),
-        'Tools & Software': Array.isArray(skillsData)
-          ? allSkills.filter(s => ['Excel', 'Tally', 'Photoshop', 'Video Editing'].includes(s))
-          : (skillsData?.tools || []),
-        'Soft Skills': Array.isArray(skillsData)
-          ? allSkills.filter(s => ['Communication', 'Leadership', 'Problem Solving', 'Sales'].includes(s))
-          : (skillsData?.soft || []),
-        'Domain Knowledge': Array.isArray(skillsData)
-          ? allSkills.filter(s => ['Digital Marketing', 'Content Writing', 'Accounting', 'Finance', 'Banking Operations'].includes(s))
-          : (skillsData?.domain || [])
+      // Helper for section headers
+      const addSectionHeader = (title) => {
+        pdf.setFillColor(15, 23, 42);
+        pdf.rect(margin + 5, yPos, contentWidth - 5, 9, 'F');
+        pdf.setTextColor(255, 255, 255);
+        pdf.setFontSize(12);
+        pdf.setFont('helvetica', 'bold');
+        pdf.text(title, margin + 10, yPos + 6.5);
+        yPos += 14;
       };
 
-      pdf.setFontSize(10);
-      Object.entries(skillCategories).forEach(([category, categorySkills]) => {
-        if (categorySkills && categorySkills.length > 0) {
-          pdf.setFont('helvetica', 'bold');
-          pdf.setTextColor(15, 23, 42);
-          pdf.text(category + ':', margin + 5, yPos);
-          pdf.setFont('helvetica', 'normal');
-          pdf.setTextColor(60, 60, 60);
-          pdf.text(categorySkills.join(' • '), margin + 45, yPos);
-          yPos += 7;
-        }
-      });
+      // PROFESSIONAL SUMMARY
+      addSectionHeader('PROFESSIONAL SUMMARY');
+      
+      pdf.setFontSize(11);
+      pdf.setFont('helvetica', 'normal');
+      pdf.setTextColor(40, 40, 40);
+      const summary = resume_data.professional_summary || `Results-driven ${form_data.highest_education} graduate from ${form_data.college_name || 'reputed institution'} with expertise in ${allSkills.slice(0, 3).join(', ')}. Seeking challenging opportunities in ${resume_data.target_roles?.[0] || 'relevant field'} to leverage skills and contribute to organizational growth. Committed to continuous learning and professional development.`;
+      const summaryLines = pdf.splitTextToSize(summary, contentWidth - 15);
+      pdf.text(summaryLines, margin + 8, yPos);
+      yPos += summaryLines.length * 5 + 10;
 
-      // If no categorization worked, show all skills
-      if (Object.values(skillCategories).every(arr => !arr || arr.length === 0)) {
-        pdf.setTextColor(60, 60, 60);
+      // EDUCATION
+      addSectionHeader('EDUCATION');
+
+      pdf.setFontSize(13);
+      pdf.setFont('helvetica', 'bold');
+      pdf.setTextColor(15, 23, 42);
+      pdf.text(form_data.highest_education, margin + 8, yPos);
+
+      yPos += 6;
+      pdf.setFontSize(11);
+      pdf.setFont('helvetica', 'normal');
+      pdf.setTextColor(60, 60, 60);
+      
+      if (form_data.stream_branch) {
+        pdf.text(`Specialization: ${form_data.stream_branch}`, margin + 8, yPos);
+        yPos += 6;
+      }
+      
+      pdf.setFont('helvetica', 'bold');
+      pdf.setTextColor(15, 23, 42);
+      pdf.text(form_data.college_name || 'Institution Name', margin + 8, yPos);
+      
+      yPos += 6;
+      pdf.setFont('helvetica', 'normal');
+      pdf.setTextColor(80, 80, 80);
+      const eduDetails = [];
+      if (form_data.college_location) eduDetails.push(form_data.college_location);
+      eduDetails.push(form_data.current_year);
+      if (form_data.passing_year) eduDetails.push(`Year: ${form_data.passing_year}`);
+      pdf.text(eduDetails.join('  |  '), margin + 8, yPos);
+      
+      if (form_data.subjects_studied && form_data.subjects_studied.length > 0) {
+        yPos += 6;
+        pdf.text(`Key Subjects: ${form_data.subjects_studied.join(', ')}`, margin + 8, yPos);
+      }
+      
+      yPos += 12;
+
+      // TECHNICAL SKILLS
+      addSectionHeader('TECHNICAL SKILLS');
+
+      const technicalSkills = resume_data.skills?.technical || allSkills.filter(s => 
+        ['Python', 'Java', 'JavaScript', 'HTML/CSS', 'React', 'SQL', 'Machine Learning', 'Data Analysis', 'AutoCAD', 'Excel'].includes(s)
+      );
+      const softSkills = resume_data.skills?.soft || ['Communication', 'Problem Solving', 'Team Collaboration', 'Time Management'];
+      const toolsSkills = resume_data.skills?.tools || allSkills.filter(s => 
+        ['Tally', 'Photoshop', 'Video Editing', 'MS Office'].includes(s)
+      );
+
+      pdf.setFontSize(11);
+      
+      if (technicalSkills.length > 0) {
+        pdf.setFont('helvetica', 'bold');
+        pdf.setTextColor(15, 23, 42);
+        pdf.text('Technical:', margin + 8, yPos);
         pdf.setFont('helvetica', 'normal');
-        const skillsText = pdf.splitTextToSize(allSkills.join(' • '), contentWidth - 10);
-        pdf.text(skillsText, margin + 5, yPos);
-        yPos += skillsText.length * 5;
+        pdf.setTextColor(60, 60, 60);
+        pdf.text(technicalSkills.join('  •  '), margin + 35, yPos);
+        yPos += 7;
+      }
+
+      if (softSkills.length > 0) {
+        pdf.setFont('helvetica', 'bold');
+        pdf.setTextColor(15, 23, 42);
+        pdf.text('Soft Skills:', margin + 8, yPos);
+        pdf.setFont('helvetica', 'normal');
+        pdf.setTextColor(60, 60, 60);
+        pdf.text(softSkills.join('  •  '), margin + 35, yPos);
+        yPos += 7;
+      }
+
+      if (toolsSkills.length > 0 || true) {
+        pdf.setFont('helvetica', 'bold');
+        pdf.setTextColor(15, 23, 42);
+        pdf.text('Tools:', margin + 8, yPos);
+        pdf.setFont('helvetica', 'normal');
+        pdf.setTextColor(60, 60, 60);
+        pdf.text((toolsSkills.length > 0 ? toolsSkills : ['MS Office', 'Google Workspace']).join('  •  '), margin + 35, yPos);
+        yPos += 7;
       }
 
       yPos += 8;
 
-      // ==================== CAREER OBJECTIVE ====================
-      pdf.setFillColor(15, 23, 42);
-      pdf.rect(margin + 5, yPos, contentWidth - 5, 8, 'F');
-      pdf.setTextColor(255, 255, 255);
-      pdf.setFontSize(11);
-      pdf.setFont('helvetica', 'bold');
-      pdf.text('CAREER OBJECTIVE', margin + 10, yPos + 5.5);
-      yPos += 12;
+      // PROJECTS
+      addSectionHeader('PROJECTS & ACHIEVEMENTS');
 
-      pdf.setTextColor(40, 40, 40);
-      pdf.setFontSize(10);
-      pdf.setFont('helvetica', 'normal');
-      
-      const objectiveText = `To secure a challenging position as ${resume_data.target_roles[0] || 'a professional'} where I can utilize my skills in ${form_data.skills.slice(0, 2).join(' and ')} to contribute to organizational success while continuously developing my expertise. Open to opportunities in ${form_data.location_tier} cities with commitment to deliver results and grow professionally.`;
-      
-      const objectiveLines = pdf.splitTextToSize(objectiveText, contentWidth - 10);
-      pdf.text(objectiveLines, margin + 5, yPos);
-      yPos += objectiveLines.length * 5 + 10;
-
-      // ==================== TARGET ROLES ====================
-      pdf.setFillColor(15, 23, 42);
-      pdf.rect(margin + 5, yPos, contentWidth - 5, 8, 'F');
-      pdf.setTextColor(255, 255, 255);
-      pdf.setFontSize(11);
-      pdf.setFont('helvetica', 'bold');
-      pdf.text('TARGET ROLES', margin + 10, yPos + 5.5);
-      yPos += 12;
-
-      pdf.setFontSize(10);
-      pdf.setTextColor(15, 23, 42);
-      resume_data.target_roles.forEach((role, i) => {
-        pdf.setFont('helvetica', 'bold');
-        pdf.text(`${i + 1}. ${role}`, margin + 5, yPos);
-        yPos += 6;
-      });
-      yPos += 5;
-
-      // ==================== AREAS OF INTEREST ====================
-      if (resume_data.interests && resume_data.interests.length > 0) {
-        pdf.setFillColor(15, 23, 42);
-        pdf.rect(margin + 5, yPos, contentWidth - 5, 8, 'F');
-        pdf.setTextColor(255, 255, 255);
-        pdf.setFontSize(11);
-        pdf.setFont('helvetica', 'bold');
-        pdf.text('AREAS OF INTEREST', margin + 10, yPos + 5.5);
-        yPos += 12;
-
-        pdf.setTextColor(60, 60, 60);
-        pdf.setFontSize(10);
-        pdf.setFont('helvetica', 'normal');
-        pdf.text(resume_data.interests.join(' • '), margin + 5, yPos);
-        yPos += 10;
-      }
-
-      // ==================== PROJECTS (Placeholder) ====================
-      pdf.setFillColor(15, 23, 42);
-      pdf.rect(margin + 5, yPos, contentWidth - 5, 8, 'F');
-      pdf.setTextColor(255, 255, 255);
-      pdf.setFontSize(11);
-      pdf.setFont('helvetica', 'bold');
-      pdf.text('PROJECTS & ACHIEVEMENTS', margin + 10, yPos + 5.5);
-      yPos += 12;
-
-      const projects = [
+      const projects = resume_data.projects || [
         {
           title: 'Academic Project',
-          description: `Completed coursework project related to ${form_data.stream_branch || 'domain studies'} demonstrating practical application of theoretical knowledge.`
-        },
-        {
-          title: 'Self-Learning Initiative',
-          description: `Actively pursuing online certifications and courses in ${form_data.skills[0] || 'relevant technologies'} to stay updated with industry trends.`
+          description: `Completed comprehensive project in ${form_data.stream_branch || form_data.highest_education} demonstrating practical application of theoretical concepts.`,
+          technologies: allSkills.slice(0, 3)
         }
       ];
 
       projects.forEach((project) => {
+        pdf.setFontSize(12);
         pdf.setFont('helvetica', 'bold');
         pdf.setTextColor(15, 23, 42);
+        pdf.text(`▸  ${project.title}`, margin + 8, yPos);
+        yPos += 6;
+        
         pdf.setFontSize(10);
-        pdf.text('• ' + project.title, margin + 5, yPos);
-        yPos += 5;
         pdf.setFont('helvetica', 'normal');
         pdf.setTextColor(60, 60, 60);
-        pdf.setFontSize(9);
-        const projLines = pdf.splitTextToSize(project.description, contentWidth - 15);
-        pdf.text(projLines, margin + 10, yPos);
-        yPos += projLines.length * 4 + 5;
-      });
-
-      // ==================== PERSONAL DETAILS ====================
-      yPos += 5;
-      pdf.setFillColor(15, 23, 42);
-      pdf.rect(margin + 5, yPos, contentWidth - 5, 8, 'F');
-      pdf.setTextColor(255, 255, 255);
-      pdf.setFontSize(11);
-      pdf.setFont('helvetica', 'bold');
-      pdf.text('PERSONAL DETAILS', margin + 10, yPos + 5.5);
-      yPos += 12;
-
-      pdf.setFontSize(9);
-      pdf.setTextColor(60, 60, 60);
-      pdf.setFont('helvetica', 'normal');
-
-      const personalDetails = [
-        ['Full Name', resume_data.personal.name],
-        ['Email', resume_data.personal.email],
-        ['Phone', resume_data.personal.phone],
-        ['Location', resume_data.personal.location],
-        ['Languages', 'English, Hindi']
-      ];
-
-      personalDetails.forEach((detail) => {
-        pdf.setFont('helvetica', 'bold');
-        pdf.setTextColor(100, 100, 100);
-        pdf.text(detail[0] + ':', margin + 5, yPos);
-        pdf.setFont('helvetica', 'normal');
-        pdf.setTextColor(15, 23, 42);
-        pdf.text(detail[1], margin + 35, yPos);
+        const projLines = pdf.splitTextToSize(project.description, contentWidth - 20);
+        pdf.text(projLines, margin + 13, yPos);
+        yPos += projLines.length * 4.5;
+        
+        if (project.technologies && project.technologies.length > 0) {
+          pdf.setFont('helvetica', 'italic');
+          pdf.setTextColor(100, 100, 100);
+          pdf.text(`Technologies: ${project.technologies.join(', ')}`, margin + 13, yPos);
+          yPos += 4;
+        }
         yPos += 6;
       });
 
-      // ==================== DECLARATION ====================
+      yPos += 5;
+
+      // CAREER OBJECTIVE
+      addSectionHeader('CAREER OBJECTIVE');
+
+      pdf.setFontSize(11);
+      pdf.setFont('helvetica', 'normal');
+      pdf.setTextColor(40, 40, 40);
+      const objective = `To secure a challenging position as ${resume_data.target_roles?.[0] || 'a professional'} where I can utilize my skills in ${allSkills.slice(0, 2).join(' and ')} to contribute to organizational success. Seeking opportunities in ${form_data.location_tier} cities that offer professional growth and continuous learning.`;
+      const objLines = pdf.splitTextToSize(objective, contentWidth - 15);
+      pdf.text(objLines, margin + 8, yPos);
+      yPos += objLines.length * 5 + 8;
+
+      // TARGET ROLES
+      addSectionHeader('TARGET ROLES');
+
+      pdf.setFontSize(11);
+      pdf.setTextColor(15, 23, 42);
+      (resume_data.target_roles || []).slice(0, 4).forEach((role, i) => {
+        pdf.setFont('helvetica', 'bold');
+        pdf.text(`${i + 1}.`, margin + 8, yPos);
+        pdf.setFont('helvetica', 'normal');
+        pdf.text(role, margin + 15, yPos);
+        yPos += 7;
+      });
+
+      yPos += 8;
+
+      // PERSONAL DETAILS
+      addSectionHeader('PERSONAL DETAILS');
+
+      pdf.setFontSize(10);
+      const personalDetails = [
+        ['Full Name:', form_data.name],
+        ['Email:', form_data.email],
+        ['Phone:', form_data.phone || 'Available on request'],
+        ['Location:', `${form_data.college_location || form_data.location_tier + ' City'}, India`],
+        ['Languages:', 'English (Professional), Hindi (Native)']
+      ];
+
+      personalDetails.forEach(([label, value]) => {
+        pdf.setFont('helvetica', 'bold');
+        pdf.setTextColor(100, 100, 100);
+        pdf.text(label, margin + 8, yPos);
+        pdf.setFont('helvetica', 'normal');
+        pdf.setTextColor(15, 23, 42);
+        pdf.text(value, margin + 40, yPos);
+        yPos += 6;
+      });
+
+      // DECLARATION
       yPos += 10;
-      pdf.setFontSize(9);
+      pdf.setFontSize(10);
       pdf.setFont('helvetica', 'italic');
       pdf.setTextColor(100, 100, 100);
-      pdf.text('Declaration: I hereby declare that the information provided above is true to the best of my knowledge.', margin + 5, yPos);
+      pdf.text('Declaration: I hereby declare that the information provided above is true to the best of my knowledge.', margin + 8, yPos);
       
       yPos += 15;
       pdf.setFont('helvetica', 'bold');
       pdf.setTextColor(15, 23, 42);
-      pdf.text(resume_data.personal.name, margin + 5, yPos);
+      pdf.setFontSize(12);
+      pdf.text(form_data.name, margin + 8, yPos);
+      
       pdf.setFont('helvetica', 'normal');
+      pdf.setFontSize(10);
       pdf.setTextColor(100, 100, 100);
-      pdf.text(`Date: ${new Date().toLocaleDateString('en-IN')}`, pageWidth - margin - 30, yPos);
+      pdf.text(`Date: ${new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' })}`, pageWidth - margin - 45, yPos);
 
       // Footer
-      pdf.setFontSize(7);
+      pdf.setFontSize(8);
       pdf.setTextColor(150, 150, 150);
       pdf.text('Resume generated by CAREERMAPINDIA | www.careermapindia.com', pageWidth / 2, pageHeight - 8, { align: 'center' });
 
-      pdf.save(`Resume_${resume_data.personal.name.replace(/\s+/g, '_')}.pdf`);
-      toast.success("Professional Resume PDF downloaded!");
+      pdf.save(`Resume_${form_data.name.replace(/\s+/g, '_')}.pdf`);
+      toast.success("Professional Resume downloaded successfully!");
     } catch (error) {
       console.error("Resume PDF error:", error);
-      toast.error("Failed to generate resume");
+      toast.error("Failed to generate resume. Please try again.");
     } finally {
       setIsGeneratingPDF(false);
     }
@@ -761,6 +775,7 @@ export default function ResultsPage() {
   }
 
   const { career_results, resume_data, form_data } = submission;
+  const allSkills = Array.isArray(resume_data?.skills) ? resume_data.skills : (resume_data?.skills?.all || form_data?.skills || []);
 
   return (
     <div className="min-h-screen bg-background">
@@ -794,15 +809,15 @@ export default function ResultsPage() {
         >
           <Card className="p-6 bg-gradient-to-r from-green-50 to-emerald-50 border-green-200">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center">
-                <CheckCircle2 className="w-7 h-7 text-green-600" />
+              <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center">
+                <CheckCircle2 className="w-8 h-8 text-green-600" />
               </div>
               <div>
-                <h1 className="font-heading text-xl font-semibold text-primary">
+                <h1 className="font-heading text-xl md:text-2xl font-bold text-primary">
                   Congratulations, {form_data.name}!
                 </h1>
                 <p className="text-muted-foreground">
-                  Your personalized 5-page career plan & professional resume are ready!
+                  Your 5-page career plan & professional resume are ready for download.
                 </p>
               </div>
             </div>
@@ -821,11 +836,11 @@ export default function ResultsPage() {
               size="lg"
               onClick={generateCareerPDF}
               disabled={isGeneratingPDF}
-              className="w-full h-20 rounded-2xl bg-primary text-white hover:bg-primary/90 text-lg font-medium shadow-lg shadow-primary/20 active:scale-95 transition-transform flex-col"
+              className="w-full h-20 rounded-2xl bg-primary text-white hover:bg-primary/90 text-lg font-bold shadow-xl shadow-primary/25 active:scale-[0.98] transition-transform flex-col gap-1"
             >
-              <Download className="w-6 h-6 mb-1" />
-              <span>Download 5-Page Career Plan</span>
-              <span className="text-xs opacity-80">Comprehensive roadmap & insights</span>
+              <Download className="w-6 h-6" />
+              <span>Download Career Plan</span>
+              <span className="text-xs font-normal opacity-80">5-Page Comprehensive PDF</span>
             </Button>
           </motion.div>
           
@@ -839,36 +854,42 @@ export default function ResultsPage() {
               size="lg"
               onClick={generateResumePDF}
               disabled={isGeneratingPDF}
-              className="w-full h-20 rounded-2xl bg-secondary text-primary hover:bg-secondary/90 text-lg font-medium shadow-lg shadow-secondary/20 active:scale-95 transition-transform flex-col"
+              className="w-full h-20 rounded-2xl bg-secondary text-primary hover:bg-secondary/90 text-lg font-bold shadow-xl shadow-secondary/25 active:scale-[0.98] transition-transform flex-col gap-1"
             >
-              <FileText className="w-6 h-6 mb-1" />
-              <span>Download Professional Resume</span>
-              <span className="text-xs opacity-80">ATS-friendly format</span>
+              <FileText className="w-6 h-6" />
+              <span>Download Resume</span>
+              <span className="text-xs font-normal opacity-80">Professional ATS-Friendly PDF</span>
             </Button>
           </motion.div>
         </div>
 
         {/* What's Included */}
         <Card className="p-6 mb-8 bg-gradient-to-r from-amber-50 to-orange-50 border-amber-200">
-          <h3 className="font-heading font-semibold text-primary mb-4 flex items-center gap-2">
+          <h3 className="font-heading font-bold text-primary mb-4 flex items-center gap-2 text-lg">
             <Sparkles className="w-5 h-5 text-amber-600" />
-            What's Included in Your Career Plan (5 Pages)
+            What's Included in Your Downloads
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-            {[
-              "Page 1: Executive Summary & Profile Analysis",
-              "Page 2-3: Detailed Career Paths with Salaries",
-              "Page 4: 30-Day Action Plan with Daily Tasks",
-              "Page 5: Industry Insights & Learning Resources",
-              "Salary Benchmarks for 2025",
-              "Top Hiring Companies List",
-              "AI-Powered Personalized Insights"
-            ].map((item, i) => (
-              <div key={i} className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-green-600 flex-shrink-0" />
-                <span>{item}</span>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <h4 className="font-semibold text-primary mb-2">Career Plan (5 Pages)</h4>
+              <ul className="space-y-1.5 text-sm text-muted-foreground">
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-green-600" />Executive Summary & Profile</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-green-600" />8 Career Paths with Salaries</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-green-600" />30-Day Action Plan</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-green-600" />Industry Salary Benchmarks</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-green-600" />Top Companies & Resources</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-primary mb-2">Professional Resume</h4>
+              <ul className="space-y-1.5 text-sm text-muted-foreground">
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-green-600" />Professional Summary</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-green-600" />Education with College Details</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-green-600" />Categorized Skills</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-green-600" />Projects & Achievements</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-green-600" />Career Objective & Target Roles</li>
+              </ul>
+            </div>
           </div>
         </Card>
 
@@ -887,48 +908,48 @@ export default function ResultsPage() {
                 key={career.title}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
+                transition={{ delay: index * 0.05 }}
               >
                 <Card className="p-6 hover:shadow-lg transition-shadow">
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                        <Briefcase className="w-6 h-6 text-primary" />
+                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold text-lg">
+                        {index + 1}
                       </div>
                       <div>
-                        <h3 className="font-heading text-lg font-semibold text-primary">
+                        <h3 className="font-heading text-lg font-bold text-primary">
                           {career.title}
                         </h3>
                         <p className="text-sm text-muted-foreground">
-                          Time to first earning: {career.time_to_earning}
+                          {career.description || `Time to first earning: ${career.time_to_earning}`}
                         </p>
                       </div>
                     </div>
                     {index === 0 && (
-                      <Badge className="bg-secondary text-primary">Top Match</Badge>
+                      <Badge className="bg-secondary text-primary font-bold">Top Match</Badge>
                     )}
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                     <div className="flex items-center gap-2">
-                      <IndianRupee className="w-4 h-4 text-green-600" />
+                      <IndianRupee className="w-5 h-5 text-green-600" />
                       <div>
                         <p className="text-xs text-muted-foreground">Entry Salary</p>
-                        <p className="font-semibold text-green-600">{career.entry_income}</p>
+                        <p className="font-bold text-green-600">{career.entry_income}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <TrendingUp className="w-4 h-4 text-blue-600" />
+                      <TrendingUp className="w-5 h-5 text-blue-600" />
                       <div>
-                        <p className="text-xs text-muted-foreground">Growth Potential</p>
-                        <p className="font-semibold text-blue-600">{career.growth_potential}</p>
+                        <p className="text-xs text-muted-foreground">Growth (3 yrs)</p>
+                        <p className="font-bold text-blue-600">{career.growth_potential}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Clock className="w-4 h-4 text-orange-600" />
+                      <Clock className="w-5 h-5 text-orange-600" />
                       <div>
-                        <p className="text-xs text-muted-foreground">Growth Path</p>
-                        <p className="text-sm">{career.growth_path}</p>
+                        <p className="text-xs text-muted-foreground">Time to Earn</p>
+                        <p className="font-semibold">{career.time_to_earning}</p>
                       </div>
                     </div>
                   </div>
@@ -944,18 +965,13 @@ export default function ResultsPage() {
               </motion.div>
             ))}
 
-            {/* AI Suggestions */}
             {career_results.ai_suggestions && (
               <Card className="p-6 bg-gradient-to-r from-purple-50 to-indigo-50 border-purple-200">
                 <div className="flex items-center gap-2 mb-4">
                   <Sparkles className="w-5 h-5 text-purple-600" />
-                  <h3 className="font-heading font-semibold text-primary">
-                    AI-Powered Suggestions
-                  </h3>
+                  <h3 className="font-heading font-bold text-primary">AI-Powered Insights</h3>
                 </div>
-                <p className="text-foreground whitespace-pre-line">
-                  {career_results.ai_suggestions}
-                </p>
+                <p className="text-foreground whitespace-pre-line">{career_results.ai_suggestions}</p>
               </Card>
             )}
           </TabsContent>
@@ -963,25 +979,22 @@ export default function ResultsPage() {
           {/* 30-Day Checklist Tab */}
           <TabsContent value="checklist">
             <Card className="p-6">
-              <h3 className="font-heading text-lg font-semibold text-primary mb-6">
-                Your 30-Day Action Plan
-              </h3>
+              <h3 className="font-heading text-lg font-bold text-primary mb-6">Your 30-Day Action Plan</h3>
               <div className="space-y-4">
                 {career_results.checklist.map((item, index) => (
                   <motion.div
                     key={item.day}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
+                    transition={{ delay: index * 0.05 }}
                     className="flex items-start gap-4 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors"
                   >
-                    <div className="w-16 h-10 rounded-lg bg-primary flex items-center justify-center flex-shrink-0">
-                      <span className="text-white font-medium text-sm">Day {item.day}</span>
+                    <div className="w-20 h-10 rounded-lg bg-primary flex items-center justify-center flex-shrink-0">
+                      <span className="text-white font-bold text-sm">Day {item.day}</span>
                     </div>
                     <div className="flex-1">
-                      <p className="text-foreground">{item.action}</p>
+                      <p className="text-foreground font-medium">{item.action}</p>
                     </div>
-                    <div className="w-6 h-6 rounded-full border-2 border-muted-foreground/30 flex-shrink-0" />
                   </motion.div>
                 ))}
               </div>
@@ -991,70 +1004,50 @@ export default function ResultsPage() {
           {/* Resume Preview Tab */}
           <TabsContent value="resume">
             <Card className="p-6">
-              <div className="bg-white border rounded-lg p-8 max-w-2xl mx-auto shadow-lg">
-                {/* Left accent bar */}
-                <div className="relative">
-                  <div className="absolute left-0 top-0 bottom-0 w-2 bg-primary rounded-l" />
-                  
-                  {/* Resume Header */}
-                  <div className="pl-6 border-b pb-4 mb-6">
-                    <h2 className="font-heading text-2xl font-bold text-primary uppercase tracking-wide">
-                      {resume_data.personal.name}
-                    </h2>
-                    <p className="text-lg text-muted-foreground mt-1">
-                      {resume_data.target_roles[0] || 'Professional'}
-                    </p>
-                    <div className="flex flex-wrap gap-4 mt-3 text-sm text-muted-foreground">
-                      <span>📧 {resume_data.personal.email}</span>
-                      <span>📱 {resume_data.personal.phone}</span>
-                      <span>📍 {resume_data.personal.location}</span>
-                    </div>
+              <div className="bg-white border-2 rounded-xl p-8 max-w-2xl mx-auto shadow-lg">
+                <div className="border-l-4 border-primary pl-6">
+                  <h2 className="font-heading text-2xl font-bold text-primary uppercase tracking-wide">
+                    {form_data.name}
+                  </h2>
+                  <p className="text-lg text-muted-foreground mt-1">
+                    {resume_data?.target_roles?.[0] || 'Professional'}
+                  </p>
+                  <div className="flex flex-wrap gap-3 mt-3 text-sm text-muted-foreground">
+                    <span className="flex items-center gap-1"><Mail className="w-4 h-4" />{form_data.email}</span>
+                    <span className="flex items-center gap-1"><Phone className="w-4 h-4" />{form_data.phone || 'Phone'}</span>
+                    <span className="flex items-center gap-1"><MapPin className="w-4 h-4" />{form_data.college_location || form_data.location_tier}</span>
                   </div>
+                </div>
 
-                  {/* Professional Summary */}
-                  <div className="pl-6 mb-6">
-                    <h3 className="font-heading font-semibold text-primary uppercase tracking-wider text-sm mb-2 bg-primary/10 inline-block px-3 py-1 rounded">
-                      Professional Summary
-                    </h3>
-                    <p className="text-sm text-foreground mt-2 leading-relaxed">
-                      Results-driven {form_data.highest_education} graduate with expertise in {form_data.skills.slice(0, 3).join(', ')}. 
-                      Seeking challenging opportunities in {resume_data.target_roles[0] || 'relevant field'} to leverage skills and contribute to organizational growth.
-                    </p>
-                  </div>
-
-                  {/* Education */}
-                  <div className="pl-6 mb-6">
-                    <h3 className="font-heading font-semibold text-primary uppercase tracking-wider text-sm mb-2 bg-primary/10 inline-block px-3 py-1 rounded">
+                <div className="mt-6 space-y-5">
+                  <div>
+                    <h3 className="font-bold text-primary uppercase text-sm tracking-wider mb-2 bg-primary/10 inline-block px-3 py-1 rounded">
                       Education
                     </h3>
-                    <div className="text-sm mt-2">
-                      <p className="font-semibold text-foreground">{resume_data.education.degree}</p>
-                      <p className="text-muted-foreground">Specialization: {resume_data.education.stream}</p>
-                      <p className="text-muted-foreground">Status: {resume_data.education.year}</p>
-                    </div>
+                    <p className="font-semibold">{form_data.highest_education} - {form_data.stream_branch || 'General'}</p>
+                    <p className="text-primary font-medium">{form_data.college_name || 'Institution'}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {form_data.college_location} | {form_data.current_year} {form_data.passing_year ? `| ${form_data.passing_year}` : ''}
+                    </p>
                   </div>
 
-                  {/* Skills */}
-                  <div className="pl-6 mb-6">
-                    <h3 className="font-heading font-semibold text-primary uppercase tracking-wider text-sm mb-2 bg-primary/10 inline-block px-3 py-1 rounded">
-                      Technical Skills
+                  <div>
+                    <h3 className="font-bold text-primary uppercase text-sm tracking-wider mb-2 bg-primary/10 inline-block px-3 py-1 rounded">
+                      Skills
                     </h3>
-                    <div className="flex flex-wrap gap-2 mt-2">
-                      {(Array.isArray(resume_data.skills) ? resume_data.skills : (resume_data.skills?.all || [])).map((skill) => (
-                        <Badge key={skill} variant="secondary" className="text-xs">
-                          {skill}
-                        </Badge>
+                    <div className="flex flex-wrap gap-2">
+                      {allSkills.map((skill) => (
+                        <Badge key={skill} variant="secondary">{skill}</Badge>
                       ))}
                     </div>
                   </div>
 
-                  {/* Target Roles */}
-                  <div className="pl-6 mb-6">
-                    <h3 className="font-heading font-semibold text-primary uppercase tracking-wider text-sm mb-2 bg-primary/10 inline-block px-3 py-1 rounded">
+                  <div>
+                    <h3 className="font-bold text-primary uppercase text-sm tracking-wider mb-2 bg-primary/10 inline-block px-3 py-1 rounded">
                       Target Roles
                     </h3>
-                    <ul className="text-sm list-none mt-2 space-y-1">
-                      {resume_data.target_roles.map((role, i) => (
+                    <ul className="space-y-1">
+                      {(resume_data?.target_roles || []).slice(0, 4).map((role, i) => (
                         <li key={role} className="flex items-center gap-2">
                           <span className="w-5 h-5 rounded-full bg-secondary text-primary text-xs flex items-center justify-center font-bold">{i + 1}</span>
                           {role}
@@ -1062,16 +1055,6 @@ export default function ResultsPage() {
                       ))}
                     </ul>
                   </div>
-
-                  {/* Interests */}
-                  {resume_data.interests.length > 0 && (
-                    <div className="pl-6">
-                      <h3 className="font-heading font-semibold text-primary uppercase tracking-wider text-sm mb-2 bg-primary/10 inline-block px-3 py-1 rounded">
-                        Areas of Interest
-                      </h3>
-                      <p className="text-sm mt-2">{resume_data.interests.join(' • ')}</p>
-                    </div>
-                  )}
                 </div>
               </div>
               <p className="text-center text-sm text-muted-foreground mt-4">
@@ -1083,12 +1066,8 @@ export default function ResultsPage() {
 
         {/* Share Section */}
         <Card className="p-6 mt-8 text-center">
-          <h3 className="font-heading font-semibold text-primary mb-2">
-            Found this helpful?
-          </h3>
-          <p className="text-muted-foreground mb-4">
-            Share CAREERMAPINDIA with friends who need career guidance
-          </p>
+          <h3 className="font-heading font-bold text-primary mb-2">Found this helpful?</h3>
+          <p className="text-muted-foreground mb-4">Share CAREERMAPINDIA with friends who need career guidance</p>
           <Button variant="outline" className="rounded-full">
             <Share2 className="w-4 h-4 mr-2" />
             Share with Friends
@@ -1096,7 +1075,6 @@ export default function ResultsPage() {
         </Card>
       </main>
 
-      {/* Footer */}
       <footer className="py-8 px-4 border-t border-border mt-12">
         <div className="max-w-5xl mx-auto text-center text-sm text-muted-foreground">
           <p>© 2025 CAREERMAPINDIA. From Education to Earning.</p>
