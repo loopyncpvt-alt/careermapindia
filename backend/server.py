@@ -42,14 +42,17 @@ class CareerFormData(BaseModel):
     phone: Optional[str] = None
     age: int
     highest_education: str
-    stream_branch: str
+    stream_branch: str = ""
+    college_name: str = ""
+    college_location: str = ""
     current_year: str
+    passing_year: str = ""
     subjects_studied: List[str] = []
     skills: List[str] = []
     interests: List[str] = []
     location_tier: str
     time_available: str
-    financial_pressure: str
+    financial_pressure: str = "Medium"
     career_goal: str
 
 class CareerSubmission(BaseModel):
