@@ -244,7 +244,7 @@ export default function PaymentPage() {
 
             {/* Deliverables */}
             <div className="space-y-3 mb-8">
-              <h4 className="font-semibold text-primary mb-4">What You'll Get:</h4>
+              <h4 className="font-semibold text-primary mb-4">What You Will Get:</h4>
               {deliverables.map((item, i) => (
                 <div key={i} className={`flex items-center gap-3 p-3 rounded-lg ${item.highlight ? 'bg-secondary/20' : 'bg-muted/30'}`}>
                   <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${item.highlight ? 'bg-secondary' : 'bg-primary/10'}`}>
