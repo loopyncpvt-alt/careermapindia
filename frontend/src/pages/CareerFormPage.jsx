@@ -132,8 +132,8 @@ export default function CareerFormPage() {
         }
         return true;
       case 2:
-        if (!formData.highest_education || !formData.current_year) {
-          toast.error("Please select your education details");
+        if (!formData.highest_education || !formData.current_year || !formData.college_name) {
+          toast.error("Please fill education details including college name");
           return false;
         }
         return true;
