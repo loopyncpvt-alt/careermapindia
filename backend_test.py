@@ -52,15 +52,38 @@ class CareerMapIndiaAPITester:
         return self.run_test("Root API", "GET", "", 200)
 
     def test_education_options(self):
-        """Test education options endpoint"""
+        """Test education options endpoint with medical skills validation"""
         success, response = self.run_test("Education Options", "GET", "options/education", 200)
         if success:
             # Validate response structure
-            required_keys = ['highest_education', 'streams', 'skills', 'interests']
+            required_keys = ['highest_education', 'streams', 'skills_by_domain']
             for key in required_keys:
                 if key not in response:
                     print(f"❌ Missing key in response: {key}")
                     return False
+            
+            # Test medical skills in skills_by_domain.medical
+            if 'skills_by_domain' in response and 'medical' in response['skills_by_domain']:
+                medical_skills = response['skills_by_domain']['medical']
+                expected_medical_skills = [
+                    "Patient Care", "Clinical Assessment", "Medical Documentation", 
+                    "First Aid & BLS", "Pharmacology", "Lab Testing", "Medical Imaging"
+                ]
+                
+                found_skills = 0
+                for skill in expected_medical_skills:
+                    if skill in medical_skills:
+                        found_skills += 1
+                
+                if found_skills >= 5:
+                    print(f"✅ Medical skills validated - found {found_skills}/{len(expected_medical_skills)} expected skills")
+                else:
+                    print(f"❌ Medical skills incomplete - found only {found_skills}/{len(expected_medical_skills)} expected skills")
+                    return False
+            else:
+                print("❌ Medical skills not found in skills_by_domain")
+                return False
+                
             print("✅ Education options structure validated")
         return success
 
