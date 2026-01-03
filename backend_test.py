@@ -105,6 +105,15 @@ class CareerMapIndiaAPITester:
                 return False
                 
             print(f"✅ Found {len(career_results['careers'])} career suggestions")
+            
+            # Check resume data includes college info
+            resume_data = response['resume_data']
+            if 'education' in resume_data and 'college' in resume_data['education']:
+                print("✅ Resume data includes college information")
+            else:
+                print("❌ Resume data missing college information")
+                return False
+                
             return True
         return False
 
