@@ -242,6 +242,91 @@ CAREER_DATABASE = {
         "growth_path": "MR → Senior MR (2 yrs) → Area Manager (4 yrs) → Regional Manager",
         "description": "Promote pharmaceutical products to healthcare professionals"
     },
+    # Additional Medical/Healthcare Careers
+    "Hospital Administrator": {
+        "entry_income": "4-8 LPA", "growth_potential": "12-20 LPA in 5 years",
+        "time_to_earning": "3-6 months", "category": "healthcare",
+        "required_skills": ["Healthcare Management", "Administration", "Leadership", "Communication"],
+        "growth_path": "Executive → Manager (3 yrs) → Senior Manager (5 yrs) → Director",
+        "description": "Manage hospital operations and administration"
+    },
+    "Medical Coder": {
+        "entry_income": "2.5-5 LPA", "growth_potential": "6-12 LPA in 3 years",
+        "time_to_earning": "2-4 months", "category": "healthcare",
+        "required_skills": ["Medical Terminology", "ICD Coding", "Attention to Detail", "Healthcare Knowledge"],
+        "growth_path": "Coder → Senior Coder (2 yrs) → Team Lead (4 yrs) → Coding Manager",
+        "description": "Assign medical codes for diagnoses and procedures"
+    },
+    "Dental Surgeon": {
+        "entry_income": "4-8 LPA", "growth_potential": "12-25 LPA in 5 years",
+        "time_to_earning": "After internship", "category": "healthcare",
+        "required_skills": ["Dental Procedures", "Patient Care", "Clinical Skills", "Communication"],
+        "growth_path": "Junior Dentist → Senior Dentist (3 yrs) → Specialist (5 yrs) → Own Clinic",
+        "description": "Diagnose and treat dental conditions"
+    },
+    "Physiotherapist": {
+        "entry_income": "3-6 LPA", "growth_potential": "8-15 LPA in 5 years",
+        "time_to_earning": "2-4 months", "category": "healthcare",
+        "required_skills": ["Physical Therapy", "Rehabilitation", "Patient Assessment", "Exercise Prescription"],
+        "growth_path": "Junior PT → Senior PT (3 yrs) → Head PT (5 yrs) → Own Clinic",
+        "description": "Help patients recover from injuries through physical therapy"
+    },
+    "Lab Technician": {
+        "entry_income": "2-4 LPA", "growth_potential": "5-10 LPA in 3 years",
+        "time_to_earning": "1-2 months", "category": "healthcare",
+        "required_skills": ["Lab Testing", "Sample Collection", "Medical Equipment", "Report Writing"],
+        "growth_path": "Technician → Senior Tech (2 yrs) → Lab Supervisor (5 yrs) → Lab Manager",
+        "description": "Perform diagnostic tests and analyze samples"
+    },
+    "Radiographer": {
+        "entry_income": "2.5-5 LPA", "growth_potential": "6-12 LPA in 3 years",
+        "time_to_earning": "2-3 months", "category": "healthcare",
+        "required_skills": ["Medical Imaging", "X-Ray", "CT Scan", "MRI", "Patient Care"],
+        "growth_path": "Junior Radiographer → Senior (3 yrs) → Chief Radiographer (6 yrs)",
+        "description": "Operate imaging equipment for diagnosis"
+    },
+    "Ayurveda Practitioner": {
+        "entry_income": "3-6 LPA", "growth_potential": "8-15 LPA in 5 years",
+        "time_to_earning": "After internship", "category": "healthcare",
+        "required_skills": ["Ayurvedic Medicine", "Panchakarma", "Herbal Treatment", "Patient Counseling"],
+        "growth_path": "Junior Doctor → Senior Doctor (3 yrs) → Consultant (5 yrs) → Own Clinic",
+        "description": "Practice traditional Ayurvedic medicine"
+    },
+    "Homeopathy Doctor": {
+        "entry_income": "3-5 LPA", "growth_potential": "7-12 LPA in 5 years",
+        "time_to_earning": "After internship", "category": "healthcare",
+        "required_skills": ["Homeopathic Medicine", "Case Taking", "Repertory", "Patient Care"],
+        "growth_path": "Junior Doctor → Senior Doctor (3 yrs) → Consultant (5 yrs) → Own Practice",
+        "description": "Provide homeopathic treatment to patients"
+    },
+    "Healthcare Consultant": {
+        "entry_income": "5-10 LPA", "growth_potential": "15-30 LPA in 5 years",
+        "time_to_earning": "3-6 months", "category": "healthcare",
+        "required_skills": ["Healthcare Industry", "Consulting", "Data Analysis", "Communication"],
+        "growth_path": "Associate → Consultant (2 yrs) → Senior Consultant (5 yrs) → Partner",
+        "description": "Advise healthcare organizations on strategy and operations"
+    },
+    "Optometrist": {
+        "entry_income": "3-5 LPA", "growth_potential": "6-12 LPA in 3 years",
+        "time_to_earning": "1-3 months", "category": "healthcare",
+        "required_skills": ["Eye Examination", "Vision Testing", "Prescription", "Patient Care"],
+        "growth_path": "Optometrist → Senior Optometrist (3 yrs) → Branch Head (5 yrs) → Own Store",
+        "description": "Examine eyes and prescribe corrective lenses"
+    },
+    "Dietitian/Nutritionist": {
+        "entry_income": "2.5-5 LPA", "growth_potential": "6-12 LPA in 3 years",
+        "time_to_earning": "2-4 months", "category": "healthcare",
+        "required_skills": ["Nutrition Science", "Diet Planning", "Patient Counseling", "Health Education"],
+        "growth_path": "Dietitian → Senior Dietitian (3 yrs) → Chief Nutritionist (5 yrs)",
+        "description": "Plan diets and provide nutrition counseling"
+    },
+    "Clinical Research Associate": {
+        "entry_income": "4-7 LPA", "growth_potential": "10-18 LPA in 3 years",
+        "time_to_earning": "3-6 months", "category": "healthcare",
+        "required_skills": ["Clinical Trials", "GCP", "Medical Writing", "Data Management"],
+        "growth_path": "CRA → Senior CRA (2 yrs) → Project Manager (4 yrs) → Director",
+        "description": "Monitor and manage clinical trials"
+    },
     # Engineering Careers
     "Design Engineer": {
         "entry_income": "3-6 LPA", "growth_potential": "8-15 LPA in 3 years",
