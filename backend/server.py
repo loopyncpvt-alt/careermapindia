@@ -737,19 +737,75 @@ def map_careers(form_data: CareerFormData) -> dict:
                 if len(career_results) >= 5:
                     break
     
-    # Detailed 30-day action checklist
+    # Detailed 30-day action checklist - DOMAIN SPECIFIC
     primary_career = career_results[0]["title"] if career_results else "your chosen field"
-    checklist = [
-        {"day": "1-3", "action": f"Research {primary_career} role requirements and top companies hiring"},
-        {"day": "4-7", "action": f"Update LinkedIn profile with keywords: {', '.join(form_data.skills[:3]) if form_data.skills else 'relevant skills'}"},
-        {"day": "8-10", "action": "Optimize resume with action verbs and quantified achievements"},
-        {"day": "11-14", "action": f"Start learning/practicing skills for {primary_career} (use free resources)"},
-        {"day": "15-18", "action": "Apply to 10+ relevant job openings on Naukri, LinkedIn, Indeed"},
-        {"day": "19-21", "action": "Practice common interview questions and STAR method responses"},
-        {"day": "22-25", "action": "Connect with 20+ professionals in your target industry on LinkedIn"},
-        {"day": "26-28", "action": "Follow up on applications and schedule informational interviews"},
-        {"day": "29-30", "action": "Review progress, refine strategy, and set goals for next month"}
-    ]
+    
+    # Domain-specific checklists
+    if edu_category in ["mbbs", "bds", "nursing", "pharmacy", "physiotherapy", "lab_tech", "radiology", "ayurveda", "homeopathy", "optometry", "nutrition", "medical"]:
+        # Healthcare/Medical 30-day plan
+        checklist = [
+            {"day": "1-3", "action": f"Research {primary_career} licensing requirements and registration process (State Medical Council/Nursing Council)"},
+            {"day": "4-7", "action": f"Update your medical CV with internship details, clinical rotations, and certifications"},
+            {"day": "8-10", "action": "Prepare for common medical interview questions: clinical scenarios, patient handling, ethical dilemmas"},
+            {"day": "11-14", "action": f"Register on healthcare job portals: Practo, DocPlexus, NaukriHealth, hospital career pages"},
+            {"day": "15-18", "action": f"Review clinical skills for {primary_career}: patient assessment, documentation, procedures"},
+            {"day": "19-21", "action": "Network with seniors, alumni in healthcare - join medical WhatsApp groups & LinkedIn"},
+            {"day": "22-25", "action": "Apply to hospitals, clinics, diagnostic centers - both government and private"},
+            {"day": "26-28", "action": "Prepare for practical demonstrations: case presentations, clinical skill assessments"},
+            {"day": "29-30", "action": "Follow up on applications, schedule hospital visits, review NEET-PG/entrance exam options"}
+        ]
+    elif edu_category in ["commerce", "bba"]:
+        # Commerce/Business 30-day plan
+        checklist = [
+            {"day": "1-3", "action": f"Research {primary_career} requirements: certifications like CA/CMA/CFA if applicable"},
+            {"day": "4-7", "action": "Update LinkedIn with commerce keywords: accounting, taxation, auditing, financial analysis"},
+            {"day": "8-10", "action": "Practice Excel, Tally ERP, SAP basics - essential for commerce roles"},
+            {"day": "11-14", "action": "Register on job portals: Naukri, Indeed, LinkedIn, Monster - apply for finance/accounts roles"},
+            {"day": "15-18", "action": "Prepare for interviews: accounting concepts, GST, financial statements analysis"},
+            {"day": "19-21", "action": "Take mock tests for Bank PO/SSC if interested in government jobs"},
+            {"day": "22-25", "action": "Network with CAs, Finance professionals - join commerce WhatsApp groups"},
+            {"day": "26-28", "action": "Apply to Big 4 (Deloitte, PwC, EY, KPMG), banks, financial services companies"},
+            {"day": "29-30", "action": "Review progress, shortlist companies, prepare for group discussions & interviews"}
+        ]
+    elif edu_category in ["btech_cse", "btech_ece", "btech_mechanical", "btech_civil", "btech_electrical", "bca_mca"]:
+        # Engineering/Tech 30-day plan
+        checklist = [
+            {"day": "1-3", "action": f"Research {primary_career} tech stack requirements and trending technologies"},
+            {"day": "4-7", "action": f"Update LinkedIn & GitHub with projects showcasing: {', '.join(form_data.skills[:3]) if form_data.skills else 'technical skills'}"},
+            {"day": "8-10", "action": "Practice DSA on LeetCode/HackerRank - solve 3-5 problems daily"},
+            {"day": "11-14", "action": "Build/update portfolio project demonstrating your strongest technical skill"},
+            {"day": "15-18", "action": "Apply on LinkedIn Jobs, Naukri, AngelList, Instahyre - target 10+ applications daily"},
+            {"day": "19-21", "action": "Practice system design basics and common technical interview questions"},
+            {"day": "22-25", "action": "Network with developers on LinkedIn, join tech communities on Discord/Slack"},
+            {"day": "26-28", "action": "Apply for referrals through connections, prepare for HR rounds"},
+            {"day": "29-30", "action": "Review mock interviews, optimize resume based on feedback, plan next sprint"}
+        ]
+    elif edu_category == "arts":
+        # Arts/Humanities 30-day plan
+        checklist = [
+            {"day": "1-3", "action": f"Research {primary_career} opportunities in content, media, HR, education sectors"},
+            {"day": "4-7", "action": "Build portfolio: writing samples, blogs, social media management examples"},
+            {"day": "8-10", "action": "Update LinkedIn with relevant keywords: communication, content, writing, research"},
+            {"day": "11-14", "action": "Take free courses on Coursera: Digital Marketing, Content Writing, HR basics"},
+            {"day": "15-18", "action": "Apply to media houses, ed-tech companies, content agencies, NGOs"},
+            {"day": "19-21", "action": "Prepare for interviews: communication tests, writing assessments"},
+            {"day": "22-25", "action": "Network with professionals in media, education, HR sectors"},
+            {"day": "26-28", "action": "Consider government job preparation: SSC, Banking, Teaching exams"},
+            {"day": "29-30", "action": "Review applications, follow up, set goals for content portfolio growth"}
+        ]
+    else:
+        # General 30-day plan
+        checklist = [
+            {"day": "1-3", "action": f"Research {primary_career} role requirements and top companies hiring"},
+            {"day": "4-7", "action": f"Update LinkedIn profile with keywords: {', '.join(form_data.skills[:3]) if form_data.skills else 'relevant skills'}"},
+            {"day": "8-10", "action": "Optimize resume with action verbs and quantified achievements"},
+            {"day": "11-14", "action": f"Start learning/practicing skills for {primary_career} (use free resources)"},
+            {"day": "15-18", "action": "Apply to 10+ relevant job openings on Naukri, LinkedIn, Indeed daily"},
+            {"day": "19-21", "action": "Practice common interview questions and STAR method responses"},
+            {"day": "22-25", "action": "Connect with 20+ professionals in your target industry on LinkedIn"},
+            {"day": "26-28", "action": "Follow up on applications and schedule informational interviews"},
+            {"day": "29-30", "action": "Review progress, refine strategy, and set goals for next month"}
+        ]
     
     return {
         "careers": career_results[:8],  # Return up to 8 careers
