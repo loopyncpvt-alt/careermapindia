@@ -420,6 +420,11 @@ def main():
         tester.test_education_options,
         tester.test_career_submission,
         tester.test_get_submission,
+        tester.test_medical_nursing_career_mapping,
+        tester.test_pharmacy_career_mapping,
+        tester.test_medical_30day_plan,
+        tester.test_commerce_30day_plan,
+        tester.test_engineering_30day_plan,
         tester.test_payment_order_creation,
         tester.test_mock_payment_success,
         tester.test_invalid_endpoints
