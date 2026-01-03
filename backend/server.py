@@ -574,11 +574,7 @@ def get_education_category(education: str, stream: str) -> str:
             return "btech_electrical"
         return "btech_cse"
     
-    # Medical/Healthcare
-    elif "mbbs" in education_lower or "mbbs" in stream_lower:
-        return "mbbs"
-    elif "bds" in stream_lower or "dental" in stream_lower:
-        return "bds"
+    # Medical/Healthcare - Check stream FIRST before education
     elif "nursing" in stream_lower or "gnm" in stream_lower or "bsc nursing" in stream_lower:
         return "nursing"
     elif "pharmacy" in stream_lower or "bpharm" in stream_lower or "dpharm" in stream_lower:
@@ -589,6 +585,8 @@ def get_education_category(education: str, stream: str) -> str:
         return "radiology"
     elif "lab" in stream_lower or "mlt" in stream_lower:
         return "lab_tech"
+    elif "bds" in stream_lower or "dental" in stream_lower:
+        return "bds"
     elif "ayurveda" in stream_lower or "bams" in stream_lower:
         return "ayurveda"
     elif "homeopathy" in stream_lower or "bhms" in stream_lower:
@@ -599,6 +597,8 @@ def get_education_category(education: str, stream: str) -> str:
         return "optometry"
     elif "nutrition" in stream_lower or "dietitian" in stream_lower:
         return "nutrition"
+    elif "mbbs" in education_lower or "mbbs" in stream_lower:
+        return "mbbs"
     elif "medical" in education_lower:
         return "medical"
     
