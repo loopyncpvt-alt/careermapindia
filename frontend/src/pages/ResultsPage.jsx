@@ -442,47 +442,11 @@ export default function ResultsPage() {
 
       yPos = 35;
 
-      const actionPlan = [
-        { days: '1-3', title: 'PROFILE SETUP', tasks: [
-          'Update LinkedIn profile with target keywords',
-          'Create professional email signature',
-          'Prepare 30-second elevator pitch',
-          'Research top 10 companies in target industry'
-        ]},
-        { days: '4-7', title: 'SKILL ASSESSMENT', tasks: [
-          'Take online skill assessments',
-          'Identify 2-3 key skill gaps',
-          'Enroll in relevant free courses (Coursera, NPTEL)',
-          'Practice one technical skill daily'
-        ]},
-        { days: '8-14', title: 'RESUME & APPLICATIONS', tasks: [
-          'Customize resume for target roles',
-          'Apply to 5-10 relevant positions daily',
-          'Register on Naukri, LinkedIn Jobs, Indeed',
-          'Set up job alerts for target roles'
-        ]},
-        { days: '15-21', title: 'INTERVIEW PREPARATION', tasks: [
-          'Practice common interview questions',
-          'Prepare STAR method responses',
-          'Research salary ranges for negotiation',
-          'Conduct mock interviews'
-        ]},
-        { days: '22-28', title: 'NETWORKING', tasks: [
-          'Connect with 10 professionals daily on LinkedIn',
-          'Join relevant WhatsApp/Telegram groups',
-          'Attend virtual meetups or webinars',
-          'Reach out to college alumni'
-        ]},
-        { days: '29-30', title: 'REVIEW & OPTIMIZE', tasks: [
-          'Follow up on all applications',
-          'Update resume based on feedback',
-          'Set goals for next 30 days',
-          'Celebrate progress and stay motivated'
-        ]}
-      ];
-
-      actionPlan.forEach((week) => {
-        if (yPos > pageHeight - 50) {
+      // Use the domain-specific checklist from backend
+      const checklistItems = career_results.checklist || [];
+      
+      checklistItems.forEach((item) => {
+        if (yPos > pageHeight - 35) {
           addPageFooter(4, 5);
           pdf.addPage();
           yPos = 25;
@@ -490,24 +454,20 @@ export default function ResultsPage() {
 
         // Day badge
         pdf.setFillColor(15, 23, 42);
-        pdf.roundedRect(margin, yPos, 30, 10, 2, 2, 'F');
+        pdf.roundedRect(margin, yPos, 28, 10, 2, 2, 'F');
         pdf.setTextColor(255, 255, 255);
-        pdf.setFontSize(10);
+        pdf.setFontSize(9);
         pdf.setFont('helvetica', 'bold');
-        pdf.text(`Day ${week.days}`, margin + 4, yPos + 7);
+        pdf.text(`Day ${item.day}`, margin + 3, yPos + 7);
 
-        // Week title
+        // Action text
         pdf.setTextColor(15, 23, 42);
-        pdf.setFontSize(14);
-        pdf.text(week.title, margin + 35, yPos + 7);
-
-        yPos += 15;
-
-        // Tasks
         pdf.setFontSize(11);
         pdf.setFont('helvetica', 'normal');
-        pdf.setTextColor(60, 60, 60);
-        week.tasks.forEach((task) => {
+        const actionLines = pdf.splitTextToSize(item.action, contentWidth - 35);
+        pdf.text(actionLines, margin + 32, yPos + 7);
+
+        yPos += Math.max(15, actionLines.length * 6 + 8);
           pdf.text(`○  ${task}`, margin + 8, yPos);
           yPos += 7;
         });
