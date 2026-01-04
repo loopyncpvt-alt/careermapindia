@@ -4,7 +4,7 @@ import json
 from datetime import datetime
 
 class CareerMapIndiaAPITester:
-    def __init__(self, base_url="https://career-clarity-8.preview.emergentagent.com/api"):
+    def __init__(self, base_url="https://career-pathfinder-34.preview.emergentagent.com/api"):
         self.base_url = base_url
         self.tests_run = 0
         self.tests_passed = 0
