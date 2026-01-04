@@ -671,18 +671,40 @@ def map_careers(form_data: CareerFormData) -> dict:
     for career in interest_careers:
         career_scores[career] = career_scores.get(career, 0) + 1
     
-    # Career goal boost
+    # Career goal boost - ENHANCED mapping for each goal type
     goal_career_map = {
-        "job": ["Software Developer", "Data Analyst", "Accountant", "HR Executive"],
-        "freelancing": ["Freelance Developer", "Freelance Content Creator", "Content Writer"],
-        "business": ["Product Manager", "Sales Executive", "Digital Marketing Manager"],
-        "higher_studies": ["Teacher", "Data Analyst", "ML Engineer"],
-        "career_switch": ["Digital Marketing Manager", "Content Writer", "HR Executive"]
+        "job": {
+            "boost_careers": ["Software Developer", "Data Analyst", "Accountant", "HR Executive", "Bank PO", "General Physician", "Staff Nurse", "Teacher"],
+            "priority_type": "stable_employment"
+        },
+        "stable_job": {
+            "boost_careers": ["Software Developer", "Data Analyst", "Accountant", "HR Executive", "Bank PO", "General Physician", "Staff Nurse", "Teacher", "Government Officer (UPSC)"],
+            "priority_type": "stable_employment"
+        },
+        "freelancing": {
+            "boost_careers": ["Freelance Developer", "Freelance Content Creator", "Content Writer", "UI/UX Designer", "Digital Marketing Manager", "Social Media Manager"],
+            "priority_type": "freelance"
+        },
+        "business": {
+            "boost_careers": ["Product Manager", "Sales Executive", "Digital Marketing Manager", "Business Analyst", "Investment Banker"],
+            "priority_type": "entrepreneurship"
+        },
+        "higher_studies": {
+            "boost_careers": ["Teacher", "ML Engineer", "Data Analyst", "Corporate Trainer", "Clinical Research Associate", "Healthcare Consultant"],
+            "priority_type": "academic"
+        },
+        "career_switch": {
+            "boost_careers": ["Digital Marketing Manager", "Content Writer", "HR Executive", "Customer Support Executive", "Sales Executive", "Data Entry Operator"],
+            "priority_type": "transition_friendly"
+        }
     }
     
-    for career in goal_career_map.get(form_data.career_goal, []):
+    goal_config = goal_career_map.get(form_data.career_goal, goal_career_map.get("job", {}))
+    for career in goal_config.get("boost_careers", []):
         if career in career_scores:
-            career_scores[career] += 1
+            career_scores[career] += 2  # Stronger boost for career goal match
+        elif career in CAREER_DATABASE:
+            career_scores[career] = 2  # Add career if not already present
     
     # Sort by score and get top careers
     sorted_careers = sorted(career_scores.items(), key=lambda x: x[1], reverse=True)
