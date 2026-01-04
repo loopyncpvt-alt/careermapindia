@@ -56,13 +56,20 @@
 - **SKILL_CAREER_MAP**: Maps 50+ skills to relevant careers
 - **INTEREST_CAREER_MAP**: Maps 14 interests to career options
 - **EDUCATION_CAREER_MAP**: Maps education categories to suitable careers
-- **Scoring Algorithm**: Education (3x) + Skills (2x) + Interests (1x)
+- **Scoring Algorithm**: Education (3x) + Skills (2x) + Interests (1x) + Career Goal (2x)
 
 **Domain Categories Supported:**
 - Medical/Healthcare: mbbs, bds, nursing, pharmacy, physiotherapy, lab_tech, radiology, ayurveda, homeopathy, optometry, nutrition
 - Engineering/Tech: btech_cse, btech_ece, btech_mechanical, btech_civil, btech_electrical, bca_mca
 - Commerce/Finance: commerce, bba
 - Arts/Humanities: arts
+
+**Career Goal-Specific Content:**
+- **Job/Stable Job**: Domain-specific (Medical → hospitals, Engineering → tech companies, Commerce → banks/Big 4)
+- **Freelancing**: Upwork, Fiverr, Toptal, portfolio building, hourly rates, client communication
+- **Business/Entrepreneurship**: MVP, Business Model Canvas, GST registration, incubators (NSRCEL, T-Hub), funding
+- **Higher Studies**: Entrance exams (CAT, GATE, GRE, NEET-PG), IIMs, scholarships, SOP preparation
+- **Career Switch**: Transferable skills, bootcamps, transition-friendly employers, upskilling resources
 
 ### PDF Generation (Client-side jsPDF) - DOMAIN SPECIFIC
 **5-Page Career Plan PDF:**
