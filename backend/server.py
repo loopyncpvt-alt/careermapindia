@@ -1415,6 +1415,270 @@ async def export_users_csv():
         "data": csv_data
     }
 
+@api_router.get("/admin/export/pdf")
+async def export_users_pdf():
+    """Export all users data as a downloadable PDF file"""
+    
+    users = await db.career_submissions.find(
+        {},
+        {"_id": 0}
+    ).sort("created_at", -1).to_list(1000)
+    
+    # Create PDF in memory
+    buffer = io.BytesIO()
+    doc = SimpleDocTemplate(buffer, pagesize=landscape(A4), 
+                           leftMargin=0.5*inch, rightMargin=0.5*inch,
+                           topMargin=0.5*inch, bottomMargin=0.5*inch)
+    
+    elements = []
+    styles = getSampleStyleSheet()
+    
+    # Title
+    title_style = ParagraphStyle(
+        'CustomTitle',
+        parent=styles['Heading1'],
+        fontSize=20,
+        textColor=colors.HexColor('#0f172a'),
+        spaceAfter=20,
+        alignment=TA_CENTER
+    )
+    elements.append(Paragraph("CAREERMAPINDIA - User Database", title_style))
+    elements.append(Paragraph(f"Generated on: {datetime.now().strftime('%d %B %Y, %I:%M %p')}", styles['Normal']))
+    elements.append(Paragraph(f"Total Users: {len(users)}", styles['Normal']))
+    elements.append(Spacer(1, 20))
+    
+    # Table header
+    table_data = [['#', 'Name', 'Email', 'Phone', 'Education', 'Career Goal', 'Payment']]
+    
+    # Add user data
+    for idx, user in enumerate(users, 1):
+        form = user.get("form_data", {})
+        table_data.append([
+            str(idx),
+            form.get("name", "N/A")[:25],
+            form.get("email", "N/A")[:30],
+            str(form.get("phone", "N/A")),
+            form.get("highest_education", "N/A")[:15],
+            form.get("career_goal", "N/A")[:12],
+            user.get("payment_status", "N/A")[:10]
+        ])
+    
+    # Create table with style
+    table = Table(table_data, colWidths=[0.4*inch, 1.8*inch, 2.2*inch, 1.2*inch, 1.3*inch, 1.1*inch, 0.9*inch])
+    table.setStyle(TableStyle([
+        # Header row
+        ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#0f172a')),
+        ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
+        ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
+        ('FONTSIZE', (0, 0), (-1, 0), 10),
+        ('ALIGN', (0, 0), (-1, 0), 'CENTER'),
+        ('BOTTOMPADDING', (0, 0), (-1, 0), 8),
+        ('TOPPADDING', (0, 0), (-1, 0), 8),
+        
+        # Data rows
+        ('FONTNAME', (0, 1), (-1, -1), 'Helvetica'),
+        ('FONTSIZE', (0, 1), (-1, -1), 8),
+        ('ALIGN', (0, 1), (0, -1), 'CENTER'),
+        ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+        ('BOTTOMPADDING', (0, 1), (-1, -1), 5),
+        ('TOPPADDING', (0, 1), (-1, -1), 5),
+        
+        # Alternating row colors
+        ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.HexColor('#f8fafc')]),
+        
+        # Grid
+        ('GRID', (0, 0), (-1, -1), 0.5, colors.HexColor('#e2e8f0')),
+        ('BOX', (0, 0), (-1, -1), 1, colors.HexColor('#0f172a')),
+    ]))
+    
+    elements.append(table)
+    
+    # Build PDF
+    doc.build(elements)
+    buffer.seek(0)
+    
+    return StreamingResponse(
+        buffer,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f"attachment; filename=careermapindia_users_{datetime.now().strftime('%Y%m%d')}.pdf"}
+    )
+
+@api_router.get("/admin/export/pdf/by-goal/{goal}")
+async def export_users_pdf_by_goal(goal: str):
+    """Export users by career goal as PDF
+    
+    Valid goals: job, stable_job, freelancing, business, higher_studies, career_switch
+    """
+    
+    users = await db.career_submissions.find(
+        {"form_data.career_goal": goal},
+        {"_id": 0}
+    ).sort("created_at", -1).to_list(1000)
+    
+    # Create PDF in memory
+    buffer = io.BytesIO()
+    doc = SimpleDocTemplate(buffer, pagesize=landscape(A4),
+                           leftMargin=0.5*inch, rightMargin=0.5*inch,
+                           topMargin=0.5*inch, bottomMargin=0.5*inch)
+    
+    elements = []
+    styles = getSampleStyleSheet()
+    
+    # Title
+    goal_titles = {
+        "job": "Looking for Jobs",
+        "stable_job": "Looking for Stable Jobs", 
+        "freelancing": "Interested in Freelancing",
+        "business": "Interested in Business/Entrepreneurship",
+        "higher_studies": "Planning Higher Studies",
+        "career_switch": "Planning Career Switch"
+    }
+    
+    title_style = ParagraphStyle(
+        'CustomTitle',
+        parent=styles['Heading1'],
+        fontSize=18,
+        textColor=colors.HexColor('#0f172a'),
+        spaceAfter=15,
+        alignment=TA_CENTER
+    )
+    elements.append(Paragraph(f"CAREERMAPINDIA - {goal_titles.get(goal, goal.title())}", title_style))
+    elements.append(Paragraph(f"Generated on: {datetime.now().strftime('%d %B %Y, %I:%M %p')}", styles['Normal']))
+    elements.append(Paragraph(f"Total Users: {len(users)}", styles['Normal']))
+    elements.append(Spacer(1, 20))
+    
+    if len(users) == 0:
+        elements.append(Paragraph("No users found for this career goal.", styles['Normal']))
+    else:
+        # Table header
+        table_data = [['#', 'Name', 'Email', 'Phone', 'Education', 'College', 'Payment']]
+        
+        # Add user data
+        for idx, user in enumerate(users, 1):
+            form = user.get("form_data", {})
+            table_data.append([
+                str(idx),
+                form.get("name", "N/A")[:25],
+                form.get("email", "N/A")[:30],
+                str(form.get("phone", "N/A")),
+                form.get("highest_education", "N/A")[:15],
+                form.get("college_name", "N/A")[:20],
+                user.get("payment_status", "N/A")[:10]
+            ])
+        
+        # Create table with style
+        table = Table(table_data, colWidths=[0.4*inch, 1.6*inch, 2.2*inch, 1.2*inch, 1.3*inch, 1.5*inch, 0.8*inch])
+        table.setStyle(TableStyle([
+            ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#0f172a')),
+            ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
+            ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
+            ('FONTSIZE', (0, 0), (-1, 0), 10),
+            ('ALIGN', (0, 0), (-1, 0), 'CENTER'),
+            ('BOTTOMPADDING', (0, 0), (-1, 0), 8),
+            ('TOPPADDING', (0, 0), (-1, 0), 8),
+            ('FONTNAME', (0, 1), (-1, -1), 'Helvetica'),
+            ('FONTSIZE', (0, 1), (-1, -1), 8),
+            ('ALIGN', (0, 1), (0, -1), 'CENTER'),
+            ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+            ('BOTTOMPADDING', (0, 1), (-1, -1), 5),
+            ('TOPPADDING', (0, 1), (-1, -1), 5),
+            ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.HexColor('#f8fafc')]),
+            ('GRID', (0, 0), (-1, -1), 0.5, colors.HexColor('#e2e8f0')),
+            ('BOX', (0, 0), (-1, -1), 1, colors.HexColor('#0f172a')),
+        ]))
+        
+        elements.append(table)
+    
+    # Build PDF
+    doc.build(elements)
+    buffer.seek(0)
+    
+    return StreamingResponse(
+        buffer,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f"attachment; filename=careermapindia_{goal}_users_{datetime.now().strftime('%Y%m%d')}.pdf"}
+    )
+
+@api_router.get("/admin/export/pdf/paid")
+async def export_paid_users_pdf():
+    """Export only paid users as PDF"""
+    
+    users = await db.career_submissions.find(
+        {"payment_status": "completed"},
+        {"_id": 0}
+    ).sort("created_at", -1).to_list(1000)
+    
+    # Create PDF in memory
+    buffer = io.BytesIO()
+    doc = SimpleDocTemplate(buffer, pagesize=landscape(A4),
+                           leftMargin=0.5*inch, rightMargin=0.5*inch,
+                           topMargin=0.5*inch, bottomMargin=0.5*inch)
+    
+    elements = []
+    styles = getSampleStyleSheet()
+    
+    title_style = ParagraphStyle(
+        'CustomTitle',
+        parent=styles['Heading1'],
+        fontSize=18,
+        textColor=colors.HexColor('#0f172a'),
+        spaceAfter=15,
+        alignment=TA_CENTER
+    )
+    elements.append(Paragraph("CAREERMAPINDIA - Paid Customers", title_style))
+    elements.append(Paragraph(f"Generated on: {datetime.now().strftime('%d %B %Y, %I:%M %p')}", styles['Normal']))
+    elements.append(Paragraph(f"Total Paid Users: {len(users)} | Total Revenue: ₹{len(users) * 199}", styles['Normal']))
+    elements.append(Spacer(1, 20))
+    
+    # Table header
+    table_data = [['#', 'Name', 'Email', 'Phone', 'Education', 'Career Goal', 'College']]
+    
+    # Add user data
+    for idx, user in enumerate(users, 1):
+        form = user.get("form_data", {})
+        table_data.append([
+            str(idx),
+            form.get("name", "N/A")[:25],
+            form.get("email", "N/A")[:30],
+            str(form.get("phone", "N/A")),
+            form.get("highest_education", "N/A")[:15],
+            form.get("career_goal", "N/A")[:12],
+            form.get("college_name", "N/A")[:18]
+        ])
+    
+    # Create table with style
+    table = Table(table_data, colWidths=[0.4*inch, 1.6*inch, 2.2*inch, 1.2*inch, 1.3*inch, 1*inch, 1.3*inch])
+    table.setStyle(TableStyle([
+        ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#166534')),  # Green header for paid
+        ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
+        ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
+        ('FONTSIZE', (0, 0), (-1, 0), 10),
+        ('ALIGN', (0, 0), (-1, 0), 'CENTER'),
+        ('BOTTOMPADDING', (0, 0), (-1, 0), 8),
+        ('TOPPADDING', (0, 0), (-1, 0), 8),
+        ('FONTNAME', (0, 1), (-1, -1), 'Helvetica'),
+        ('FONTSIZE', (0, 1), (-1, -1), 8),
+        ('ALIGN', (0, 1), (0, -1), 'CENTER'),
+        ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+        ('BOTTOMPADDING', (0, 1), (-1, -1), 5),
+        ('TOPPADDING', (0, 1), (-1, -1), 5),
+        ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.HexColor('#f0fdf4')]),
+        ('GRID', (0, 0), (-1, -1), 0.5, colors.HexColor('#bbf7d0')),
+        ('BOX', (0, 0), (-1, -1), 1, colors.HexColor('#166534')),
+    ]))
+    
+    elements.append(table)
+    
+    # Build PDF
+    doc.build(elements)
+    buffer.seek(0)
+    
+    return StreamingResponse(
+        buffer,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f"attachment; filename=careermapindia_paid_customers_{datetime.now().strftime('%Y%m%d')}.pdf"}
+    )
+
 # Include router
 app.include_router(api_router)
 
