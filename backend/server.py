@@ -821,9 +821,9 @@ def map_careers(form_data: CareerFormData) -> dict:
         # Healthcare/Medical 30-day plan
         checklist = [
             {"day": "1-3", "action": f"Research {primary_career} licensing requirements and registration process (State Medical Council/Nursing Council)"},
-            {"day": "4-7", "action": f"Update your medical CV with internship details, clinical rotations, and certifications"},
+            {"day": "4-7", "action": "Update your medical CV with internship details, clinical rotations, and certifications"},
             {"day": "8-10", "action": "Prepare for common medical interview questions: clinical scenarios, patient handling, ethical dilemmas"},
-            {"day": "11-14", "action": f"Register on healthcare job portals: Practo, DocPlexus, NaukriHealth, hospital career pages"},
+            {"day": "11-14", "action": "Register on healthcare job portals: Practo, DocPlexus, NaukriHealth, hospital career pages"},
             {"day": "15-18", "action": f"Review clinical skills for {primary_career}: patient assessment, documentation, procedures"},
             {"day": "19-21", "action": "Network with seniors, alumni in healthcare - join medical WhatsApp groups & LinkedIn"},
             {"day": "22-25", "action": "Apply to hospitals, clinics, diagnostic centers - both government and private"},
