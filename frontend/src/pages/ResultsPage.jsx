@@ -959,7 +959,7 @@ export default function ResultsPage() {
         <Card className="p-6 mb-8 bg-gradient-to-r from-amber-50 to-orange-50 border-amber-200">
           <h3 className="font-heading font-bold text-primary mb-4 flex items-center gap-2 text-lg">
             <Sparkles className="w-5 h-5 text-amber-600" />
-            What's Included in Your Downloads
+            What&apos;s Included in Your Downloads
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
