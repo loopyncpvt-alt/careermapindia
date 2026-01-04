@@ -1233,6 +1233,178 @@ async def get_education_options():
         ]
     }
 
+# ============ ADMIN ANALYTICS ENDPOINTS ============
+
+@api_router.get("/admin/analytics")
+async def get_analytics():
+    """Get comprehensive analytics dashboard data"""
+    
+    # Total submissions
+    total = await db.career_submissions.count_documents({})
+    
+    # By career goal
+    career_goal_pipeline = [
+        {"$group": {"_id": "$form_data.career_goal", "count": {"$sum": 1}}},
+        {"$sort": {"count": -1}}
+    ]
+    career_goals = await db.career_submissions.aggregate(career_goal_pipeline).to_list(100)
+    
+    # By education
+    education_pipeline = [
+        {"$group": {"_id": "$form_data.highest_education", "count": {"$sum": 1}}},
+        {"$sort": {"count": -1}}
+    ]
+    education = await db.career_submissions.aggregate(education_pipeline).to_list(100)
+    
+    # By payment status
+    payment_pipeline = [
+        {"$group": {"_id": "$payment_status", "count": {"$sum": 1}}},
+        {"$sort": {"count": -1}}
+    ]
+    payments = await db.career_submissions.aggregate(payment_pipeline).to_list(100)
+    
+    # By location tier
+    location_pipeline = [
+        {"$group": {"_id": "$form_data.location_tier", "count": {"$sum": 1}}},
+        {"$sort": {"count": -1}}
+    ]
+    locations = await db.career_submissions.aggregate(location_pipeline).to_list(100)
+    
+    # By stream/branch
+    stream_pipeline = [
+        {"$group": {"_id": "$form_data.stream_branch", "count": {"$sum": 1}}},
+        {"$sort": {"count": -1}},
+        {"$limit": 15}
+    ]
+    streams = await db.career_submissions.aggregate(stream_pipeline).to_list(100)
+    
+    return {
+        "total_submissions": total,
+        "by_career_goal": {item["_id"] or "unknown": item["count"] for item in career_goals},
+        "by_education": {item["_id"] or "unknown": item["count"] for item in education},
+        "by_payment_status": {item["_id"] or "unknown": item["count"] for item in payments},
+        "by_location": {item["_id"] or "unknown": item["count"] for item in locations},
+        "by_stream": {item["_id"] or "unknown": item["count"] for item in streams}
+    }
+
+@api_router.get("/admin/users/by-goal/{goal}")
+async def get_users_by_goal(goal: str):
+    """Get all users who selected a specific career goal
+    
+    Valid goals: job, stable_job, freelancing, business, higher_studies, career_switch
+    """
+    users = await db.career_submissions.find(
+        {"form_data.career_goal": goal},
+        {
+            "_id": 0,
+            "id": 1,
+            "form_data.name": 1,
+            "form_data.email": 1,
+            "form_data.phone": 1,
+            "form_data.highest_education": 1,
+            "form_data.stream_branch": 1,
+            "form_data.college_name": 1,
+            "form_data.career_goal": 1,
+            "payment_status": 1,
+            "created_at": 1
+        }
+    ).to_list(500)
+    
+    return {
+        "goal": goal,
+        "count": len(users),
+        "users": users
+    }
+
+@api_router.get("/admin/users/paid")
+async def get_paid_users():
+    """Get all users who completed payment"""
+    users = await db.career_submissions.find(
+        {"payment_status": "completed"},
+        {
+            "_id": 0,
+            "id": 1,
+            "form_data.name": 1,
+            "form_data.email": 1,
+            "form_data.phone": 1,
+            "form_data.highest_education": 1,
+            "form_data.stream_branch": 1,
+            "form_data.college_name": 1,
+            "form_data.career_goal": 1,
+            "payment_status": 1,
+            "payment_id": 1,
+            "created_at": 1
+        }
+    ).to_list(500)
+    
+    return {
+        "total_paid": len(users),
+        "revenue": len(users) * 199,  # ₹199 per user
+        "users": users
+    }
+
+@api_router.get("/admin/users/all")
+async def get_all_users():
+    """Get all user submissions with basic info"""
+    users = await db.career_submissions.find(
+        {},
+        {
+            "_id": 0,
+            "id": 1,
+            "form_data.name": 1,
+            "form_data.email": 1,
+            "form_data.phone": 1,
+            "form_data.highest_education": 1,
+            "form_data.stream_branch": 1,
+            "form_data.college_name": 1,
+            "form_data.career_goal": 1,
+            "form_data.location_tier": 1,
+            "payment_status": 1,
+            "created_at": 1
+        }
+    ).sort("created_at", -1).to_list(1000)
+    
+    return {
+        "total": len(users),
+        "users": users
+    }
+
+@api_router.get("/admin/export/csv")
+async def export_users_csv():
+    """Export all users data as CSV-ready JSON"""
+    users = await db.career_submissions.find(
+        {},
+        {"_id": 0}
+    ).sort("created_at", -1).to_list(1000)
+    
+    # Flatten for CSV export
+    csv_data = []
+    for user in users:
+        form = user.get("form_data", {})
+        csv_data.append({
+            "submission_id": user.get("id"),
+            "name": form.get("name"),
+            "email": form.get("email"),
+            "phone": form.get("phone"),
+            "age": form.get("age"),
+            "education": form.get("highest_education"),
+            "stream": form.get("stream_branch"),
+            "college": form.get("college_name"),
+            "location": form.get("college_location"),
+            "location_tier": form.get("location_tier"),
+            "career_goal": form.get("career_goal"),
+            "skills": ", ".join(form.get("skills", [])),
+            "interests": ", ".join(form.get("interests", [])),
+            "payment_status": user.get("payment_status"),
+            "payment_id": user.get("payment_id"),
+            "created_at": user.get("created_at")
+        })
+    
+    return {
+        "total": len(csv_data),
+        "data": csv_data
+    }
+
 # Include router
 app.include_router(api_router)
 
