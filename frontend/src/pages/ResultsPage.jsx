@@ -468,11 +468,6 @@ export default function ResultsPage() {
         pdf.text(actionLines, margin + 32, yPos + 7);
 
         yPos += Math.max(15, actionLines.length * 6 + 8);
-          pdf.text(`○  ${task}`, margin + 8, yPos);
-          yPos += 7;
-        });
-
-        yPos += 8;
       });
 
       addPageFooter(4, 5);
