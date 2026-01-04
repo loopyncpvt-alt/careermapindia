@@ -27,6 +27,156 @@ import { motion } from "framer-motion";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
+// Domain-specific content for PDF generation
+const getDomainSpecificContent = (educationCategory) => {
+  const medicalCategories = ['mbbs', 'bds', 'nursing', 'pharmacy', 'physiotherapy', 'lab_tech', 'radiology', 'ayurveda', 'homeopathy', 'optometry', 'nutrition', 'medical'];
+  const commerceCategories = ['commerce', 'bba'];
+  const engineeringCategories = ['btech_cse', 'btech_ece', 'btech_mechanical', 'btech_civil', 'btech_electrical', 'bca_mca'];
+  const artsCategories = ['arts'];
+
+  // Medical/Healthcare Domain
+  if (medicalCategories.includes(educationCategory)) {
+    return {
+      salaryTitle: 'HEALTHCARE SALARY BENCHMARKS - INDIA 2025',
+      salaryData: [
+        ['Role', 'Entry (0-2 yrs)', 'Mid (3-5 yrs)', 'Senior (6+ yrs)'],
+        ['MBBS Doctor', '6-12 LPA', '15-25 LPA', '30-60 LPA'],
+        ['Specialist (MD/MS)', '12-20 LPA', '25-45 LPA', '50-100+ LPA'],
+        ['Staff Nurse', '2.5-5 LPA', '5-8 LPA', '8-15 LPA'],
+        ['Pharmacist', '3-5 LPA', '5-10 LPA', '10-18 LPA'],
+        ['Physiotherapist', '3-6 LPA', '6-12 LPA', '12-20 LPA'],
+        ['Lab Technician', '2-4 LPA', '4-8 LPA', '8-15 LPA']
+      ],
+      companiesTitle: 'TOP HEALTHCARE EMPLOYERS',
+      companies: {
+        'Government Hospitals': 'AIIMS, PGIMER, JIPMER, GMC, ESI Hospitals, Railway Hospitals, Armed Forces Medical Services',
+        'Private Hospital Chains': 'Apollo, Fortis, Max Healthcare, Manipal Hospitals, Medanta, Narayana Health, Aster DM',
+        'Diagnostic Labs': 'Dr Lal PathLabs, Thyrocare, SRL Diagnostics, Metropolis, Suburban Diagnostics',
+        'Pharma Companies': 'Sun Pharma, Cipla, Dr Reddy\'s, Lupin, Biocon, Zydus, Mankind'
+      },
+      resources: [
+        ['Medical Portals:', 'Practo, NaukriHealth, DocPlexus, MediBuddy Jobs, LinkedIn Healthcare'],
+        ['Exam Prep:', 'NEET-PG, FMGE, NEXT, State PG Entrances, AIIMS PG'],
+        ['Learning:', 'Marrow, PrepLadder, DAMS, Lecturio, Osmosis, Medscape'],
+        ['Journals:', 'NEJM, Lancet, BMJ, JAMA, Indian Journal of Medical Research']
+      ]
+    };
+  }
+
+  // Commerce/Finance Domain
+  if (commerceCategories.includes(educationCategory)) {
+    return {
+      salaryTitle: 'COMMERCE & FINANCE SALARY BENCHMARKS - INDIA 2025',
+      salaryData: [
+        ['Role', 'Entry (0-2 yrs)', 'Mid (3-5 yrs)', 'Senior (6+ yrs)'],
+        ['Chartered Accountant', '7-12 LPA', '15-30 LPA', '40-80 LPA'],
+        ['Financial Analyst', '4-8 LPA', '10-18 LPA', '20-40 LPA'],
+        ['Bank PO', '5-8 LPA', '8-15 LPA', '15-25 LPA'],
+        ['Accountant', '3-5 LPA', '5-10 LPA', '10-18 LPA'],
+        ['Tax Consultant', '4-7 LPA', '8-15 LPA', '15-30 LPA'],
+        ['Auditor', '4-8 LPA', '10-18 LPA', '20-35 LPA']
+      ],
+      companiesTitle: 'TOP FINANCE & COMMERCE EMPLOYERS',
+      companies: {
+        'Big 4 Firms': 'Deloitte, PwC, EY, KPMG - For Audit, Tax, Consulting roles',
+        'Banks (Public)': 'SBI, PNB, Bank of Baroda, Canara Bank, Union Bank, Indian Bank',
+        'Banks (Private)': 'HDFC Bank, ICICI Bank, Axis Bank, Kotak, Yes Bank, IndusInd',
+        'NBFCs & Fintech': 'Bajaj Finance, HDFC Ltd, L&T Finance, Paytm, PhonePe, Razorpay, CRED'
+      },
+      resources: [
+        ['Certifications:', 'CA, CMA, CFA, FRM, ACCA, CS (Company Secretary)'],
+        ['Exam Prep:', 'ICAI, ICMAI, CFA Institute, GARP, SSC, Bank PO/Clerk'],
+        ['Learning:', 'Udemy, Coursera Finance, NSE Academy, BSE Institute, IIM Online'],
+        ['Job Portals:', 'Naukri, LinkedIn, Indeed, CutShort, iimjobs']
+      ]
+    };
+  }
+
+  // Engineering/Tech Domain
+  if (engineeringCategories.includes(educationCategory)) {
+    return {
+      salaryTitle: 'TECH & ENGINEERING SALARY BENCHMARKS - INDIA 2025',
+      salaryData: [
+        ['Role', 'Entry (0-2 yrs)', 'Mid (3-5 yrs)', 'Senior (6+ yrs)'],
+        ['Software Developer', '4-10 LPA', '12-25 LPA', '25-50 LPA'],
+        ['Data Scientist', '6-12 LPA', '15-30 LPA', '35-70 LPA'],
+        ['DevOps Engineer', '5-10 LPA', '12-22 LPA', '25-45 LPA'],
+        ['Product Manager', '8-15 LPA', '20-40 LPA', '45-80 LPA'],
+        ['Full Stack Dev', '5-12 LPA', '15-28 LPA', '30-55 LPA'],
+        ['ML Engineer', '6-14 LPA', '18-35 LPA', '40-75 LPA']
+      ],
+      companiesTitle: 'TOP TECH EMPLOYERS',
+      companies: {
+        'Product Companies': 'Google, Microsoft, Amazon, Meta, Apple, Netflix, Adobe, Uber, Flipkart',
+        'Indian Tech Giants': 'TCS, Infosys, Wipro, HCL, Tech Mahindra, Cognizant, Mindtree',
+        'Startups': 'Razorpay, Zerodha, CRED, Swiggy, Zomato, PhonePe, Groww, Meesho',
+        'Consulting': 'McKinsey, BCG, Bain, Deloitte Digital, Accenture, ThoughtWorks'
+      },
+      resources: [
+        ['Coding Practice:', 'LeetCode, HackerRank, CodeChef, Codeforces, GeeksforGeeks'],
+        ['Certifications:', 'AWS, Azure, GCP, Kubernetes, Terraform, Salesforce'],
+        ['Learning:', 'Coursera, Udemy, Scaler, Coding Ninjas, UpGrad, NPTEL'],
+        ['Job Portals:', 'LinkedIn, AngelList, Instahyre, Cutshort, Turing']
+      ]
+    };
+  }
+
+  // Arts/Humanities Domain
+  if (artsCategories.includes(educationCategory)) {
+    return {
+      salaryTitle: 'ARTS & HUMANITIES SALARY BENCHMARKS - INDIA 2025',
+      salaryData: [
+        ['Role', 'Entry (0-2 yrs)', 'Mid (3-5 yrs)', 'Senior (6+ yrs)'],
+        ['Content Writer', '2.5-5 LPA', '5-10 LPA', '10-20 LPA'],
+        ['HR Executive', '3-5 LPA', '6-12 LPA', '12-25 LPA'],
+        ['Teacher/Lecturer', '3-6 LPA', '6-10 LPA', '10-18 LPA'],
+        ['Journalist', '3-6 LPA', '6-12 LPA', '12-25 LPA'],
+        ['Social Media Mgr', '3-6 LPA', '8-15 LPA', '15-30 LPA'],
+        ['Govt Officer (UPSC)', '7-12 LPA', '12-20 LPA', '20-35 LPA']
+      ],
+      companiesTitle: 'TOP EMPLOYERS FOR ARTS GRADUATES',
+      companies: {
+        'Media Houses': 'Times of India, Hindustan Times, NDTV, India Today, The Hindu, News18',
+        'Ed-Tech': 'BYJU\'s, Unacademy, Vedantu, PhysicsWallah, Testbook, upGrad',
+        'Content Companies': 'Condé Nast, HT Media, Network18, Viacom18, Disney+Hotstar',
+        'Government': 'UPSC, SSC, State PSCs, PSUs, Banking (IBPS), Teaching (CTET/TET)'
+      },
+      resources: [
+        ['Govt Exams:', 'UPSC CSE, SSC CGL, State PSC, IBPS, CTET, NET/SET'],
+        ['Content Skills:', 'WordPress, SEO, Google Analytics, Canva, Adobe Suite'],
+        ['Learning:', 'Coursera, LinkedIn Learning, Skillshare, MasterClass, SWAYAM'],
+        ['Job Portals:', 'Naukri, Indeed, LinkedIn, Glassdoor, Shine']
+      ]
+    };
+  }
+
+  // Default/General Domain
+  return {
+    salaryTitle: 'SALARY BENCHMARKS - INDIA 2025',
+    salaryData: [
+      ['Role', 'Entry (0-2 yrs)', 'Mid (3-5 yrs)', 'Senior (6+ yrs)'],
+      ['Software Developer', '4-8 LPA', '10-18 LPA', '20-40 LPA'],
+      ['Data Analyst', '4-7 LPA', '8-15 LPA', '15-30 LPA'],
+      ['Business Analyst', '5-9 LPA', '10-18 LPA', '18-35 LPA'],
+      ['Marketing Manager', '4-8 LPA', '10-18 LPA', '18-35 LPA'],
+      ['HR Executive', '3-5 LPA', '6-12 LPA', '12-22 LPA'],
+      ['Sales Executive', '2.5-5 LPA', '6-12 LPA', '12-25 LPA']
+    ],
+    companiesTitle: 'TOP HIRING COMPANIES',
+    companies: {
+      'Technology': 'TCS, Infosys, Wipro, HCL, Cognizant, Google, Microsoft, Amazon, Flipkart',
+      'Finance': 'HDFC Bank, ICICI Bank, SBI, Kotak, Axis Bank, Paytm, Razorpay, Zerodha',
+      'Consulting': 'Deloitte, PwC, EY, KPMG, McKinsey, BCG, Accenture'
+    },
+    resources: [
+      ['Free Courses:', 'Coursera, edX, Khan Academy, NPTEL, freeCodeCamp'],
+      ['Certifications:', 'Google Certificates, AWS, Azure, HubSpot'],
+      ['Practice:', 'LeetCode, HackerRank, Kaggle, GeeksforGeeks'],
+      ['Job Portals:', 'LinkedIn Jobs, Naukri, Indeed, AngelList, Instahyre']
+    ]
+  };
+};
+
 export default function ResultsPage() {
   const { submissionId } = useParams();
   const navigate = useNavigate();
