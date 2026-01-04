@@ -27,12 +27,125 @@ import { motion } from "framer-motion";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
-// Domain-specific content for PDF generation
-const getDomainSpecificContent = (educationCategory) => {
+// Domain-specific content for PDF generation - considers both education AND career goal
+const getDomainSpecificContent = (educationCategory, careerGoal = 'job') => {
   const medicalCategories = ['mbbs', 'bds', 'nursing', 'pharmacy', 'physiotherapy', 'lab_tech', 'radiology', 'ayurveda', 'homeopathy', 'optometry', 'nutrition', 'medical'];
   const commerceCategories = ['commerce', 'bba'];
   const engineeringCategories = ['btech_cse', 'btech_ece', 'btech_mechanical', 'btech_civil', 'btech_electrical', 'bca_mca'];
   const artsCategories = ['arts'];
+
+  // Career Goal specific content (overrides domain for specific goals)
+  if (careerGoal === 'freelancing') {
+    return {
+      salaryTitle: 'FREELANCING INCOME BENCHMARKS - INDIA 2025',
+      salaryData: [
+        ['Role', 'Beginner', 'Intermediate', 'Expert'],
+        ['Web Developer', '₹500-1500/hr', '₹1500-3000/hr', '₹3000-8000/hr'],
+        ['Content Writer', '₹300-800/hr', '₹800-1500/hr', '₹1500-4000/hr'],
+        ['Graphic Designer', '₹400-1000/hr', '₹1000-2500/hr', '₹2500-6000/hr'],
+        ['Digital Marketer', '₹500-1200/hr', '₹1200-2500/hr', '₹2500-5000/hr'],
+        ['Video Editor', '₹400-1000/hr', '₹1000-2000/hr', '₹2000-5000/hr'],
+        ['Consultant', '₹800-2000/hr', '₹2000-5000/hr', '₹5000-15000/hr']
+      ],
+      companiesTitle: 'TOP FREELANCING PLATFORMS',
+      companies: {
+        'Global Platforms': 'Upwork, Fiverr, Freelancer, Toptal, 99designs, PeoplePerHour',
+        'Indian Platforms': 'Truelancer, WorknHire, Guru, Flexiple, Turing (for tech)',
+        'Niche Platforms': 'Contently (writing), Dribbble (design), GitHub Jobs (dev)',
+        'Direct Clients': 'LinkedIn, AngelList, Twitter, Cold emails to startups/agencies'
+      },
+      resources: [
+        ['Profile Setup:', 'Professional portfolio, Behance, Dribbble, GitHub, personal website'],
+        ['Payment:', 'PayPal, Razorpay, Payoneer, Wise, Bank transfer'],
+        ['Learning:', 'Skillshare, Domestika, Coursera, YouTube tutorials'],
+        ['Tools:', 'Notion, Trello, Slack, Zoom, Invoice generators']
+      ]
+    };
+  }
+
+  if (careerGoal === 'business') {
+    return {
+      salaryTitle: 'STARTUP/BUSINESS INCOME POTENTIAL - INDIA 2025',
+      salaryData: [
+        ['Business Type', 'Year 1', 'Year 2-3', 'Year 4+'],
+        ['Service Agency', '5-15 LPA', '15-40 LPA', '40-100+ LPA'],
+        ['E-commerce', '2-10 LPA', '10-30 LPA', '30-100+ LPA'],
+        ['SaaS Product', '0-5 LPA', '10-50 LPA', '50-500+ LPA'],
+        ['Consulting', '8-20 LPA', '20-50 LPA', '50-150+ LPA'],
+        ['D2C Brand', '3-15 LPA', '15-50 LPA', '50-200+ LPA'],
+        ['Content Creator', '1-8 LPA', '8-30 LPA', '30-100+ LPA']
+      ],
+      companiesTitle: 'STARTUP ECOSYSTEM & RESOURCES',
+      companies: {
+        'Incubators': 'NSRCEL (IIM-B), T-Hub, CIIE, Atal Incubation Centers, IIT incubators',
+        'Accelerators': 'Y Combinator, Sequoia Surge, Techstars India, 100X.VC',
+        'Funding': 'AngelList, LetsVenture, Indian Angel Network, Shark Tank India',
+        'Government': 'Startup India, MSME loans, Mudra loans, State startup policies'
+      },
+      resources: [
+        ['Registration:', 'MCA portal, GST registration, Startup India recognition'],
+        ['Legal:', 'Vakilsearch, LegalZoom, ClearTax for compliance'],
+        ['Learning:', 'YC Startup School, First Round Review, a]16z podcast'],
+        ['Networking:', 'Headstart, TiE, Nasscom, LinkedIn startup groups']
+      ]
+    };
+  }
+
+  if (careerGoal === 'higher_studies') {
+    return {
+      salaryTitle: 'POST HIGHER STUDIES SALARY - INDIA 2025',
+      salaryData: [
+        ['Degree', 'India Salary', 'Abroad Salary', 'Research/PhD'],
+        ['MBA (IIM)', '20-35 LPA', '80-150 LPA (US)', '15-25 LPA'],
+        ['MS (Tech)', '15-30 LPA', '60-120 LPA (US)', '20-40 LPA'],
+        ['M.Tech (IIT)', '12-25 LPA', '50-100 LPA', '15-30 LPA'],
+        ['MD/MS (Med)', '15-30 LPA', '100-300 LPA (US)', '20-40 LPA'],
+        ['PhD', '8-15 LPA', '40-80 LPA', '12-25 LPA'],
+        ['CA/CFA', '10-20 LPA', '40-80 LPA', '15-35 LPA']
+      ],
+      companiesTitle: 'TOP INSTITUTIONS & EXAMS',
+      companies: {
+        'India (Management)': 'IIMs, ISB, XLRI, FMS, MDI, SPJIMR - Exam: CAT, XAT, GMAT',
+        'India (Tech)': 'IITs, IISc, NITs, BITS - Exam: GATE, JAM',
+        'India (Medical)': 'AIIMS, PGIMER, JIPMER, CMC - Exam: NEET-PG, INICET',
+        'Abroad': 'MIT, Stanford, Harvard, Oxford, Cambridge - Exam: GRE, GMAT, TOEFL, IELTS'
+      },
+      resources: [
+        ['Exam Prep:', 'Unacademy, BYJU\'s, Career Launcher, TIME, IMS, Magoosh'],
+        ['Scholarships:', 'MHRD, Fulbright, Commonwealth, Rhodes, university-specific'],
+        ['Applications:', 'Statement of Purpose, LORs, research publications, internships'],
+        ['Communities:', 'PaGaLGuY, GradCafe, Yocket, Reddit r/gradadmissions']
+      ]
+    };
+  }
+
+  if (careerGoal === 'career_switch') {
+    return {
+      salaryTitle: 'CAREER SWITCH ENTRY SALARIES - INDIA 2025',
+      salaryData: [
+        ['New Field', 'Entry (Switch)', 'After 2 yrs', 'After 5 yrs'],
+        ['Tech/Software', '4-8 LPA', '10-18 LPA', '18-35 LPA'],
+        ['Digital Marketing', '3-6 LPA', '6-12 LPA', '12-25 LPA'],
+        ['Data Analytics', '4-8 LPA', '10-18 LPA', '18-35 LPA'],
+        ['Product Mgmt', '8-15 LPA', '15-30 LPA', '30-60 LPA'],
+        ['UX Design', '4-8 LPA', '10-18 LPA', '18-35 LPA'],
+        ['HR/People Ops', '3-6 LPA', '6-12 LPA', '12-25 LPA']
+      ],
+      companiesTitle: 'TRANSITION-FRIENDLY EMPLOYERS',
+      companies: {
+        'Startups': 'Value potential over pedigree - Razorpay, Swiggy, CRED, Meesho, upGrad',
+        'Consulting': 'Deloitte, Accenture, KPMG hire career changers with domain expertise',
+        'Tech': 'Google, Microsoft, Amazon have programs for non-traditional backgrounds',
+        'EdTech': 'BYJU\'s, Unacademy, upGrad actively hire career switchers'
+      },
+      resources: [
+        ['Upskilling:', 'Coursera, Udemy, LinkedIn Learning, Scaler, upGrad'],
+        ['Bootcamps:', 'Coding bootcamps, GA, Product School, Springboard'],
+        ['Networking:', 'LinkedIn, Twitter, industry meetups, alumni networks'],
+        ['Communities:', 'Career change subreddits, LinkedIn groups, Discord servers']
+      ]
+    };
+  }
 
   // Medical/Healthcare Domain
   if (medicalCategories.includes(educationCategory)) {
