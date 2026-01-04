@@ -597,9 +597,10 @@ export default function ResultsPage() {
 
       yPos = 35;
 
-      // Get domain-specific content based on education category
+      // Get domain-specific content based on education category AND career goal
       const eduCategory = career_results.education_category || 'general';
-      const domainContent = getDomainSpecificContent(eduCategory);
+      const careerGoal = form_data.career_goal || 'job';
+      const domainContent = getDomainSpecificContent(eduCategory, careerGoal);
 
       // Salary Benchmarks
       yPos = drawSectionHeader(domainContent.salaryTitle, yPos);
