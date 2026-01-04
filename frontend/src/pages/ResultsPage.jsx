@@ -379,18 +379,14 @@ export default function ResultsPage() {
 
       yPos = 35;
 
-      // Salary Benchmarks
-      yPos = drawSectionHeader('SALARY BENCHMARKS - INDIA 2025', yPos);
+      // Get domain-specific content based on education category
+      const eduCategory = career_results.education_category || 'general';
+      const domainContent = getDomainSpecificContent(eduCategory);
 
-      const salaryData = [
-        ['Role', 'Entry (0-2 yrs)', 'Mid (3-5 yrs)', 'Senior (6+ yrs)'],
-        ['Software Developer', '4-8 LPA', '10-18 LPA', '20-40 LPA'],
-        ['Data Analyst', '4-7 LPA', '8-15 LPA', '15-30 LPA'],
-        ['Product Manager', '8-15 LPA', '18-30 LPA', '35-60 LPA'],
-        ['Business Analyst', '5-9 LPA', '10-18 LPA', '18-35 LPA'],
-        ['UI/UX Designer', '4-8 LPA', '10-18 LPA', '18-35 LPA'],
-        ['Digital Marketing', '3-6 LPA', '8-15 LPA', '15-30 LPA']
-      ];
+      // Salary Benchmarks
+      yPos = drawSectionHeader(domainContent.salaryTitle, yPos);
+
+      const salaryData = domainContent.salaryData;
 
       const colWidths = [50, 35, 35, 35];
       
@@ -418,14 +414,10 @@ export default function ResultsPage() {
 
       yPos += 15;
 
-      // Top Companies
-      yPos = drawSectionHeader('TOP HIRING COMPANIES', yPos);
+      // Top Companies/Institutions
+      yPos = drawSectionHeader(domainContent.companiesTitle, yPos);
 
-      const companies = {
-        'Technology': 'TCS, Infosys, Wipro, HCL, Cognizant, Google, Microsoft, Amazon, Flipkart',
-        'Finance': 'HDFC Bank, ICICI Bank, SBI, Kotak, Axis Bank, Paytm, Razorpay, Zerodha',
-        'Consulting': 'Deloitte, PwC, EY, KPMG, McKinsey, BCG, Accenture'
-      };
+      const companies = domainContent.companies;
 
       pdf.setFontSize(11);
       Object.entries(companies).forEach(([sector, list]) => {
@@ -444,12 +436,7 @@ export default function ResultsPage() {
       // Learning Resources
       yPos = drawSectionHeader('RECOMMENDED LEARNING RESOURCES', yPos);
 
-      const resources = [
-        ['Free Courses:', 'Coursera, edX, Khan Academy, NPTEL, freeCodeCamp'],
-        ['Certifications:', 'Google Certificates, AWS, Azure, HubSpot'],
-        ['Practice:', 'LeetCode, HackerRank, Kaggle, GeeksforGeeks'],
-        ['Job Portals:', 'LinkedIn Jobs, Naukri, Indeed, AngelList, Instahyre']
-      ];
+      const resources = domainContent.resources;
 
       pdf.setFontSize(11);
       resources.forEach(([label, value]) => {
