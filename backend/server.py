@@ -759,11 +759,65 @@ def map_careers(form_data: CareerFormData) -> dict:
                 if len(career_results) >= 5:
                     break
     
-    # Detailed 30-day action checklist - DOMAIN SPECIFIC
+    # Detailed 30-day action checklist - DOMAIN SPECIFIC + CAREER GOAL SPECIFIC
     primary_career = career_results[0]["title"] if career_results else "your chosen field"
+    career_goal = form_data.career_goal
     
-    # Domain-specific checklists
-    if edu_category in ["mbbs", "bds", "nursing", "pharmacy", "physiotherapy", "lab_tech", "radiology", "ayurveda", "homeopathy", "optometry", "nutrition", "medical"]:
+    # Career Goal-specific checklists (override domain-specific for specific goals)
+    if career_goal == "freelancing":
+        # Freelancing 30-day plan
+        checklist = [
+            {"day": "1-3", "action": f"Define your freelance niche: {primary_career}. Research rates on Upwork, Fiverr, Freelancer"},
+            {"day": "4-7", "action": "Create portfolio website showcasing your best work (use Behance, GitHub, or personal site)"},
+            {"day": "8-10", "action": "Set up profiles on: Upwork, Fiverr, Freelancer, Toptal, 99designs based on your skills"},
+            {"day": "11-14", "action": "Complete 2-3 small projects at discounted rates to build initial reviews and testimonials"},
+            {"day": "15-18", "action": "Learn client communication: proposals, contracts, invoicing. Set up payment via PayPal/Razorpay"},
+            {"day": "19-21", "action": "Create content on LinkedIn/Twitter showcasing expertise. Network with potential clients"},
+            {"day": "22-25", "action": "Apply to 10+ relevant gigs daily. Optimize proposals based on successful patterns"},
+            {"day": "26-28", "action": "Reach out to startups, agencies for retainer clients. Build recurring revenue streams"},
+            {"day": "29-30", "action": "Review earnings, client feedback. Set monthly income targets and upskill accordingly"}
+        ]
+    elif career_goal == "business":
+        # Entrepreneurship/Business 30-day plan
+        checklist = [
+            {"day": "1-3", "action": f"Validate your business idea in {form_data.stream_branch or 'your field'}. Research market size and competition"},
+            {"day": "4-7", "action": "Create Business Model Canvas. Define value proposition, target customers, revenue model"},
+            {"day": "8-10", "action": "Talk to 10+ potential customers. Validate problem-solution fit through interviews"},
+            {"day": "11-14", "action": "Build MVP or service prototype. Focus on core value, not perfection"},
+            {"day": "15-18", "action": "Register business: GST, company incorporation (LLP/Pvt Ltd). Open current account"},
+            {"day": "19-21", "action": "Launch to first 10 customers. Collect feedback and testimonials"},
+            {"day": "22-25", "action": "Set up digital presence: website, social media, Google My Business"},
+            {"day": "26-28", "action": "Research funding options: bootstrapping, angel investors, startup incubators (NSRCEL, T-Hub)"},
+            {"day": "29-30", "action": "Review unit economics, customer acquisition cost. Plan scale strategy for Month 2"}
+        ]
+    elif career_goal == "higher_studies":
+        # Higher Studies 30-day plan
+        checklist = [
+            {"day": "1-3", "action": f"Research top universities for {form_data.stream_branch or 'your field'}: IITs, IIMs, abroad options"},
+            {"day": "4-7", "action": "Identify entrance exams: GATE, CAT, GRE, GMAT, NEET-PG based on your target program"},
+            {"day": "8-10", "action": "Assess eligibility and deadlines. Create study schedule for 6-12 months preparation"},
+            {"day": "11-14", "action": "Enroll in coaching/online courses: Unacademy, BYJU's, Magoosh, TestBook"},
+            {"day": "15-18", "action": "Start building profile: research papers, projects, internships for SOP strength"},
+            {"day": "19-21", "action": "Take mock tests to benchmark current level. Identify weak areas"},
+            {"day": "22-25", "action": "Connect with students in target programs. Join study groups and forums"},
+            {"day": "26-28", "action": "Research scholarships: Merit-based, government (INSPIRE, MHRD), university-specific"},
+            {"day": "29-30", "action": "Create long-term study plan. Set realistic target scores and backup options"}
+        ]
+    elif career_goal == "career_switch":
+        # Career Switch 30-day plan
+        checklist = [
+            {"day": "1-3", "action": f"Identify transferable skills from your background to {primary_career}. Research skill gaps"},
+            {"day": "4-7", "action": "Enroll in beginner courses for new field: Coursera, Udemy, LinkedIn Learning"},
+            {"day": "8-10", "action": "Update resume highlighting transferable skills. Use functional resume format"},
+            {"day": "11-14", "action": "Build 1-2 portfolio projects in new field (even personal/volunteer projects count)"},
+            {"day": "15-18", "action": "Network with professionals in target field. Request informational interviews"},
+            {"day": "19-21", "action": "Apply for entry-level roles, internships, or apprenticeships in new field"},
+            {"day": "22-25", "action": "Prepare for interview questions about career change motivation and learning ability"},
+            {"day": "26-28", "action": "Consider bridge roles that use both old and new skills for easier transition"},
+            {"day": "29-30", "action": "Review applications, refine approach based on feedback. Stay persistent!"}
+        ]
+    # Domain-specific checklists (for job/stable_job career goals)
+    elif edu_category in ["mbbs", "bds", "nursing", "pharmacy", "physiotherapy", "lab_tech", "radiology", "ayurveda", "homeopathy", "optometry", "nutrition", "medical"]:
         # Healthcare/Medical 30-day plan
         checklist = [
             {"day": "1-3", "action": f"Research {primary_career} licensing requirements and registration process (State Medical Council/Nursing Council)"},
