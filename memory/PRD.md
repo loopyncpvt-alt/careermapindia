@@ -11,7 +11,9 @@
 - After 12th students
 - Degree students  
 - BTech / BE (all branches)
-- Medical & allied students
+- Medical & allied students (MBBS, Nursing, Pharmacy, Physiotherapy, etc.)
+- Commerce & Finance students (BCom, BBA, CA)
+- Arts & Humanities students
 - Diploma / ITI students
 - Dropouts / gap-year students
 - Early career professionals (0-3 years)
@@ -23,7 +25,7 @@
 2. **Multi-step Career Form** - 4-step form with progress indicator + college info
 3. **Career Mapping Engine** - Rule-based + AI-powered career suggestions (8 careers max)
 4. **Resume Generation** - Professional resume with college details, projects, achievements
-5. **Payment Integration** - Razorpay ₹199 checkout (production-ready)
+5. **Payment Integration** - Razorpay ₹199 checkout with UPI, GPay, PhonePe, QR Code options
 6. **Results Dashboard** - Career paths, income estimates, 30-day checklist, PDF downloads
 
 ### Non-Functional Requirements
@@ -49,19 +51,30 @@
 - Skills & Interests: skills[], interests[]
 - Preferences: location_tier, time_available, financial_pressure, career_goal
 
-### Enhanced Career Mapping Engine
-- **CAREER_DATABASE**: 30+ comprehensive career definitions
-- **SKILL_CAREER_MAP**: Maps 22 skills to relevant careers
+### Domain-Specific Career Mapping Engine
+- **CAREER_DATABASE**: 45+ comprehensive career definitions including healthcare, engineering, commerce
+- **SKILL_CAREER_MAP**: Maps 50+ skills to relevant careers
 - **INTEREST_CAREER_MAP**: Maps 14 interests to career options
 - **EDUCATION_CAREER_MAP**: Maps education categories to suitable careers
 - **Scoring Algorithm**: Education (3x) + Skills (2x) + Interests (1x)
 
-### PDF Generation (Client-side jsPDF)
+**Domain Categories Supported:**
+- Medical/Healthcare: mbbs, bds, nursing, pharmacy, physiotherapy, lab_tech, radiology, ayurveda, homeopathy, optometry, nutrition
+- Engineering/Tech: btech_cse, btech_ece, btech_mechanical, btech_civil, btech_electrical, bca_mca
+- Commerce/Finance: commerce, bba
+- Arts/Humanities: arts
+
+### PDF Generation (Client-side jsPDF) - DOMAIN SPECIFIC
 **5-Page Career Plan PDF:**
 - Page 1: Cover & Executive Summary with Profile
 - Page 2-3: 8 Career Paths with salaries, growth, descriptions
-- Page 4: 30-Day Action Plan with daily tasks
-- Page 5: Industry Salary Benchmarks, Top Companies, Resources
+- Page 4: 30-Day Action Plan (domain-specific tasks)
+- Page 5: Industry Salary Benchmarks, Top Companies, Resources (domain-specific)
+
+**Domain-Specific Content Examples:**
+- Medical Students: Healthcare salaries (MBBS Doctor, Specialist MD/MS), Hospitals (AIIMS, Apollo, Fortis), Medical job portals (Practo, NaukriHealth)
+- Engineering Students: Tech salaries (Software Developer, Data Scientist), Tech companies (Google, TCS), Coding platforms (LeetCode, HackerRank)
+- Commerce Students: Finance salaries (CA, Financial Analyst), Banks & Big 4 (HDFC, Deloitte), Certifications (CA, CFA)
 
 **Professional Resume PDF:**
 - Left accent bar modern design
@@ -75,7 +88,7 @@
 
 ### Integrations
 - [x] OpenAI GPT (via Emergent LLM Key) - AI career suggestions
-- [x] Razorpay (Test Keys) - ₹199 payment checkout
+- [x] Razorpay (Test Keys) - ₹199 payment checkout with UPI/GPay/PhonePe/QR
 - [x] jsPDF - Client-side PDF generation
 
 ### Design
@@ -84,9 +97,10 @@
 - Mobile responsive
 - Framer Motion animations
 
-## Test Results (Latest)
-- Backend: 100% pass (7/7 tests)
-- Frontend: 95% pass
+## Test Results (Jan 4, 2025)
+- Backend: 100% pass (10/10 tests)
+- Frontend: 100% pass (all flows working)
+- Domain-specific content verified for all education categories
 - Overall: Production Ready
 
 ## API Keys Required for Production
@@ -103,8 +117,9 @@
 ## Deployment Checklist
 - [x] Backend APIs working
 - [x] Frontend pages functional
-- [x] PDF generation working
+- [x] PDF generation working (domain-specific)
 - [x] College info integrated
 - [x] Payment flow ready (needs production keys)
+- [x] Domain-specific content for all education categories
 - [ ] Production Razorpay keys
 - [ ] Custom domain setup
